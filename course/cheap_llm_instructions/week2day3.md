@@ -1,22 +1,22 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week2day3.md](../instructions/week2day3.md). They're more suitable if you're working with cheap or free models.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week2day3.md](../instructions/week2day3.md). Son más adecuadas si trabajas con modelos baratos o gratuitos.
 
-**What's different from the main instructions:** there's nothing to build today. A bigger team working side by side takes a large model and many hours of agent time. On this route you watch the lectures instead. Your own build stays as it is on your `main`, ready for the pipeline board on Week 2 Day 5.
+**Qué es diferente respecto a las instrucciones principales:** hoy no hay nada que construir. Un equipo más grande trabajando en paralelo requiere un modelo grande y muchas horas de tiempo de agente. En esta vía ves las clases en su lugar. Tu propia construcción se queda como está en tu `main`, lista para el tablero de pipeline del día 5 de la semana 2.
 
-# Week 2 Day 3 instructions
+# Instrucciones de la semana 2, día 3
 
-In today's lectures a bigger team builds three features at the same time: quotes, invoices and bills. The integration lead merges them and tracks down a bug found along the way. Then the lead makes one Money section while four developers work on the merged code: a review, a refactor, the sample data and a cash flow chart.
+En las clases de hoy un equipo más grande construye tres funcionalidades al mismo tiempo: presupuestos, facturas y facturas de proveedores. El líder de integración las fusiona y rastrea un bug encontrado por el camino. Luego el líder crea una única sección de Dinero mientras cuatro desarrolladores trabajan sobre el código fusionado: una revisión, una refactorización, los datos de ejemplo y un gráfico de flujo de caja.
 
-## On this route
+## En esta vía
 
-Watch the lectures. Your build doesn't change today.
+Ve las clases. Tu construcción no cambia hoy.
 
-## If you'd like to look at my build
+## Si quieres ver mi construcción
 
-This isn't recommended. My build is much bigger than yours, and the rest of this route doesn't need it. If you'd still like to see it, use a second clone of the repo in a folder of its own beside `accountable`, so your own build and its database stay as they are.
+No es recomendable. Mi construcción es mucho más grande que la tuya, y el resto de esta vía no la necesita. Si aun así quieres verla, usa un segundo clon del repositorio en una carpeta propia junto a `accountable`, para que tu propia construcción y su base de datos se queden como están.
 
-If you made the second clone on Day 2, open a terminal in your `accountable-ed` folder and skip the first three lines. Otherwise start in your `accountable` folder:
+Si hiciste el segundo clon el día 2, abre una terminal en tu carpeta `accountable-ed` y sáltate las tres primeras líneas. Si no, empieza en tu carpeta `accountable`:
 
 ```
 cd ..
@@ -29,8 +29,8 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` puts my sample data in the second folder's own database. It asks first: type `yes`. Stop your own app before you start mine, since both use the same ports. Press Ctrl+C to stop it. When you're done, you can delete the `accountable-ed` folder.
+`npm run seed` pone mis datos de ejemplo en la propia base de datos de la segunda carpeta. Pide confirmación primero: escribe `yes`. Detén tu propia aplicación antes de arrancar la mía, ya que ambas usan los mismos puertos. Pulsa Ctrl+C para detenerla. Cuando termines, puedes eliminar la carpeta `accountable-ed`.
 
-## The optional extra
+## El extra opcional
 
-The day ends with an optional lecture: I use Claude Code to make a small change to Odoo, a suite of business apps with about 3 million lines of code. Every step is in my fork of Odoo, if you'd like to try it: [ed-donner/ownership](https://github.com/ed-donner/ownership).
+El día termina con una clase opcional: uso Claude Code para hacer un pequeño cambio en Odoo, una suite de aplicaciones empresariales con unos 3 millones de líneas de código. Todos los pasos están en mi fork de Odoo, por si quieres probarlo: [ed-donner/ownership](https://github.com/ed-donner/ownership).

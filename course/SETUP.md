@@ -1,27 +1,27 @@
-# Setup
+# Configuración
 
-The setup steps from Week 1 Day 2. On a PC, the terminal in VS Code is PowerShell, and the PC commands below are for PowerShell.
+Los pasos de configuración del día 2 de la semana 1. En un PC, la terminal de VS Code es PowerShell, y los comandos para PC de abajo son para PowerShell.
 
-## Install the tools
+## Instala las herramientas
 
-1. **VS Code**: download it from https://code.visualstudio.com, install it and open it. Open a terminal from the **Terminal** menu with **New Terminal**.
-   - Mac: open the Command Palette (Cmd+Shift+P) and run **Shell Command: Install 'code' command in PATH**, so that `code` opens files from the terminal. On a PC the installer does this for you.
+1. **VS Code**: descárgalo de https://code.visualstudio.com, instálalo y ábrelo. Abre una terminal desde el menú **Terminal** con **New Terminal**.
+   - Mac: abre la paleta de comandos (Cmd+Shift+P) y ejecuta **Shell Command: Install 'code' command in PATH**, para que `code` abra archivos desde la terminal. En un PC el instalador lo hace por ti.
 
-2. **Git**: check whether you have it with `git --version`. If not:
+2. **Git**: comprueba si lo tienes con `git --version`. Si no:
    - PC: `winget install --id Git.Git -e --source winget`
-   - Mac: `git --version` offers to install the Command Line Tools, which include Git. Click **Install**.
+   - Mac: `git --version` ofrece instalar las Command Line Tools, que incluyen Git. Haz clic en **Install**.
 
-3. **Node**: check with `node --version`. You need v24 or later. If not:
+3. **Node**: compruébalo con `node --version`. Necesitas la v24 o posterior. Si no:
    - PC: `winget install OpenJS.NodeJS.LTS`
-   - Mac: download the LTS installer from https://nodejs.org and run it
+   - Mac: descarga el instalador LTS de https://nodejs.org y ejecútalo
 
 4. **uv**:
    - PC: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
    - Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
-5. **Google Chrome**: the Playwright MCP server and the project's browser tests use it. If you don't have it, install it from https://www.google.com/chrome
+5. **Google Chrome**: lo usan el servidor MCP de Playwright y las pruebas de navegador del proyecto. Si no lo tienes, instálalo desde https://www.google.com/chrome
 
-Quit VS Code and open it again so the terminal finds the new tools. Then check each one:
+Cierra VS Code y ábrelo de nuevo para que la terminal encuentre las herramientas nuevas. Luego comprueba cada una:
 
 ```
 git --version
@@ -30,15 +30,15 @@ npm --version
 uv --version
 ```
 
-On a PC, if `npm --version` says running scripts is disabled on this system, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and try again.
+En un PC, si `npm --version` dice que la ejecución de scripts está deshabilitada en este sistema, ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y vuelve a intentarlo.
 
-## Install your coding agent
+## Instala tu agente de programación
 
-Follow step 1 of the guide for your agent in [coding_agents/](coding_agents/) to install it and sign in. I use Claude Code: [coding_agents/claude_code.md](coding_agents/claude_code.md).
+Sigue el paso 1 de la guía de tu agente en [coding_agents/](coding_agents/) para instalarlo e iniciar sesión. Yo uso Claude Code: [coding_agents/claude_code.md](coding_agents/claude_code.md).
 
-## Clone the repo
+## Clona el repositorio
 
-In the VS Code terminal:
+En la terminal de VS Code:
 
 ```
 mkdir ~/projects
@@ -46,10 +46,10 @@ cd ~/projects
 git clone https://github.com/ed-donner/accountable
 ```
 
-Skip the `mkdir` if you already have a projects folder. Keep it out of folders that OneDrive or iCloud sync.
+Sáltate el `mkdir` si ya tienes una carpeta de proyectos. Mantenla fuera de las carpetas que sincronizan OneDrive o iCloud.
 
-Then choose **File**, **Open Folder** and pick the `accountable` folder. If VS Code asks whether you trust the authors, choose yes.
+Luego elige **File**, **Open Folder** y selecciona la carpeta `accountable`. Si VS Code te pregunta si confías en los autores, elige que sí.
 
-## Start your coding agent
+## Arranca tu agente de programación
 
-Opening the folder reloads VS Code and closes the terminal, so open a new one from the **Terminal** menu with **New Terminal**. It opens in the `accountable` folder. Start your agent (`claude` for Claude Code) and accept its prompt to trust the folder. Claude Code ignores the project's settings until you do. Then carry on with the rest of your agent's guide.
+Abrir la carpeta recarga VS Code y cierra la terminal, así que abre una nueva desde el menú **Terminal** con **New Terminal**. Se abre en la carpeta `accountable`. Arranca tu agente (`claude` para Claude Code) y acepta su solicitud de confiar en la carpeta. Claude Code ignora la configuración del proyecto hasta que lo hagas. Luego continúa con el resto de la guía de tu agente.

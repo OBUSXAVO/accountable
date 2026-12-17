@@ -1,24 +1,24 @@
-# Git guide for the coding agent
+# Guía de git para el agente de programación
 
-How to help the student share their work in a pull request (PR), sort out commits the agent made, and pull Ed's latest changes. The student can follow it too.
+Cómo ayudar al estudiante a compartir su trabajo en un pull request (PR), resolver commits que hizo el agente y traer los últimos cambios de Ed. El estudiante también puede seguirla.
 
-The student may be on Windows (PowerShell) or a Mac; every command here works on both.
+El estudiante puede estar en Windows (PowerShell) o en un Mac; todos los comandos de aquí funcionan en ambos.
 
-The course uses `git checkout` to change branches, never `git switch`, so use `git checkout` too.
+El curso usa `git checkout` para cambiar de rama, nunca `git switch`, así que usa `git checkout` tú también.
 
-## How the course uses branches
+## Cómo usa el curso las ramas
 
-The student's own `main` holds their build for the whole course. Each change gets a branch of its own, such as `mvp` on Week 1 Day 3, which they merge into `main` at Deploy and then delete. Ed's branches, such as `week1day2-end`, hold his version at the end of each day, for catching up. `README.md` explains how to move `main` onto one of them.
+El `main` propio del estudiante contiene su construcción durante todo el curso. Cada cambio tiene su propia rama, como `mvp` en el día 3 de la semana 1, que fusiona en `main` en la etapa Deploy y luego elimina. Las ramas de Ed, como `week1day2-end`, contienen su versión al final de cada día, para ponerse al día. `README.md` explica cómo mover `main` a una de ellas.
 
-## If the agent has committed
+## Si el agente ha hecho commit
 
-The course leaves commits to the student: at the end of each stage they run `git add .` and `git commit -m` with the message on the slide. An agent sometimes commits as it goes anyway, for example after each phase of `docs/plan.md`. Nothing is lost when it does.
+El curso deja los commits al estudiante: al final de cada etapa ejecuta `git add .` y `git commit -m` con el mensaje de la diapositiva. Aun así, un agente a veces hace commits sobre la marcha, por ejemplo después de cada fase de `docs/plan.md`. Cuando lo hace, no se pierde nada.
 
-1. If `git commit` says "nothing to commit, working tree clean", the agent has already committed everything. `git log --oneline` shows its commits, newest first.
-2. `git branch` marks the current branch with `*`. Check that it's the stage's branch, such as `mvp`, and not `main`.
-3. Keep the commits and carry on. If `git status` still shows changes, commit them with the slide's message.
+1. Si `git commit` dice "nothing to commit, working tree clean", el agente ya ha hecho commit de todo. `git log --oneline` muestra sus commits, del más reciente al más antiguo.
+2. `git branch` marca la rama actual con `*`. Comprueba que es la rama de la etapa, como `mvp`, y no `main`.
+3. Conserva los commits y continúa. Si `git status` todavía muestra cambios, haz commit de ellos con el mensaje de la diapositiva.
 
-For one commit per stage, as on the slides, combine the agent's commits before merging. In `git log --oneline`, find the last commit from before the stage, and use its hash:
+Para tener un commit por etapa, como en las diapositivas, combina los commits del agente antes de fusionar. En `git log --oneline`, busca el último commit de antes de la etapa y usa su hash:
 
 ```
 git reset --soft <hash>
@@ -26,9 +26,9 @@ git add .
 git commit -m "Build: the MVP"
 ```
 
-`--soft` keeps every change and replaces only the commits. Do this only with commits that haven't been pushed.
+`--soft` conserva todos los cambios y reemplaza solo los commits. Haz esto solo con commits a los que no se ha hecho push.
 
-If the commits landed on `main` because the branch wasn't made first, move them onto the branch. With `git status` clean, and `<hash>` the last commit from before the stage:
+Si los commits acabaron en `main` porque no se creó la rama primero, muévelos a la rama. Con `git status` limpio, y `<hash>` el último commit de antes de la etapa:
 
 ```
 git branch mvp
@@ -36,54 +36,54 @@ git reset --hard <hash>
 git checkout mvp
 ```
 
-`git branch mvp` keeps the agent's commits on `mvp`, and `git reset --hard` moves `main` back to where it was before the stage.
+`git branch mvp` conserva los commits del agente en `mvp`, y `git reset --hard` devuelve `main` a donde estaba antes de la etapa.
 
-## Sharing work in a pull request
+## Compartir trabajo en un pull request
 
-Ed encourages students to share their work with a PR that adds it to `community_contributions/`. Other students learn from it, and the student is credited on GitHub as a contributor to the repo. Ed's overview of the steps is at https://edwarddonner.com/pr.
+Ed anima a los estudiantes a compartir su trabajo con un PR que lo añada a `community_contributions/`. Otros estudiantes aprenden de él, y el estudiante aparece en GitHub como colaborador del repositorio. El resumen de Ed de los pasos está en https://edwarddonner.com/pr.
 
-### 1. Fork the repo and set the remotes
+### 1. Haz un fork del repositorio y configura los remotos
 
-A PR needs the student's own fork of the repo. The course makes one at the start of Week 1 Day 3.
+Un PR necesita el fork propio del estudiante. El curso crea uno al comienzo del día 3 de la semana 1.
 
-The student cloned `ed-donner/accountable`, so `origin` is Ed's repo. Keep it as `origin`: the course reads Ed's branches as `origin/<branch>`. Add the student's fork as a second remote to push to.
+El estudiante clonó `ed-donner/accountable`, así que `origin` es el repositorio de Ed. Mantenlo como `origin`: el curso lee las ramas de Ed como `origin/<branch>`. Añade el fork del estudiante como un segundo remoto al que hacer push.
 
-1. On GitHub, the student forks https://github.com/ed-donner/accountable to their own account, leaving **Copy the main branch only** ticked.
-2. Add the fork: `git remote add fork https://github.com/<username>/accountable.git`
-3. Check with `git remote -v`: `origin` is `ed-donner/accountable` and `fork` is the student's.
+1. En GitHub, el estudiante hace un fork de https://github.com/ed-donner/accountable en su propia cuenta, dejando marcado **Copy the main branch only**.
+2. Añade el fork: `git remote add fork https://github.com/<username>/accountable.git`
+3. Compruébalo con `git remote -v`: `origin` es `ed-donner/accountable` y `fork` es el del estudiante.
 
-If `origin` is already the student's fork, because they cloned the fork, add Ed's repo with `git remote add upstream https://github.com/ed-donner/accountable.git`. Then read `upstream` wherever this guide says `origin`, and `origin` wherever it says `fork`.
+Si `origin` ya es el fork del estudiante, porque clonó el fork, añade el repositorio de Ed con `git remote add upstream https://github.com/ed-donner/accountable.git`. Luego lee `upstream` donde esta guía dice `origin`, y `origin` donde dice `fork`.
 
-If the student gets stuck:
+Si el estudiante se atasca:
 
-- **No GitHub account:** they sign up for free at https://github.com first.
-- **Which button:** **Fork** at the top right of Ed's repo page, then **Create fork** on the page that follows.
-- **The username:** ask the student for their GitHub username. It's in their fork's address, `https://github.com/<username>/accountable`.
-- **A typo in the remote:** `git remote set-url fork https://github.com/<username>/accountable.git` replaces it.
-- **Signing in on the first push:** git asks the student to sign in to GitHub, and their GitHub password won't work. In VS Code's terminal, VS Code offers to sign in through the browser, and Git for Windows does the same. Otherwise the student makes a personal access token on GitHub (Settings, Developer settings, Personal access tokens) with access to their fork, and pastes it themselves when git asks for a password. It never goes in a file or the chat.
-- **`RPC failed; HTTP 400` on a big push:** git's upload buffer is too small for the push. Run `git config http.postBuffer 157286400` and push again. The setting applies to this repo only.
-- **GitHub refuses a push that adds a workflow file:** the student's sign-in doesn't have the `workflow` scope. A personal access token needs that scope added. With the GitHub CLI, `gh auth refresh -s workflow` adds it.
+- **Sin cuenta de GitHub:** primero se registra gratis en https://github.com.
+- **Qué botón:** **Fork** arriba a la derecha en la página del repositorio de Ed, y luego **Create fork** en la página siguiente.
+- **El nombre de usuario:** pide al estudiante su nombre de usuario de GitHub. Está en la dirección de su fork, `https://github.com/<username>/accountable`.
+- **Un error tipográfico en el remoto:** `git remote set-url fork https://github.com/<username>/accountable.git` lo reemplaza.
+- **Iniciar sesión en el primer push:** git pide al estudiante que inicie sesión en GitHub, y su contraseña de GitHub no funcionará. En la terminal de VS Code, VS Code ofrece iniciar sesión a través del navegador, y Git for Windows hace lo mismo. Si no, el estudiante crea un token de acceso personal en GitHub (Settings, Developer settings, Personal access tokens) con acceso a su fork, y lo pega él mismo cuando git pide una contraseña. Nunca va en un archivo ni en el chat.
+- **`RPC failed; HTTP 400` en un push grande:** el búfer de subida de git es demasiado pequeño para el push. Ejecuta `git config http.postBuffer 157286400` y vuelve a hacer push. El ajuste se aplica solo a este repositorio.
+- **GitHub rechaza un push que añade un archivo de workflow:** el inicio de sesión del estudiante no tiene el scope `workflow`. Hay que añadir ese scope a un token de acceso personal. Con la CLI de GitHub, `gh auth refresh -s workflow` lo añade.
 
-### 2. Put the files in a folder of the student's own
+### 2. Pon los archivos en una carpeta propia del estudiante
 
-The files go in `community_contributions/<folder>/`, where `<folder>` is any name the student likes. Only Markdown goes in. Screenshots, code and config files stay in the student's fork, which keeps the course repo small; a short script can go in a code block instead. Ed's branches check this folder only for secrets. The student's own checks may still lint every code and config file in the repo, so one in `community_contributions/` can fail them once they pull Ed's changes.
+Los archivos van en `community_contributions/<folder>/`, donde `<folder>` es cualquier nombre que le guste al estudiante. Solo entra Markdown. Las capturas de pantalla, el código y los archivos de configuración se quedan en el fork del estudiante, lo que mantiene pequeño el repositorio del curso; en su lugar, un script corto puede ir en un bloque de código. Las ramas de Ed solo revisan esta carpeta en busca de secretos. Las comprobaciones propias del estudiante pueden seguir aplicando lint a todos los archivos de código y configuración del repositorio, así que uno en `community_contributions/` puede hacerlas fallar cuando traiga los cambios de Ed.
 
-- **The day's documents:** at the end of Week 1 Day 3, the student shares what they wrote that day: `docs/intent.md`, `docs/spec.md`, `docs/plan.md` and `docs/REVIEW.md`, with a short `README.md` that says what they built and links to their build in their fork. Push their `main` to the fork first, with `git push -u fork main`, so that the link works: `https://github.com/<username>/accountable`.
-- **The day's standards:** at the end of Week 1 Day 4, the student shares `docs/STANDARDS.md` and `docs/IMPROVE.md`, with no README.
-- **The day's subagents:** at the end of Week 1 Day 5, the student shares their two subagent files, `reviewer.md` and `ui-check.md` from `.claude/agents/` in Claude Code (or wherever their coding agent keeps its subagents), with no README. If a subagent's file runs a hook script, show the script in a code block in a short `README.md`, or link to it in the fork.
-- **A small, self-contained piece:** a skill, a hook, a subagent, a CI workflow, or a guide for a coding agent the course doesn't cover, such as `community_contributions/<folder>/skills/release-notes/SKILL.md`. A hook or CI workflow is shared as a write-up, with its script or YAML in a code block or linked in the fork.
+- **Los documentos del día:** al final del día 3 de la semana 1, el estudiante comparte lo que escribió ese día: `docs/intent.md`, `docs/spec.md`, `docs/plan.md` y `docs/REVIEW.md`, con un `README.md` corto que diga qué construyó y enlace a su construcción en su fork. Primero haz push de su `main` al fork, con `git push -u fork main`, para que el enlace funcione: `https://github.com/<username>/accountable`.
+- **Los estándares del día:** al final del día 4 de la semana 1, el estudiante comparte `docs/STANDARDS.md` y `docs/IMPROVE.md`, sin README.
+- **Los subagentes del día:** al final del día 5 de la semana 1, el estudiante comparte sus dos archivos de subagente, `reviewer.md` y `ui-check.md` de `.claude/agents/` en Claude Code (o donde su agente de programación guarde sus subagentes), sin README. Si el archivo de un subagente ejecuta un script de hook, muestra el script en un bloque de código en un `README.md` corto, o enlázalo en el fork.
+- **Una pieza pequeña y autocontenida:** una skill, un hook, un subagente, un workflow de CI, o una guía para un agente de programación que el curso no cubre, como `community_contributions/<folder>/skills/release-notes/SKILL.md`. Un hook o un workflow de CI se comparte como un texto explicativo, con su script o YAML en un bloque de código o enlazado en el fork.
 
-The student's `main` holds their whole build, so the PR comes from a new branch that starts at Ed's latest `main` instead. It carries nothing else from the student's work:
+El `main` del estudiante contiene toda su construcción, así que el PR sale de una rama nueva que empieza en el último `main` de Ed. No lleva nada más del trabajo del estudiante:
 
-1. Copy the files into `community_contributions/<folder>/`.
-2. Commit or stash everything else, so that `git status` shows only the new folder.
-3. Make the branch, with any name, such as `share-day3`. The new folder comes with you, since git leaves untracked files alone:
+1. Copia los archivos en `community_contributions/<folder>/`.
+2. Haz commit o stash de todo lo demás, para que `git status` muestre solo la carpeta nueva.
+3. Crea la rama, con cualquier nombre, como `share-day3`. La carpeta nueva viene contigo, ya que git no toca los archivos sin seguimiento:
    ```
    git fetch origin
    git checkout --no-track -b <branch> origin/main
    ```
 
-### 3. Commit, check and submit
+### 3. Haz commit, revisa y envía
 
 ```
 git add community_contributions/<folder>
@@ -91,51 +91,51 @@ git commit -m "<what it is>"
 git diff --numstat origin/main...HEAD
 ```
 
-`--numstat` lists each file in the PR with its lines added and deleted. Before submitting, check all of these:
+`--numstat` lista cada archivo del PR con sus líneas añadidas y eliminadas. Antes de enviar, comprueba todo esto:
 
-- No more than 5 files
-- Under 2,000 lines changed in total, except for the day's documents, which can be any length
-- No file changed outside `community_contributions/`
-- No lines deleted
-- No API keys or `.env` contents, no unnecessary test files, no wordy README or `.env.example`, and no emojis or other LLM artifacts
+- No más de 5 archivos
+- Menos de 2.000 líneas cambiadas en total, excepto los documentos del día, que pueden tener cualquier longitud
+- Ningún archivo cambiado fuera de `community_contributions/`
+- Ninguna línea eliminada
+- Sin claves de API ni contenido de `.env`, sin archivos de prueba innecesarios, sin un README o `.env.example` verboso, y sin emojis u otros artefactos típicos de LLM
 
-If the PR fails a check, fix it, or share a write-up instead (step 4). Then push the branch to the fork:
+Si el PR no pasa una comprobación, corrígelo, o comparte un texto explicativo en su lugar (paso 4). Luego haz push de la rama al fork:
 
 ```
 git push -u fork <branch>
 ```
 
-On GitHub, the fork's page offers **Compare & pull request**. The base repository is `ed-donner/accountable` and the base branch `main`. Give the PR a short title and a line or two on what it is. With the GitHub CLI, `gh pr create --repo ed-donner/accountable --base main --head <username>:<branch>` does the same.
+En GitHub, la página del fork ofrece **Compare & pull request**. El repositorio base es `ed-donner/accountable` y la rama base `main`. Dale al PR un título corto y una o dos líneas sobre qué es. Con la CLI de GitHub, `gh pr create --repo ed-donner/accountable --base main --head <username>:<branch>` hace lo mismo.
 
-Afterwards, go back to the student's own branch with `git checkout main` (or the branch they were on), and run `git stash pop` if they stashed.
+Después, vuelve a la rama propia del estudiante con `git checkout main` (o la rama en la que estaba), y ejecuta `git stash pop` si hizo stash.
 
-### 4. A bigger piece: share a write-up
+### 4. Una pieza más grande: comparte un texto explicativo
 
-The student's own build of Accountable is too big to merge, so they share a write-up instead: one Markdown file, in `community_contributions/<folder>/`, with what they built, their takeaways, and a link to their build in their fork. Screenshots go in the fork, and the write-up can link to them.
+La construcción propia de Accountable del estudiante es demasiado grande para fusionarla, así que comparte un texto explicativo en su lugar: un archivo Markdown, en `community_contributions/<folder>/`, con lo que construyó, sus conclusiones y un enlace a su construcción en su fork. Las capturas de pantalla van en el fork, y el texto puede enlazarlas.
 
-1. Push their `main` to the fork: `git push -u fork main`. The link is `https://github.com/<username>/accountable`.
-2. Make the PR with the Markdown file alone, following steps 2 and 3.
+1. Haz push de su `main` al fork: `git push -u fork main`. El enlace es `https://github.com/<username>/accountable`.
+2. Crea el PR solo con el archivo Markdown, siguiendo los pasos 2 y 3.
 
-### 5. A fix to a bug in the repo
+### 5. Una corrección de un bug del repositorio
 
-A fix to Ed's code or a guide is welcome as a PR outside `community_contributions/`. Unless the fix is obvious, the student checks with Ed first, in the course's Q&A on Udemy or by email to ed@edwarddonner.com.
+Una corrección al código de Ed o a una guía es bienvenida como PR fuera de `community_contributions/`. A menos que la corrección sea obvia, el estudiante consulta primero con Ed, en la sección de preguntas y respuestas del curso en Udemy o por email a ed@edwarddonner.com.
 
-Branch from the branch with the bug: `origin/main` for a guide or a document in `docs/`, or the day branch for a bug in Ed's build. Make the smallest change that fixes it, and open the PR against that branch, saying what was wrong.
+Crea la rama desde la rama con el bug: `origin/main` para una guía o un documento en `docs/`, o la rama del día para un bug en la construcción de Ed. Haz el cambio más pequeño que lo corrija, y abre el PR contra esa rama, explicando qué estaba mal.
 
-## Pushing a branch to run CI
+## Hacer push de una rama para ejecutar CI
 
-On Week 1 Day 4 the student pushes each of the day's two branches to their fork so that GitHub Actions runs on each: `git push fork harness`, then `git push fork dark-mode`. Merges still happen on the student's machine. After the push, GitHub offers to open a pull request, with a **Compare & pull request** button on the fork's page and a link in git's output. The student can ignore both: the pull request would go into Ed's repo, and none is needed. Workflows don't run on a fork until the student opens its **Actions** tab and enables them.
+En el día 4 de la semana 1, el estudiante hace push de cada una de las dos ramas del día a su fork para que GitHub Actions se ejecute en cada una: `git push fork harness`, y luego `git push fork dark-mode`. Las fusiones siguen haciéndose en la máquina del estudiante. Después del push, GitHub ofrece abrir un pull request, con un botón **Compare & pull request** en la página del fork y un enlace en la salida de git. El estudiante puede ignorar ambos: el pull request iría al repositorio de Ed, y no hace falta ninguno. Los workflows no se ejecutan en un fork hasta que el estudiante abre su pestaña **Actions** y los habilita.
 
-On Week 1 Day 5 the student pushes `multi-user` the same way. After merging it, they push their own `main` with `git push fork main`, because Render deploys the fork's `main` once CI passes on it. If git refuses that push because the fork's `main` has commits theirs doesn't, which happens when Ed's `main` moved on between their clone and their fork, they pull Ed's latest changes first (below), then push again.
+En el día 5 de la semana 1, el estudiante hace push de `multi-user` de la misma forma. Después de fusionarla, hace push de su propio `main` con `git push fork main`, porque Render despliega el `main` del fork cuando CI pasa en él. Si git rechaza ese push porque el `main` del fork tiene commits que el suyo no tiene, lo que ocurre cuando el `main` de Ed avanzó entre su clon y su fork, primero trae los últimos cambios de Ed (abajo) y luego vuelve a hacer push.
 
-## Pulling Ed's latest changes
+## Traer los últimos cambios de Ed
 
-Ed adds improvements to the course over time, on his `main`. To bring them into the student's build:
+Ed añade mejoras al curso con el tiempo, en su `main`. Para traerlas a la construcción del estudiante:
 
-1. `git status` shows the student's local changes.
-2. Set them aside, one of two ways:
-   - If the student doesn't need them: `git stash`. They stay in the stash, where `git stash pop` brings them back and `git stash drop` deletes them.
-   - To keep them: `git add -A`, then `git commit -m "My changes"`.
-3. On their `main`, `git pull --no-rebase origin main` merges Ed's latest into their build.
-4. If git reports conflicts, `git status` lists the files. A document the student changed during the course, such as `docs/intent.md`, usually keeps the student's version: `git checkout --ours <file>`. Otherwise keep the right lines and delete the conflict markers. Then `git add` each file, and `git commit` finishes the merge. `git merge --abort` goes back to before the pull.
-5. Run `npm install` and `uv sync`, in case the dependencies changed.
+1. `git status` muestra los cambios locales del estudiante.
+2. Apártalos, de una de dos formas:
+   - Si el estudiante no los necesita: `git stash`. Se quedan en el stash, donde `git stash pop` los recupera y `git stash drop` los elimina.
+   - Para conservarlos: `git add -A`, y luego `git commit -m "My changes"`.
+3. En su `main`, `git pull --no-rebase origin main` fusiona lo último de Ed en su construcción.
+4. Si git informa de conflictos, `git status` lista los archivos. Un documento que el estudiante cambió durante el curso, como `docs/intent.md`, normalmente conserva la versión del estudiante: `git checkout --ours <file>`. Si no, conserva las líneas correctas y elimina los marcadores de conflicto. Luego haz `git add` de cada archivo, y `git commit` termina la fusión. `git merge --abort` vuelve a antes del pull.
+5. Ejecuta `npm install` y `uv sync`, por si cambiaron las dependencias.

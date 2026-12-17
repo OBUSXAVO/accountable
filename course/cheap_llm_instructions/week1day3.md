@@ -1,160 +1,160 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the prompts on my Week 1 Day 3 slides and the main instructions in [course/instructions/week1day3.md](../instructions/week1day3.md). They're more suitable if you're working with cheap or free models. You follow the same six stages as the lecture with a much smaller build.
+Estas instrucciones se basan en los prompts de mis diapositivas del día 3 de la semana 1 y en las instrucciones principales de [course/instructions/week1day3.md](../instructions/week1day3.md). Son más adecuadas si trabajas con modelos baratos o gratuitos. Sigues las mismas seis etapas que en la clase con una construcción mucho más pequeña.
 
-**The route through the course.** You build a simpler CRM: the MVP today, a harness and dark mode on Day 4, sign-in and a deploy to Render on Day 5, and a pipeline board on Week 2 Day 5. Week 2 Days 2 to 4 are lectures only. My branches hold my full build, which is much bigger than this one, so stay on your own build throughout.
+**La vía a lo largo del curso.** Construyes un CRM más sencillo: el MVP hoy, un harness y modo oscuro el día 4, inicio de sesión y un despliegue en Render el día 5, y un tablero de pipeline el día 5 de la semana 2. Los días 2 a 4 de la semana 2 son solo clases. Mis ramas contienen mi construcción completa, que es mucho más grande que esta, así que quédate en tu propia construcción todo el tiempo.
 
-**What's different from the main instructions:**
+**Qué es diferente respecto a las instrucciones principales:**
 
-- A smaller MVP with four pages and three kinds of record. The pages are a dashboard with two charts, and tables with an Add form. There's no editing, deleting, search, pipeline board or activities.
-- At the start of Plan, you replace `docs/intent.md` with the smaller intent below.
-- Your agent makes one mockup of the dashboard, and you check it by eye. There are no Playwright screenshots.
-- Your agent builds one phase per session, and you commit after each phase.
-- A few tests at each level is enough.
-- You compare the app with the mockup yourself.
+- Un MVP más pequeño con cuatro páginas y tres tipos de registro. Las páginas son un dashboard con dos gráficos, y tablas con un formulario para añadir. No hay edición, eliminación, búsqueda, tablero de pipeline ni actividades.
+- Al principio de Plan, reemplazas `docs/intent.md` con la intención más pequeña de abajo.
+- Tu agente hace un mockup del dashboard, y tú lo revisas a simple vista. No hay capturas de pantalla con Playwright.
+- Tu agente construye una fase por sesión, y haces commit después de cada fase.
+- Unas pocas pruebas en cada nivel son suficientes.
+- Comparas la aplicación con el mockup tú mismo.
 
-# Week 1 Day 3 instructions
+# Instrucciones de la semana 1, día 3
 
-## Working with a cheap or free model
+## Trabajar con un modelo barato o gratuito
 
-- **One step at a time.** Start a fresh session whenever a step says so, and whenever the agent starts going in circles. A fresh session has a clean context, and `docs/plan.md` tells it what's done.
-- **Commit after each step that works.** To throw away a bad attempt and go back to your last commit:
+- **Un paso cada vez.** Inicia una sesión nueva siempre que un paso lo diga, y siempre que el agente empiece a dar vueltas. Una sesión nueva tiene un contexto limpio, y `docs/plan.md` le dice lo que está hecho.
+- **Haz commit después de cada paso que funcione.** Para descartar un intento fallido y volver a tu último commit:
 
   ```
   git restore .
   git clean -fd
   ```
 
-- **Ask a smaller question when a step fails twice.** Describe one thing that's wrong, such as "The dashboard's bar chart is empty. Find the root cause and fix it."
-- **Usage limits.** Free models and free plans limit how much you can use them each day or week, and the guide for your agent in [course/coding_agents/](../coding_agents/) says what they are. If you reach a limit, carry on once it resets, in a fresh session.
+- **Haz una pregunta más pequeña cuando un paso falle dos veces.** Describe una sola cosa que esté mal, como "El gráfico de barras del dashboard está vacío. Encuentra la causa raíz y corrígela."
+- **Límites de uso.** Los modelos gratuitos y los planes gratuitos limitan cuánto puedes usarlos cada día o semana, y la guía de tu agente en [course/coding_agents/](../coding_agents/) dice cuáles son. Si alcanzas un límite, continúa una vez que se restablezca, en una sesión nueva.
 
-## Fork the repo
+## Haz un fork del repositorio
 
-You share today's documents in a pull request at the end of the day, and that needs your own fork:
+Compartes los documentos de hoy en un pull request al final del día, y para eso necesitas tu propio fork:
 
-1. Open https://github.com/ed-donner/accountable and click **Fork**, then **Create fork**.
-2. Add your fork as a second remote, with your GitHub username in place of `<username>`:
+1. Abre https://github.com/ed-donner/accountable y haz clic en **Fork**, luego en **Create fork**.
+2. Añade tu fork como segundo remoto, con tu nombre de usuario de GitHub en lugar de `<username>`:
 
 ```
 git remote add fork https://github.com/<username>/accountable.git
 ```
 
-Your coding agent can explain each step.
+Tu agente de programación puede explicarte cada paso.
 
-## Start the branch
+## Crea la rama
 
-From your own `main`, with yesterday's setup committed:
+Desde tu propio `main`, con la configuración de ayer ya en un commit:
 
 ```
 git checkout main
 git checkout -b mvp
 ```
 
-## Stage 1: Plan
+## Etapa 1: Plan
 
 ````
-Replace everything in docs/intent.md with the text below. Then read it with docs/TECH_STACK.md and ask me about anything unclear, at most three questions. Update docs/intent.md with my answers.
+Reemplaza todo el contenido de docs/intent.md con el texto de abajo. Luego léelo junto con docs/TECH_STACK.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza docs/intent.md con mis respuestas.
 
-# Intent: the Accountable MVP
+# Intención: el MVP de Accountable
 
-## Problem
+## Problema
 
-A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies we deal with, who our contacts are or what's in the sales pipeline.
+Una pequeña empresa lleva el control de sus clientes y ventas en hojas de cálculo, bandejas de entrada y en la cabeza de la gente. Nadie puede ver de un vistazo con qué empresas tratamos, quiénes son nuestros contactos ni qué hay en el pipeline de ventas.
 
-## Proposed outcome
+## Resultado propuesto
 
-Accountable is a business management system that starts as a sales CRM. This first version, the MVP, is a simple sales CRM for one person, running on their own computer. It should look clean and professional.
+Accountable es un sistema de gestión empresarial que empieza como un CRM de ventas. Esta primera versión, el MVP, es un CRM de ventas sencillo para una sola persona, que se ejecuta en su propio ordenador. Debe verse limpio y profesional.
 
-### Four pages
+### Cuatro páginas
 
-A navigation bar at the top links to four pages:
+Una barra de navegación en la parte superior enlaza a cuatro páginas:
 
-- **Dashboard**, the landing page: three figures (the number of open deals, the value of the open pipeline and the revenue won this month), a bar chart of the open pipeline's value by stage, and a bar chart of the revenue won in each of the last six months.
-- **Organizations**: a table of the companies we do business with.
-- **Contacts**: a table of the people we deal with.
-- **Deals**: a table of the potential sales.
+- **Dashboard**, la página de inicio: tres cifras (el número de acuerdos abiertos, el valor del pipeline abierto y los ingresos ganados este mes), un gráfico de barras del valor del pipeline abierto por etapa, y un gráfico de barras de los ingresos ganados en cada uno de los últimos seis meses.
+- **Organizaciones**: una tabla de las empresas con las que hacemos negocios.
+- **Contactos**: una tabla de las personas con las que tratamos.
+- **Acuerdos**: una tabla de las ventas potenciales.
 
-Each table lists its records, newest first, with an Add button that opens a short form for a new record.
+Cada tabla lista sus registros, del más reciente al más antiguo, con un botón Añadir que abre un formulario corto para un registro nuevo.
 
-### Three kinds of record
+### Tres tipos de registro
 
-- **Organization**: name, industry and website.
-- **Contact**: name, email, the organization they belong to, and a status (lead, qualified or customer).
-- **Deal**: name, the organization it's with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, and its expected or actual close date.
+- **Organización**: nombre, sector y sitio web.
+- **Contacto**: nombre, email, la organización a la que pertenece y un estado (lead, cualificado o cliente).
+- **Acuerdo**: nombre, la organización con la que se negocia, su etapa (Nuevo, Cualificado, Propuesta, Negociación, Ganado o Perdido), su valor en dólares estadounidenses y su fecha de cierre prevista o real.
 
-### Sample data
+### Datos de ejemplo
 
-Accountable comes with sample data, so every page has something on it the first time it starts: about ten organizations, twenty contacts and twenty deals across every stage, including deals won in each of the last six months.
+Accountable viene con datos de ejemplo, para que cada página tenga algo desde el primer arranque: unas diez organizaciones, veinte contactos y veinte acuerdos en todas las etapas, incluidos acuerdos ganados en cada uno de los últimos seis meses.
 
-### Look and feel
+### Aspecto y experiencia
 
-The look follows Accountable's brand guidelines. The MVP is light mode, designed for a laptop or desktop screen.
+El aspecto sigue las directrices de marca de Accountable. El MVP es en modo claro, diseñado para una pantalla de portátil o de escritorio.
 
-## Affected users and systems
+## Usuarios y sistemas afectados
 
-- One salesperson, using Accountable on their own computer.
-- No other systems are involved yet.
+- Un comercial, que usa Accountable en su propio ordenador.
+- Todavía no hay otros sistemas implicados.
 
-## Constraints
+## Restricciones
 
-- The technology in docs/TECH_STACK.md, kept as simple as possible.
-- It runs locally with npm run dev and needs no internet connection to use.
-- Every record added is still there after a refresh and after a restart.
-- npm run seed resets the data to the sample data.
-- The tests are a few backend unit tests, a few frontend unit tests and one end-to-end test that opens each page.
-- Not in the MVP: editing or deleting records, a page for each record, search, sorting or filters, a pipeline board, activities or follow-ups, sign-in, dark mode or a layout for phones.
+- La tecnología de docs/TECH_STACK.md, lo más sencilla posible.
+- Se ejecuta en local con npm run dev y no necesita conexión a internet para usarse.
+- Cada registro añadido sigue ahí después de refrescar y después de reiniciar.
+- npm run seed restablece los datos a los datos de ejemplo.
+- Las pruebas son unas pocas pruebas unitarias del backend, unas pocas pruebas unitarias del frontend y una prueba end-to-end que abre cada página.
+- Fuera del MVP: editar o eliminar registros, una página para cada registro, búsqueda, ordenación o filtros, un tablero de pipeline, actividades o seguimientos, inicio de sesión, modo oscuro o un diseño para móviles.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run dev starts Accountable, and the browser shows the dashboard with sample data on every page.
-2. An organization, a contact and a deal can each be added from their page, and each one is still there after a refresh and a restart.
-3. The dashboard's figures and charts match the data, and they change when a deal is added.
-4. npm test passes.
-5. Every page looks clean and follows the brand.
+1. npm run dev arranca Accountable, y el navegador muestra el dashboard con datos de ejemplo en todas las páginas.
+2. Una organización, un contacto y un acuerdo se pueden añadir cada uno desde su página, y cada uno sigue ahí después de refrescar y de reiniciar.
+3. Las cifras y los gráficos del dashboard coinciden con los datos, y cambian cuando se añade un acuerdo.
+4. npm test pasa.
+5. Todas las páginas se ven limpias y siguen la marca.
 
-## Open questions
+## Preguntas abiertas
 
-- Editing records, a pipeline board, sign-in and sharing Accountable with the team come later.
+- Editar registros, un tablero de pipeline, el inicio de sesión y compartir Accountable con el equipo vienen más adelante.
 ````
 
-Read the changes in VS Code's Source Control view and fix anything the agent got wrong.
+Lee los cambios en la vista Source Control de VS Code y corrige cualquier cosa que el agente haya entendido mal.
 
 ```
 git add .
 git commit -m "Plan: intent.md agreed"
 ```
 
-## Stage 2: Design
+## Etapa 2: Design
 
-### The spec
+### La especificación
 
 ```
-Read docs/intent.md and write docs/spec.md with the requirements and the design for the MVP. Keep it short. Use the brand skill. List any concerns at the top.
+Lee docs/intent.md y escribe docs/spec.md con los requisitos y el diseño del MVP. Mantenlo corto. Usa la skill brand. Enumera cualquier duda al principio.
 ```
 
-Check it against the problem and the open questions in `docs/intent.md`, and answer the concerns.
+Revísala contra el problema y las preguntas abiertas de `docs/intent.md`, y responde a las dudas.
 
 ```
 git add .
 git commit -m "Design: spec.md"
 ```
 
-### The mockup
+### El mockup
 
 ```
-Make one mockup of the MVP's dashboard as an HTML file in docs/mockups/, following docs/spec.md and the brand skill.
+Haz un mockup del dashboard del MVP como un archivo HTML en docs/mockups/, siguiendo docs/spec.md y la skill brand.
 ```
 
-Open it in your browser: in VS Code's Explorer, right-click the HTML file, choose **Reveal in Finder** (**Reveal in File Explorer** on a PC) and double-click it. If you'd like changes:
+Ábrelo en tu navegador: en el Explorador de VS Code, haz clic derecho en el archivo HTML, elige **Reveal in Finder** (**Reveal in File Explorer** en un PC) y haz doble clic en él. Si quieres cambios:
 
 ```
-Change the mockup: [your notes]
+Cambia el mockup: [tus notas]
 ```
 
-When you're happy with it:
+Cuando estés contento con él:
 
 ```
-Add a line to docs/spec.md that the dashboard follows the mockup in docs/mockups/.
+Añade una línea a docs/spec.md diciendo que el dashboard sigue el mockup de docs/mockups/.
 ```
 
 ```
@@ -162,27 +162,27 @@ git add .
 git commit -m "Design: mockup"
 ```
 
-## Stage 3: Build
+## Etapa 3: Build
 
-### Write the plan
+### Escribe el plan
 
 ```
-Read docs/intent.md and docs/spec.md and write docs/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in at most four phases, each small enough to build in one session. Proof lists the unit and end-to-end tests. Don't write any code yet.
+Lee docs/intent.md y docs/spec.md y escribe docs/plan.md con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Ordena el trabajo en como máximo cuatro fases, cada una lo bastante pequeña para construirla en una sesión. Pruebas enumera las pruebas unitarias y end-to-end. No escribas código todavía.
 ```
 
-Read the plan and ask about anything you don't follow.
+Lee el plan y pregunta sobre cualquier cosa que no entiendas.
 
 ```
 git add .
 git commit -m "Build: plan.md"
 ```
 
-### Build one phase at a time
+### Construye una fase cada vez
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Read docs/plan.md and implement the first phase that isn't marked done, and only that phase. Write its tests and run them. Then mark the phase done in docs/plan.md. Leave the commits to me.
+Lee docs/plan.md e implementa la primera fase que no esté marcada como hecha, y solo esa fase. Escribe sus pruebas y ejecútalas. Luego marca la fase como hecha en docs/plan.md. Déjame los commits a mí.
 ```
 
 ```
@@ -190,18 +190,18 @@ git add .
 git commit -m "Build: phase 1"
 ```
 
-Repeat for each phase, in a fresh session each time, with the phase's number in the commit message. When every phase is marked done, carry on to Test.
+Repite para cada fase, en una sesión nueva cada vez, con el número de la fase en el mensaje del commit. Cuando todas las fases estén marcadas como hechas, continúa con Test.
 
-## Stage 4: Test
-
-```
-Make sure npm test runs all the unit and end-to-end tests and fails if any fail. Add it to AGENTS.md, run it, fix failures until it passes, and show me the output.
-```
-
-Then start the app the way `docs/STATUS.md` says, open it in your browser and compare the dashboard with your mockup. Go through the success criteria in `docs/intent.md`. If something's off:
+## Etapa 4: Test
 
 ```
-Here's what's wrong: [your notes]. Fix it, then run npm test.
+Asegúrate de que npm test ejecuta todas las pruebas unitarias y end-to-end y falla si alguna falla. Añádelo a AGENTS.md, ejecútalo, corrige los fallos hasta que pase y muéstrame la salida.
+```
+
+Luego arranca la aplicación como indica `docs/STATUS.md`, ábrela en tu navegador y compara el dashboard con tu mockup. Repasa los criterios de éxito de `docs/intent.md`. Si algo no está bien:
+
+```
+Esto es lo que está mal: [tus notas]. Corrígelo, y luego ejecuta npm test.
 ```
 
 ```
@@ -209,46 +209,46 @@ git add .
 git commit -m "Test: check command"
 ```
 
-## Stage 5: Deploy
+## Etapa 5: Deploy
 
-### Write the review policy
+### Escribe la política de revisión
 
-A review policy is your judgment about what matters in this project, so you write this file yourself. Add a new file, `docs/REVIEW.md`, with the contents below. Change anything you'd judge differently.
+Una política de revisión es tu criterio sobre lo que importa en este proyecto, así que este archivo lo escribes tú. Añade un archivo nuevo, `docs/REVIEW.md`, con el contenido de abajo. Cambia cualquier cosa que tú juzgarías de otra forma.
 
 ```markdown
-# Review policy
+# Política de revisión
 
-Every change is reviewed against this policy before it merges. The reviewer reports its findings and doesn't change any code.
+Cada cambio se revisa contra esta política antes de fusionarse. El revisor informa de sus hallazgos y no cambia ningún código.
 
-## Passes
+## Pasadas
 
-Make a separate pass over every change for each of these:
+Haz una pasada separada sobre cada cambio para cada uno de estos puntos:
 
-- **Bugs:** the code does what it's meant to, including when something goes wrong.
-- **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
-- **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra.
+- **Bugs:** el código hace lo que debe, incluso cuando algo sale mal.
+- **Seguridad:** no se exponen secretos ni datos personales, y nadie puede hacer lo que no debería.
+- **Coincide con spec.md y plan.md:** el cambio hace lo que dicen esos documentos, sin que falte nada y sin nada de más.
 
-## Important
+## Importante
 
-An Important finding must be fixed before the change merges. A finding is Important if the change breaks behavior that should work, leaks data or breaks a rule in AGENTS.md.
+Un hallazgo Importante debe corregirse antes de que el cambio se fusione. Un hallazgo es Importante si el cambio rompe un comportamiento que debería funcionar, filtra datos o incumple una regla de AGENTS.md.
 
-## Nits
+## Detalles menores
 
-A nit is a small point, such as style or naming, that doesn't block the merge. Report at most five per review.
+Un detalle menor (nit) es un punto pequeño, como el estilo o los nombres, que no bloquea la fusión. Informa de cinco como máximo por revisión.
 ```
 
-### Review the branch
+### Revisa la rama
 
-Start a fresh session, then:
-
-```
-Review this branch against main with docs/REVIEW.md. Report only, skip style.
-```
-
-Then, in the same session:
+Inicia una sesión nueva, y luego:
 
 ```
-Fix the Important findings. Run npm test when you're done. Leave the commits to me.
+Revisa esta rama contra main con docs/REVIEW.md. Solo informa, omite el estilo.
+```
+
+Luego, en la misma sesión:
+
+```
+Corrige los hallazgos importantes. Ejecuta npm test cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -256,9 +256,9 @@ git add .
 git commit -m "Deploy: review fixes"
 ```
 
-### Merge it
+### Fusiónala
 
-Run `npm test` yourself. If it passes:
+Ejecuta `npm test` tú mismo. Si pasa:
 
 ```
 git checkout main
@@ -266,12 +266,12 @@ git merge mvp
 git branch -d mvp
 ```
 
-## Stage 6: Maintain
+## Etapa 6: Maintain
 
-Start the app and use it like a salesperson would: add an organization, a contact and a deal, and watch the dashboard change. Then:
+Arranca la aplicación y úsala como lo haría un comercial: añade una organización, un contacto y un acuerdo, y observa cómo cambia el dashboard. Luego:
 
 ```
-Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each.
+Esto es lo que noté usando la aplicación: [tus notas]. Añádelo a docs/STATUS.md en Ideas para más adelante, una línea cada una.
 ```
 
 ```
@@ -279,10 +279,10 @@ git add .
 git commit -m "Maintain: ideas for later"
 ```
 
-## Share your documents
+## Comparte tus documentos
 
 ```
-Share today's documents in a pull request to community_contributions, following course/for_agents/AGENT_GIT_GUIDE.md.
+Comparte los documentos de hoy en un pull request a community_contributions, siguiendo course/for_agents/AGENT_GIT_GUIDE.md.
 ```
 
-Approve the push when your agent asks, then check the pull request on GitHub.
+Aprueba el push cuando tu agente lo pida, y luego revisa el pull request en GitHub.

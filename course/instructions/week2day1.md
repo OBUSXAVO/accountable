@@ -1,68 +1,68 @@
-# Week 2 Day 1 instructions
+# Instrucciones de la semana 2, día 1
 
-My git worktree demo from the end of the day, if you'd like to follow along. It runs in a throwaway repo, so it doesn't touch Accountable.
+Mi demo de git worktrees del final del día, por si quieres seguirla. Se ejecuta en un repositorio desechable, así que no toca Accountable.
 
 ## Git worktrees
 
-### Set up a throwaway repo
+### Prepara un repositorio desechable
 
-In a terminal in your `accountable` folder, go up one level, so that the demo sits beside `accountable` rather than inside it:
+En una terminal en tu carpeta `accountable`, sube un nivel, para que la demo quede junto a `accountable` en lugar de dentro:
 
 ```
 cd ..
 git init -b main demo
 ```
 
-Open the `demo` folder in VS Code (File > Open Folder) and open its terminal (Terminal > New Terminal). In the Explorer, right-click and choose New File, call it `README.md`, type `# Demo` in it and save. Then:
+Abre la carpeta `demo` en VS Code (File > Open Folder) y abre su terminal (Terminal > New Terminal). En el Explorador, haz clic derecho y elige New File, llámalo `README.md`, escribe `# Demo` en él y guárdalo. Luego:
 
 ```
 git add README.md
 git commit -m "First commit"
 ```
 
-### Add a worktree
+### Añade un worktree
 
 ```
 git worktree add ../demo-feature -b feature
 git worktree list
 ```
 
-Git prints "Preparing worktree (new branch 'feature')", and the list shows two folders: `demo` on `[main]` and `demo-feature` on `[feature]`.
+Git imprime "Preparing worktree (new branch 'feature')", y la lista muestra dos carpetas: `demo` en `[main]` y `demo-feature` en `[feature]`.
 
-### Work in the second folder
+### Trabaja en la segunda carpeta
 
-Open `demo-feature` in a second VS Code window (File > New Window, then File > Open Folder). In its Explorer, right-click and create a new file called `feature.txt`, type a line in it and save. Then, in that window's terminal:
+Abre `demo-feature` en una segunda ventana de VS Code (File > New Window, luego File > Open Folder). En su Explorador, haz clic derecho y crea un archivo nuevo llamado `feature.txt`, escribe una línea en él y guárdalo. Luego, en la terminal de esa ventana:
 
 ```
 git add feature.txt
 git commit -m "Add the feature"
 ```
 
-### Back in the first folder
+### De vuelta en la primera carpeta
 
-In the `demo` window's terminal:
+En la terminal de la ventana `demo`:
 
 ```
 ls
 ```
 
-Only `README.md` is there, because the first folder still has `main` checked out.
+Solo está `README.md`, porque la primera carpeta sigue teniendo `main` activo.
 
 ```
 git log --oneline feature
 ```
 
-The "Add the feature" commit is there too. Both folders share one repository, so there's nothing to push or pull between them.
+El commit "Add the feature" también está ahí. Ambas carpetas comparten un mismo repositorio, así que no hay nada que enviar ni traer entre ellas.
 
 ```
 git checkout feature
 ```
 
-This fails with "fatal: 'feature' is already checked out at ...", because a branch can be checked out in only one folder at a time.
+Esto falla con "fatal: 'feature' is already checked out at ...", porque una rama solo puede estar activa en una carpeta a la vez.
 
-### Merge and clean up
+### Fusiona y limpia
 
-Close the `demo-feature` window first, then in the `demo` terminal:
+Cierra primero la ventana `demo-feature`, y luego en la terminal de `demo`:
 
 ```
 git merge feature
@@ -70,4 +70,4 @@ git worktree remove ../demo-feature
 git branch -d feature
 ```
 
-The merge is a fast-forward, and `feature.txt` is now in `demo`. When you're done, close the window and delete the `demo` folder.
+La fusión es un fast-forward, y `feature.txt` está ahora en `demo`. Cuando termines, cierra la ventana y elimina la carpeta `demo`.

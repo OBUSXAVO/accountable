@@ -1,30 +1,30 @@
-# Week 1 Day 2 with Antigravity CLI
+# Semana 1, día 2 con Antigravity CLI
 
-Antigravity CLI (`agy`) is Google's coding agent for the terminal. It replaced Gemini CLI for personal Google accounts in June 2026, and it works on a free Google account, which makes it one of the free routes for the course. In the lesson I use Claude Code; this guide covers the same day in Antigravity CLI, run in the VS Code terminal.
+Antigravity CLI (`agy`) es el agente de programación de Google para la terminal. Sustituyó a Gemini CLI para las cuentas personales de Google en junio de 2026, y funciona con una cuenta gratuita de Google, lo que lo convierte en una de las vías gratuitas para el curso. En la lección uso Claude Code; esta guía cubre el mismo día en Antigravity CLI, ejecutado en la terminal de VS Code.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- `/usage` shows how much of your plan's limits is left. `/quota` opens it too.
-- Shift+Tab cycles Antigravity's modes, much as it cycles the permission modes in Claude Code (step 6).
+- `/usage` muestra cuánto queda de los límites de tu plan. `/quota` también lo abre.
+- Shift+Tab recorre los modos de Antigravity, igual que recorre los modos de permisos en Claude Code (paso 6).
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-A personal Google account works on any plan, including the free one, which has a weekly quota. Google AI Pro and Ultra add more quota and more models. The plans are at [antigravity.google/pricing](https://antigravity.google/pricing).
+Una cuenta personal de Google funciona con cualquier plan, incluido el gratuito, que tiene una cuota semanal. Google AI Pro y Ultra añaden más cuota y más modelos. Los planes están en [antigravity.google/pricing](https://antigravity.google/pricing).
 
 Mac:
 
@@ -38,25 +38,25 @@ Windows (PowerShell):
 irm https://antigravity.google/cli/install.ps1 | iex
 ```
 
-The installer may print lines that start with `ERROR: logging before google.Init`. They're harmless: each one reports a step that worked. If `agy` isn't found afterward, open a new terminal. `agy --version` checks the install.
+El instalador puede imprimir líneas que empiezan por `ERROR: logging before google.Init`. Son inofensivas: cada una informa de un paso que funcionó. Si después no se encuentra `agy`, abre una terminal nueva. `agy --version` comprueba la instalación.
 
-Once you've cloned the repo ([../SETUP.md](../SETUP.md)), start Antigravity CLI in your `accountable` folder:
+Una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca Antigravity CLI en tu carpeta `accountable`:
 
 ```bash
 agy
 ```
 
-The first run asks you to choose a color scheme and how to draw the screen, asks whether you trust the folder (say yes), and opens your browser to sign in with your Google account. If you already use the Antigravity app, it may sign you in without asking. `/logout` signs you out.
+La primera ejecución te pide que elijas un esquema de colores y cómo dibujar la pantalla, pregunta si confías en la carpeta (di que sí) y abre tu navegador para iniciar sesión con tu cuenta de Google. Si ya usas la aplicación de Antigravity, puede iniciar sesión sin preguntar. `/logout` cierra la sesión.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what Antigravity reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que Antigravity lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Antigravity reads `AGENTS.md` natively. It also reads `GEMINI.md` and any rules in `.agents/rules/`, in the folder you started in and each folder above it up to the repo root. It loads all of them; none replaces another. This repo has only `AGENTS.md`. `/context` shows which instruction files are loaded.
+Antigravity lee `AGENTS.md` de forma nativa. También lee `GEMINI.md` y cualquier regla en `.agents/rules/`, en la carpeta en la que arrancaste y en cada carpeta por encima hasta la raíz del repositorio. Los carga todos; ninguno reemplaza a otro. Este repositorio solo tiene `AGENTS.md`. `/context` muestra qué archivos de instrucciones están cargados.
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.gemini/AGENTS.md`. The Antigravity app and IDE read it too.
+Tus instrucciones personales para todos los proyectos van en `~/.gemini/AGENTS.md`. La aplicación y el IDE de Antigravity también lo leen.
 
 Mac:
 
@@ -72,35 +72,35 @@ mkdir $HOME\.gemini
 code $HOME\.gemini\AGENTS.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-If you used Gemini CLI before, your `~/.gemini/GEMINI.md` still loads as well.
+Si usaste Gemini CLI antes, tu `~/.gemini/GEMINI.md` también se sigue cargando.
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.agents/` folder, which you commit. It holds `skills/`, `rules/`, `agents/` and `plugins/`, and `mcp_config.json` for the project's MCP servers.
+**En el proyecto:** la carpeta `.agents/`, de la que haces commit. Contiene `skills/`, `rules/`, `agents/` y `plugins/`, y `mcp_config.json` para los servidores MCP del proyecto.
 
-**In your home folder:** `~/.gemini/config/` has the same layout, for all your projects, and the Antigravity app and IDE share it. The CLI's own settings are in `~/.gemini/antigravity-cli/settings.json`.
+**En tu carpeta de inicio:** `~/.gemini/config/` tiene la misma estructura, para todos tus proyectos, y la comparten la aplicación y el IDE de Antigravity. Los ajustes propios de la CLI están en `~/.gemini/antigravity-cli/settings.json`.
 
-**The scopes:** Antigravity has no settings file in the repo. Settings and permission rules live in your home folder, and the project's `.agents/` folder adds skills, rules and MCP servers on top. Instruction files and rules add up rather than replace each other.
+**Los ámbitos:** Antigravity no tiene un archivo de ajustes en el repositorio. Los ajustes y las reglas de permisos viven en tu carpeta de inicio, y la carpeta `.agents/` del proyecto añade skills, reglas y servidores MCP por encima. Los archivos de instrucciones y las reglas se suman en lugar de reemplazarse.
 
-## 5. Settings
+## 5. Ajustes
 
-Antigravity CLI keeps its settings in one file, `~/.gemini/antigravity-cli/settings.json`, which applies to every project. `/config` changes settings and saves them straight away, and so do `/model`, `/effort` and `/permissions`. There's nothing to set today.
+Antigravity CLI guarda sus ajustes en un solo archivo, `~/.gemini/antigravity-cli/settings.json`, que se aplica a todos los proyectos. `/config` cambia los ajustes y los guarda inmediatamente, al igual que `/model`, `/effort` y `/permissions`. Hoy no hay nada que configurar.
 
-## 6. Permissions
+## 6. Permisos
 
-Run `/permissions`. It offers three scopes: **Project**, **Shared** (shared with the Antigravity app and IDE) and **Global** (your `settings.json`). All three live in your home folder, so these rules aren't committed with the repo. Choose **Global** and add these three rules (press A to add one):
+Ejecuta `/permissions`. Ofrece tres ámbitos: **Project**, **Shared** (compartido con la aplicación y el IDE de Antigravity) y **Global** (tu `settings.json`). Los tres viven en tu carpeta de inicio, así que estas reglas no se incluyen en el commit del repositorio. Elige **Global** y añade estas tres reglas (pulsa A para añadir una):
 
 - Allow `command(npm test)`
 - Ask `command(git push)`
 - Deny `read_file(.env)`
 
-Your `settings.json` now includes this:
+Tu `settings.json` incluye ahora esto:
 
 ```json
 "permissions": {
@@ -110,18 +110,18 @@ Your `settings.json` now includes this:
 }
 ```
 
-Deny beats ask, and ask beats allow. Deny rules apply in every mode. `command(git push)` matches any command that starts with those words, such as `git push origin main`.
+Deny gana a ask, y ask gana a allow. Las reglas deny se aplican en todos los modos. `command(git push)` coincide con cualquier comando que empiece por esas palabras, como `git push origin main`.
 
-**Modes.** Press Shift+Tab to cycle through them.
+**Modos.** Pulsa Shift+Tab para recorrerlos.
 
-- **default:** shows each file change as a diff for you to review, and asks before running commands.
-- **accept-edits:** makes file changes without asking, and still asks before commands.
-- **auto:** makes file changes, runs commands in a sandbox, and checks commands that need to leave it. It's the closest match to Claude Code's Auto mode, which I use in the lessons. It needs a personal Google account, and on Windows, Windows 11 24H2 or later; where it isn't available, Shift+Tab skips it.
-- **plan:** works out the steps before it writes code.
+- **default:** muestra cada cambio de archivo como un diff para que lo revises, y pregunta antes de ejecutar comandos.
+- **accept-edits:** hace cambios en archivos sin preguntar, y sigue preguntando antes de los comandos.
+- **auto:** hace cambios en archivos, ejecuta comandos en un sandbox y revisa los comandos que necesitan salir de él. Es lo más parecido al modo Auto de Claude Code, que uso en las lecciones. Necesita una cuenta personal de Google y, en Windows, Windows 11 24H2 o posterior; donde no está disponible, Shift+Tab lo salta.
+- **plan:** planifica los pasos antes de escribir código.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-`agy mcp add` saves servers for you alone, in `~/.gemini/config/mcp_config.json`. For the project, create `.agents/mcp_config.json`:
+`agy mcp add` guarda los servidores solo para ti, en `~/.gemini/config/mcp_config.json`. Para el proyecto, crea `.agents/mcp_config.json`:
 
 ```json
 {
@@ -134,62 +134,62 @@ Deny beats ask, and ask beats allow. Deny rules apply in every mode. `command(gi
 }
 ```
 
-Start `agy` again and run `/mcp` to check that `playwright` is connected. Antigravity asks before each MCP tool call; an allow rule, `mcp(playwright/*)`, stops it asking.
+Vuelve a arrancar `agy` y ejecuta `/mcp` para comprobar que `playwright` está conectado. Antigravity pregunta antes de cada llamada a una herramienta MCP; una regla allow, `mcp(playwright/*)`, hace que deje de preguntar.
 
 ## 8. Code Mode
 
-Antigravity doesn't have Code Mode. It saves context in a different way: at the start the model sees only the names of MCP tools, and it reads a tool's full definition when it needs it. Setting `"eager": true` on a tool loads its definition up front.
+Antigravity no tiene Code Mode. Ahorra contexto de otra forma: al principio el modelo solo ve los nombres de las herramientas MCP, y lee la definición completa de una herramienta cuando la necesita. Fijar `"eager": true` en una herramienta carga su definición desde el principio.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Antigravity reads project skills from `.agents/skills/`, which the other agents in this course read too. Ask Antigravity:
+Antigravity lee las skills del proyecto desde `.agents/skills/`, que también leen los otros agentes de este curso. Pide a Antigravity:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-It asks before running the command that deletes `docs/BRAND.md`; approve it. The new file starts like this, with the brand guidelines below:
+Pregunta antes de ejecutar el comando que elimina `docs/BRAND.md`; apruébalo. El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/skills` to see it alongside Antigravity's built-in skills. Until UI work comes up, only the name and description are in the model's context. Each skill also becomes a slash command, such as `/brand`. If you add a skill during a session, run `/skills reload`.
+Ejecuta `/skills` para verla junto a las skills integradas de Antigravity. Hasta que surja trabajo de UI, solo el nombre y la descripción están en el contexto del modelo. Cada skill también se convierte en un comando slash, como `/brand`. Si añades una skill durante una sesión, ejecuta `/skills reload`.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a antigravity-cli
 ```
 
-You don't need to install one today.
+Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-Antigravity has its own plugin marketplace, `antigravity-plugins-official`. Run `/plugin` and open the Discover tab to browse it, or install from the terminal with `agy plugin install <name>`. `agy plugin import claude` brings across the plugins you've installed in Claude Code.
+Antigravity tiene su propio marketplace de plugins, `antigravity-plugins-official`. Ejecuta `/plugin` y abre la pestaña Discover para explorarlo, o instala desde la terminal con `agy plugin install <name>`. `agy plugin import claude` trae los plugins que has instalado en Claude Code.
 
-The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+El plugin que instalo en Claude Code, `frontend-design` de Anthropic, es un plugin de Claude Code con una sola skill dentro. Anthropic publica la misma skill en su repositorio de skills. Instálala con la herramienta de skills de Vercel:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a antigravity-cli
 ```
 
-It installs into `.agents/skills/frontend-design/` and records the install in `skills-lock.json`. Commit both with the rest of today's setup.
+Se instala en `.agents/skills/frontend-design/` y registra la instalación en `skills-lock.json`. Haz commit de ambos junto con el resto de la configuración de hoy.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/
-│   ├── mcp_config.json          added today
+│   ├── mcp_config.json          añadido hoy
 │   └── skills/
-│       ├── brand/SKILL.md       added today
-│       └── frontend-design/     added today
+│       ├── brand/SKILL.md       añadido hoy
+│       └── frontend-design/     añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -198,34 +198,34 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── AGENTS.md                    changed today
+├── AGENTS.md                    modificado hoy
 ├── README.md
-└── skills-lock.json             added today
+└── skills-lock.json             añadido hoy
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `/permissions` shows the three rules in the Global scope
-- [ ] `/mcp` shows `playwright` connected
-- [ ] `/skills` lists `brand` and `frontend-design`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `/permissions` muestra las tres reglas en el ámbito Global
+- [ ] `/mcp` muestra `playwright` conectado
+- [ ] `/skills` lista `brand` y `frontend-design`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup, not yours. Your permission rules live in your home folder, so they still apply. After switching:
+Mi rama tiene la configuración de Claude Code, no la tuya. Tus reglas de permisos viven en tu carpeta de inicio, así que siguen aplicándose. Después de cambiar:
 
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents skills-lock.json`.
-- If you didn't, redo steps 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.
+- Si hiciste los pasos de hoy y les hiciste commit, trae tus archivos desde `main` con `git checkout main -- .agents skills-lock.json`.
+- Si no, repite los pasos 7 y 10 de esta guía. Para la skill de marca, copia mi carpeta `.claude/skills/brand/` a `.agents/skills/brand/`, ya que `docs/BRAND.md` no existe en mi rama.

@@ -1,39 +1,39 @@
-# AI SDLC: The AI-Native Software Engineer in the Agentic Era
+# AI SDLC: el ingeniero de software nativo de IA en la era agéntica
 
-## Accountable: the course project
+## Accountable: el proyecto del curso
 
-![An alien holds a model ship by Tower Bridge at sunrise](assets/accountable.jpg)
+![Un alienígena sostiene un barco en miniatura junto al Tower Bridge al amanecer](assets/accountable.jpg)
 
-This is the repo that accompanies the course. Accountable is a business management system: a sales CRM that grows into a full Business OS, including ERP. Over the two weeks you and your coding agent build it together, using the practices the course teaches.
+Este es el repositorio que acompaña al curso. Accountable es un sistema de gestión empresarial: un CRM de ventas que crece hasta convertirse en un Business OS completo, incluido un ERP. A lo largo de las dos semanas, tú y tu agente de programación lo construís juntos, usando las prácticas que enseña el curso.
 
-_If you're looking at this in VS Code or Cursor, right-click `README.md` in the Explorer on the left and choose **Open Preview** to see it formatted._
+_Si estás viendo esto en VS Code o Cursor, haz clic derecho en `README.md` en el Explorador de la izquierda y elige **Open Preview** para verlo con formato._
 
-## What's in this repo
+## Qué hay en este repositorio
 
-- `docs/`: the documents for Accountable, such as what we build and the tech stack it uses.
-- `course/`: your guides. [course/SETUP.md](course/SETUP.md) installs the tools, and [course/coding_agents/](course/coding_agents/) has the steps for each coding agent.
-- `course/for_agents/`: guides for your coding agent, so it can help you with the course.
-- `course/instructions/`: extra instructions for some days, such as every prompt for Week 1 Days 3 to 5, the worktree demo for Week 2 Day 1, my checkpoints for Week 2 Days 2 to 4, and every prompt for Week 2 Day 5.
-- `course/cheap_llm_instructions/`: the same days with simpler prompts and a smaller build, for cheap or free models.
-- `AGENTS.md`: the instructions your coding agent reads at the start of each session.
-- `community_contributions/`: work shared by students, added by pull request.
+- `docs/`: los documentos de Accountable, como qué construimos y el stack tecnológico que usa.
+- `course/`: tus guías. [course/SETUP.md](course/SETUP.md) instala las herramientas, y [course/coding_agents/](course/coding_agents/) tiene los pasos para cada agente de programación.
+- `course/for_agents/`: guías para tu agente de programación, para que pueda ayudarte con el curso.
+- `course/instructions/`: instrucciones adicionales para algunos días, como todos los prompts de los días 3 a 5 de la semana 1, la demo de worktrees del día 1 de la semana 2, mis puntos de control de los días 2 a 4 de la semana 2, y todos los prompts del día 5 de la semana 2.
+- `course/cheap_llm_instructions/`: los mismos días con prompts más sencillos y una construcción más pequeña, para modelos baratos o gratuitos.
+- `AGENTS.md`: las instrucciones que tu agente de programación lee al comienzo de cada sesión.
+- `community_contributions/`: trabajos compartidos por los estudiantes, añadidos mediante pull request.
 
-## Key links
+## Enlaces clave
 
-- The slides for every day and the two PDF handouts: [my Google Drive folder](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing)
-- My curriculum of courses on Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
-- My digital avatar, which answers common questions about my courses: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
+- Las diapositivas de cada día y los dos folletos en PDF: [mi carpeta de Google Drive](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing)
+- Mi plan de estudios de cursos en Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
+- Mi avatar digital, que responde preguntas frecuentes sobre mis cursos: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
 
-And in case you haven't heard it from me enough, I'd be delighted if you'd consider connecting or following on [LinkedIn](https://www.linkedin.com/in/eddonner/) or subscribing on [YouTube](https://youtube.com/@edward.donner).
+Y por si no me lo has oído decir suficientes veces, me encantaría que conectaras conmigo o me siguieras en [LinkedIn](https://www.linkedin.com/in/eddonner/) o te suscribieras en [YouTube](https://youtube.com/@edward.donner).
 
-## Four ways to take the course
+## Cuatro formas de hacer el curso
 
-1. **Follow me exactly.** I use Claude Code in the terminal in VS Code, on a Claude paid plan ([claude.com/pricing](https://claude.com/pricing)).
-2. **Use your own paid plan** with another coding agent. The guide for your agent in [course/coding_agents/](course/coding_agents/) has every step.
-3. **Use a free or cheap plan:** OpenCode with its free models, Pi with OpenRouter, or Antigravity CLI on a free Google account. Follow the guide for your agent, and expect free models to need a lot of patience. The alternative instructions in [course/cheap_llm_instructions/](course/cheap_llm_instructions/) give these models a better chance of success. You build a simpler CRM through the same stages, with a pipeline board in place of the AI Copilot.
-4. **Go free and live vicariously through me.** Switch to my code with git each day (below) and get my results without spending tokens or time.
+1. **Sígueme exactamente.** Yo uso Claude Code en la terminal de VS Code, con un plan de pago de Claude ([claude.com/pricing](https://claude.com/pricing)).
+2. **Usa tu propio plan de pago** con otro agente de programación. La guía de tu agente en [course/coding_agents/](course/coding_agents/) tiene todos los pasos.
+3. **Usa un plan gratuito o barato:** OpenCode con sus modelos gratuitos, Pi con OpenRouter, o Antigravity CLI con una cuenta gratuita de Google. Sigue la guía de tu agente, y ten en cuenta que los modelos gratuitos requieren mucha paciencia. Las instrucciones alternativas de [course/cheap_llm_instructions/](course/cheap_llm_instructions/) dan a estos modelos más posibilidades de éxito. Construyes un CRM más sencillo pasando por las mismas etapas, con un tablero de pipeline en lugar del AI Copilot.
+4. **Hazlo gratis y vívelo a través de mí.** Cambia a mi código con git cada día (ver más abajo) y obtén mis resultados sin gastar tokens ni tiempo.
 
-The guides for each agent:
+Las guías para cada agente:
 
 - [Claude Code](course/coding_agents/claude_code.md)
 - [Codex](course/coding_agents/codex.md)
@@ -42,71 +42,71 @@ The guides for each agent:
 - [OpenCode](course/coding_agents/opencode.md)
 - [Pi](course/coding_agents/pi.md)
 - [Antigravity CLI](course/coding_agents/antigravity.md)
-- [Devin CLI](community_contributions/LieBieS/devin.md) (community contribution)
+- [Devin CLI](community_contributions/LieBieS/devin.md) (contribución de la comunidad)
 
-## For immediate help
+## Para obtener ayuda inmediata
 
-Just ask your coding agent. It knows it's working on this course, and the guides in `course/for_agents/` tell it what each day covers.
+Simplemente pregunta a tu agente de programación. Sabe que está trabajando en este curso, y las guías de `course/for_agents/` le dicen qué cubre cada día.
 
-## Switching to my version
+## Cambiar a mi versión
 
-You can follow the whole course with your own build. On each day that we work on Accountable with a coding agent, my version at the end of the day is on its own branch:
+Puedes seguir todo el curso con tu propia construcción. Cada día en que trabajamos en Accountable con un agente de programación, mi versión al final del día está en su propia rama:
 
-| Command | What it gets you |
+| Comando | Qué obtienes |
 |---|---|
-| `git checkout main` | Your own build. When you first clone, it's the starting point: the documents in `docs/` and nothing set up yet |
-| `git checkout week1day2-end` | My setup from Week 1 Day 2 in Claude Code: permissions, the Playwright MCP server, the brand skill and the frontend-design plugin |
-| `git checkout week1day3-end` | My build from Week 1 Day 3 in Claude Code: the MVP of the sales CRM, with its documents and tests |
-| `git checkout week1day4-end` | My build from Week 1 Day 4 in Claude Code: the harness (my coding standards, `npm run check`, hooks and CI) and dark mode. Install gitleaks first, as the Day 4 instructions show, because its commit hook needs it |
-| `git checkout week1day5-end` | My build from Week 1 Day 5 in Claude Code: the reviewer and ui-check subagents, then sign-in with Supabase, search and the user menu, ready to deploy to Render. To run it against Supabase or deploy it, you need your own Supabase project and `.env`, as the Day 5 instructions show |
-| `git checkout week2day2-end` | My build from Week 2 Day 2: products and company settings, built as two features at the same time |
-| `git checkout week2day3-end` | My build from Week 2 Day 3: quotes, invoices and bills, the cash flow chart and one Money section |
-| `git checkout week2day4-end` | My build from Week 2 Day 4, from a software factory on GitHub: the double-entry books, profit and loss, a balance sheet, the journal, aged balances, and an invoice made from an accepted quote |
-| `git checkout week2day5-end` | My build from Week 2 Day 5: the AI Copilot. It needs an OpenRouter key in your `.env`, as the Day 5 instructions show |
+| `git checkout main` | Tu propia construcción. Cuando clonas por primera vez, es el punto de partida: los documentos en `docs/` y nada configurado todavía |
+| `git checkout week1day2-end` | Mi configuración del día 2 de la semana 1 en Claude Code: permisos, el servidor MCP de Playwright, la skill de marca y el plugin frontend-design |
+| `git checkout week1day3-end` | Mi construcción del día 3 de la semana 1 en Claude Code: el MVP del CRM de ventas, con sus documentos y pruebas |
+| `git checkout week1day4-end` | Mi construcción del día 4 de la semana 1 en Claude Code: el harness (mis estándares de código, `npm run check`, hooks y CI) y el modo oscuro. Instala gitleaks primero, como muestran las instrucciones del día 4, porque su hook de commit lo necesita |
+| `git checkout week1day5-end` | Mi construcción del día 5 de la semana 1 en Claude Code: los subagentes reviewer y ui-check, luego el inicio de sesión con Supabase, la búsqueda y el menú de usuario, listo para desplegar en Render. Para ejecutarlo contra Supabase o desplegarlo, necesitas tu propio proyecto de Supabase y tu `.env`, como muestran las instrucciones del día 5 |
+| `git checkout week2day2-end` | Mi construcción del día 2 de la semana 2: productos y configuración de la empresa, construidos como dos funcionalidades al mismo tiempo |
+| `git checkout week2day3-end` | Mi construcción del día 3 de la semana 2: presupuestos, facturas y facturas de proveedores, el gráfico de flujo de caja y una única sección de Dinero |
+| `git checkout week2day4-end` | Mi construcción del día 4 de la semana 2, desde una fábrica de software en GitHub: la contabilidad por partida doble, pérdidas y ganancias, un balance, el libro diario, antigüedad de saldos y una factura creada a partir de un presupuesto aceptado |
+| `git checkout week2day5-end` | Mi construcción del día 5 de la semana 2: el AI Copilot. Necesita una clave de OpenRouter en tu `.env`, como muestran las instrucciones del día 5 |
 
-Commit your own changes before you switch branches. From Week 2 Day 2 on, run `npm run seed` after you switch, then `npm run dev`. `npm run seed` brings your local database up to date and puts the sample data back, and it asks first: type `yes`.
+Haz commit de tus propios cambios antes de cambiar de rama. A partir del día 2 de la semana 2, ejecuta `npm run seed` después de cambiar, y luego `npm run dev`. `npm run seed` actualiza tu base de datos local y vuelve a poner los datos de ejemplo, y pide confirmación primero: escribe `yes`.
 
-Your `main` holds your own build for the whole course, and each change gets a branch of its own that you merge into `main` (Week 1 Day 3 explains this). If you've been building your own version and want to carry on from mine instead, keep yours on a branch with a name you haven't used yet, then move your `main` onto my branch for the day you want. For example, for my Day 2 setup:
+Tu `main` contiene tu propia construcción durante todo el curso, y cada cambio tiene su propia rama que fusionas en `main` (el día 3 de la semana 1 lo explica). Si has estado construyendo tu propia versión y quieres continuar desde la mía, guarda la tuya en una rama con un nombre que no hayas usado todavía, y luego mueve tu `main` a mi rama del día que quieras. Por ejemplo, para mi configuración del día 2:
 
 ```bash
 git branch my-day2
 git checkout --no-track -B main origin/week1day2-end
 ```
 
-Each day's instructions give these commands with a branch name for that day.
+Las instrucciones de cada día dan estos comandos con un nombre de rama para ese día.
 
-## Share your work
+## Comparte tu trabajo
 
-I'd love to see what you build! Please share it with a pull request to `community_contributions`. A pull request needs your own fork of the repo. We make one at the start of Week 1 Day 3, and at the end of that day you share the documents you wrote. The steps, and how to pull my latest changes, are in [course/for_agents/AGENT_GIT_GUIDE.md](course/for_agents/AGENT_GIT_GUIDE.md), and your coding agent can take you through them.
+¡Me encantaría ver lo que construyes! Por favor, compártelo con un pull request a `community_contributions`. Un pull request necesita tu propio fork del repositorio. Creamos uno al comienzo del día 3 de la semana 1, y al final de ese día compartes los documentos que escribiste. Los pasos, y cómo traer mis últimos cambios, están en [course/for_agents/AGENT_GIT_GUIDE.md](course/for_agents/AGENT_GIT_GUIDE.md), y tu agente de programación puede guiarte por ellos.
 
-## The journey
+## El recorrido
 
-### Week 1: Ready for industry today
+### Semana 1: preparado para la industria de hoy
 
-**Day 1: The AI SDLC.** No code yet: the course, the job market and the lifecycle we follow.
+**Día 1: el AI SDLC.** Todavía sin código: el curso, el mercado laboral y el ciclo de vida que seguimos.
 
-**Day 2: Coding agents crash course.** Install the tools and your coding agent ([course/SETUP.md](course/SETUP.md)), set it up one piece at a time (instructions, settings, permissions, an MCP server, a skill, a plugin), then check your repo and commit it. The steps for your agent are in [course/coding_agents/](course/coding_agents/). My setup: `git checkout week1day2-end`.
+**Día 2: curso intensivo de agentes de programación.** Instala las herramientas y tu agente de programación ([course/SETUP.md](course/SETUP.md)), configúralo pieza a pieza (instrucciones, ajustes, permisos, un servidor MCP, una skill, un plugin), y luego revisa tu repositorio y haz commit. Los pasos para tu agente están en [course/coding_agents/](course/coding_agents/). Mi configuración: `git checkout week1day2-end`.
 
-**Day 3: Anthropic AI-SDLC.** Build the MVP of Accountable, a sales CRM for one person, and take it through each stage of Anthropic's AI-native SDLC on a branch: Plan, Design, Build, Test, Deploy and Maintain. Fork the repo at the start of the day and share the documents you wrote in a pull request at the end. Every prompt is in [course/instructions/week1day3.md](course/instructions/week1day3.md). My build: `git checkout week1day3-end`, then `npm run dev`.
+**Día 3: el AI-SDLC de Anthropic.** Construye el MVP de Accountable, un CRM de ventas para una persona, y llévalo por cada etapa del SDLC nativo de IA de Anthropic en una rama: Planificar, Diseñar, Construir, Probar, Desplegar y Mantener. Haz un fork del repositorio al comienzo del día y comparte los documentos que escribiste en un pull request al final. Todos los prompts están en [course/instructions/week1day3.md](course/instructions/week1day3.md). Mi construcción: `git checkout week1day3-end`, y luego `npm run dev`.
 
-**Day 4: Harness engineering.** Add a harness to Accountable: your coding standards, `npm run check`, hooks for git and your coding agent, and CI on GitHub. Then add dark mode through the six stages, with the harness in place. Every prompt is in [course/instructions/week1day4.md](course/instructions/week1day4.md). My build: install gitleaks as the instructions show, then `git checkout week1day4-end` and `npm run dev`.
+**Día 4: ingeniería del harness.** Añade un harness a Accountable: tus estándares de código, `npm run check`, hooks para git y para tu agente de programación, y CI en GitHub. Luego añade el modo oscuro pasando por las seis etapas, con el harness en su sitio. Todos los prompts están en [course/instructions/week1day4.md](course/instructions/week1day4.md). Mi construcción: instala gitleaks como muestran las instrucciones, luego `git checkout week1day4-end` y `npm run dev`.
 
-**Day 5: Subagents and Agent Teams.** Add two subagents, a code reviewer and a UI checker. Then take one change through the six stages: sign-in and a shared database on Supabase, search, and a user menu, ending with the app live on Render. I build it with an agent team on camera, as a demo. Every prompt is in [course/instructions/week1day5.md](course/instructions/week1day5.md). My build: `git checkout week1day5-end` and `npm run dev`, which runs it on your computer with sample data and no Supabase. To run it against Supabase or deploy it, first set up your own Supabase project and write your `.env`, as the Day 5 instructions show.
+**Día 5: subagentes y Agent Teams.** Añade dos subagentes, un revisor de código y un verificador de UI. Luego lleva un cambio por las seis etapas: inicio de sesión y una base de datos compartida en Supabase, búsqueda y un menú de usuario, terminando con la aplicación en producción en Render. Lo construyo con un equipo de agentes delante de la cámara, como demostración. Todos los prompts están en [course/instructions/week1day5.md](course/instructions/week1day5.md). Mi construcción: `git checkout week1day5-end` y `npm run dev`, que lo ejecuta en tu ordenador con datos de ejemplo y sin Supabase. Para ejecutarlo contra Supabase o desplegarlo, primero configura tu propio proyecto de Supabase y escribe tu `.env`, como muestran las instrucciones del día 5.
 
-### Week 2: Positioned for the industry of the future
+### Semana 2: posicionado para la industria del futuro
 
-**Day 1: AI SDLC in Industry.** No code today: how the AI SDLC lifecycles work for teams, with AWS's AI-DLC v2 in the most detail. At the end I demo git worktrees, and the steps are in [course/instructions/week2day1.md](course/instructions/week2day1.md) if you'd like to follow along.
+**Día 1: el AI SDLC en la industria.** Hoy no hay código: cómo funcionan los ciclos de vida del AI SDLC para equipos, con el AI-DLC v2 de AWS en más detalle. Al final hago una demo de los git worktrees, y los pasos están en [course/instructions/week2day1.md](course/instructions/week2day1.md) si quieres seguirla.
 
-**Day 2: Deliver as a Team.** A team builds two features at the same time: products and company settings. The lead prepares `main` first, then two developers each build one feature with their own coding agent in their own worktree, and the person who merges brings both together. Follow along with my checkpoints in [course/instructions/week2day2.md](course/instructions/week2day2.md). My build: `git checkout week2day2-end`, then `npm run seed` and `npm run dev`.
+**Día 2: entregar como equipo.** Un equipo construye dos funcionalidades al mismo tiempo: productos y configuración de la empresa. El líder prepara `main` primero, luego dos desarrolladores construyen cada uno una funcionalidad con su propio agente de programación en su propio worktree, y la persona que fusiona junta ambas. Sigue mis puntos de control en [course/instructions/week2day2.md](course/instructions/week2day2.md). Mi construcción: `git checkout week2day2-end`, luego `npm run seed` y `npm run dev`.
 
-**Day 2 optional extra: AWS AI-DLC.** Use Claude Code and AWS's AI-DLC v2 to build Accountable Status, a status page for Accountable. Every step is in its repo: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status).
+**Extra opcional del día 2: AWS AI-DLC.** Usa Claude Code y el AI-DLC v2 de AWS para construir Accountable Status, una página de estado para Accountable. Todos los pasos están en su repositorio: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status).
 
-**Day 3: Large Codebases, Security, Testing.** A bigger team builds quotes, invoices and bills at the same time, and the integration lead merges them, tracking down a bug along the way. Then the lead makes one Money section while four developers work on the merged code: a review, a refactor, the sample data and a cash flow chart. Follow along with my checkpoints in [course/instructions/week2day3.md](course/instructions/week2day3.md). My build: `git checkout week2day3-end`, then `npm run seed` and `npm run dev`.
+**Día 3: grandes bases de código, seguridad, pruebas.** Un equipo más grande construye presupuestos, facturas y facturas de proveedores al mismo tiempo, y el líder de integración los fusiona, rastreando un bug por el camino. Luego el líder crea una única sección de Dinero mientras cuatro desarrolladores trabajan sobre el código fusionado: una revisión, una refactorización, los datos de ejemplo y un gráfico de flujo de caja. Sigue mis puntos de control en [course/instructions/week2day3.md](course/instructions/week2day3.md). Mi construcción: `git checkout week2day3-end`, luego `npm run seed` y `npm run dev`.
 
-**Day 3 optional extra: a large codebase.** Use Claude Code to make a small change to Odoo, a suite of business apps with about 3 million lines of code. Every step is in my fork of Odoo: [ed-donner/ownership](https://github.com/ed-donner/ownership).
+**Extra opcional del día 3: una gran base de código.** Usa Claude Code para hacer un pequeño cambio en Odoo, una suite de aplicaciones empresariales con unos 3 millones de líneas de código. Todos los pasos están en mi fork de Odoo: [ed-donner/ownership](https://github.com/ed-donner/ownership).
 
-**Day 4: Cloud Agents, Software Factory.** A software factory builds the accounting side of Accountable. Each issue starts a coding agent on GitHub's own computers, which takes it through the six stages and opens a pull request. A second agent reviews each one, and the lead merges. The books come first, then profit and loss, a balance sheet, the journal, aged balances, and an invoice made from an accepted quote. Follow along with my checkpoints in [course/instructions/week2day4.md](course/instructions/week2day4.md). My build: `git checkout week2day4-end`, then `npm run seed` and `npm run dev`.
+**Día 4: agentes en la nube, fábrica de software.** Una fábrica de software construye la parte contable de Accountable. Cada issue arranca un agente de programación en los propios ordenadores de GitHub, que lo lleva por las seis etapas y abre un pull request. Un segundo agente revisa cada uno, y el líder fusiona. Primero va la contabilidad, luego pérdidas y ganancias, un balance, el libro diario, antigüedad de saldos y una factura creada a partir de un presupuesto aceptado. Sigue mis puntos de control en [course/instructions/week2day4.md](course/instructions/week2day4.md). Mi construcción: `git checkout week2day4-end`, luego `npm run seed` y `npm run dev`.
 
-**Day 4 optional extra: Claude Code Projects.** Use Claude Code Projects to build Accountable Support, a ticket system for the support team behind Accountable. Every step is in its template repo: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support).
+**Extra opcional del día 4: Claude Code Projects.** Usa Claude Code Projects para construir Accountable Support, un sistema de tickets para el equipo de soporte de Accountable. Todos los pasos están en su repositorio plantilla: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support).
 
-**Day 5: Capstone.** Build an AI Copilot into your own version of Accountable: a panel where you ask about your CRM and books in plain English and have it make changes for you. You take it through the six stages from one intent, then deploy it to Render. Its model comes from OpenRouter, which offers free models. Every prompt is in [course/instructions/week2day5.md](course/instructions/week2day5.md). Then your assignment: an import from Salesforce, Pipedrive or another CRM of your choice. My build: `git checkout week2day5-end`, then `npm run seed` and `npm run dev`.
+**Día 5: proyecto final.** Integra un AI Copilot en tu propia versión de Accountable: un panel donde preguntas sobre tu CRM y tu contabilidad en lenguaje natural y le pides que haga cambios por ti. Lo llevas por las seis etapas a partir de una intención, y luego lo despliegas en Render. Su modelo viene de OpenRouter, que ofrece modelos gratuitos. Todos los prompts están en [course/instructions/week2day5.md](course/instructions/week2day5.md). Luego tu tarea: una importación desde Salesforce, Pipedrive u otro CRM que elijas. Mi construcción: `git checkout week2day5-end`, luego `npm run seed` y `npm run dev`.

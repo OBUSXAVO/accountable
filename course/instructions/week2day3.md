@@ -1,24 +1,24 @@
-# Week 2 Day 3 instructions
+# Instrucciones de la semana 2, día 3
 
-Today a bigger team builds three features at the same time, then five more pieces of work side by side. The lead prepares `main` first. Three developers each build one feature with their own coding agent in their own worktree, and the integration lead merges them, tracking down a bug found along the way. Then the lead makes one Money section while four developers work on the merged code, and the day ends with a first look at the whole app. I recommend that rather than running the exact same Coding Agent runs as me, you simply follow along with my checkpoints. At the end I've laid out every interim step if you'd rather build it yourself.
+Hoy un equipo más grande construye tres funcionalidades al mismo tiempo, y luego cinco trabajos más en paralelo. El líder prepara `main` primero. Tres desarrolladores construyen cada uno una funcionalidad con su propio agente de programación en su propio worktree, y el líder de integración las fusiona, rastreando un bug encontrado por el camino. Luego el líder crea una única sección de Dinero mientras cuatro desarrolladores trabajan sobre el código fusionado, y el día termina con un primer vistazo a toda la aplicación. En lugar de repetir exactamente las mismas ejecuciones del agente de programación que yo, te recomiendo que simplemente sigas mis puntos de control. Al final he detallado cada paso intermedio por si prefieres construirlo tú mismo.
 
-## Follow along with my checkpoints
+## Sigue mis puntos de control
 
-My checkpoints are branches, like my versions of the Week 1 days. In the `accountable` folder:
+Mis puntos de control son ramas, como mis versiones de los días de la semana 1. En la carpeta `accountable`:
 
-### The three intents
+### Las tres intenciones
 
 ```
 git checkout week2day3-intents
 ```
 
-Read the three intents the developers agreed with their agents, in `docs/changes/quotes/`, `docs/changes/invoices/` and `docs/changes/bills/`. To see what the lead prepared before they started, list the lead's Prepare main commits. The two at the top are today's, and the two below them are from Day 2:
+Lee las tres intenciones que los desarrolladores acordaron con sus agentes, en `docs/changes/quotes/`, `docs/changes/invoices/` y `docs/changes/bills/`. Para ver lo que preparó el líder antes de que empezaran, lista los commits de Prepare main del líder. Los dos de arriba son de hoy, y los dos de debajo son del día 2:
 
 ```
 git log --oneline --grep "^Prepare:"
 ```
 
-### The three features merged
+### Las tres funcionalidades fusionadas
 
 ```
 git checkout week2day3-merged
@@ -26,11 +26,11 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` installs anything new the app needs, brings your local database up to date and puts the sample data back, with the new quotes, invoices and bills. It asks first, because it replaces what's in your local copy: type `yes`.
+`npm run seed` instala lo que necesite de nuevo la aplicación, actualiza tu base de datos local y vuelve a poner los datos de ejemplo, con los nuevos presupuestos, facturas y facturas de proveedores. Pide confirmación primero, porque reemplaza lo que hay en tu copia local: escribe `yes`.
 
-Open the app and look at Quotes, Invoices and Bills in the top bar, and at the Money section at the bottom of the dashboard. In `docs/changes/`, each feature has its plan and its independent review. Stop the app with Ctrl+C when you're done.
+Abre la aplicación y mira Quotes, Invoices y Bills en la barra superior, y la sección Money al final del dashboard. En `docs/changes/`, cada funcionalidad tiene su plan y su revisión independiente. Detén la aplicación con Ctrl+C cuando termines.
 
-### The day's end
+### El final del día
 
 ```
 git checkout week2day3-end
@@ -38,21 +38,21 @@ npm run seed
 npm run dev
 ```
 
-The cash flow chart now leads the Money section. Look at what was done after the merges: one Money section, the review of the three together, quotes now using the invoice designs after the refactor, and one story in the sample data. `docs/STATUS.md` tells the story of each stage. Stop the app with Ctrl+C when you're done.
+El gráfico de flujo de caja encabeza ahora la sección Money. Mira lo que se hizo después de las fusiones: una única sección de Dinero, la revisión de las tres juntas, los presupuestos usando ahora los diseños de factura tras la refactorización, y una historia en los datos de ejemplo. `docs/STATUS.md` cuenta la historia de cada etapa. Detén la aplicación con Ctrl+C cuando termines.
 
-## Optional extra: a large codebase
+## Extra opcional: una gran base de código
 
-In the optional last lecture of the day, I use Claude Code to make a small change to Odoo, a suite of business apps with about 3 million lines of code. First Claude Code writes documentation for coding agents. Then it takes one change through the AI SDLC for a shop that sells refurbished laptops and phones. The repo is my fork of Odoo: [ed-donner/ownership](https://github.com/ed-donner/ownership). Every step and prompt is in its README.
+En la última clase opcional del día, uso Claude Code para hacer un pequeño cambio en Odoo, una suite de aplicaciones empresariales con unos 3 millones de líneas de código. Primero Claude Code escribe documentación para agentes de programación. Luego lleva un cambio por el AI SDLC para una tienda que vende portátiles y teléfonos reacondicionados. El repositorio es mi fork de Odoo: [ed-donner/ownership](https://github.com/ed-donner/ownership). Todos los pasos y prompts están en su README.
 
-## If you'd rather build it yourself
+## Si prefieres construirlo tú mismo
 
-These are the steps and prompts behind my checkpoints. They take many hours of agent time, and the cash flow chart alone is a full feature.
+Estos son los pasos y los prompts detrás de mis puntos de control. Llevan muchas horas de tiempo de agente, y el gráfico de flujo de caja por sí solo es una funcionalidad completa.
 
-### Start from main
+### Empieza desde main
 
-Your `main` holds your build from Day 2, with products and company settings merged.
+Tu `main` contiene tu construcción del día 2, con productos y configuración de la empresa fusionados.
 
-Or to build on my Day 2 version, this keeps your own work on a branch called `my-week2day2` and moves your `main` onto my branch:
+O para construir sobre mi versión del día 2, esto guarda tu propio trabajo en una rama llamada `my-week2day2` y mueve tu `main` a mi rama:
 
 ```
 git checkout main
@@ -60,24 +60,24 @@ git branch my-week2day2
 git checkout --no-track -B main origin/week2day2-end
 ```
 
-### Prepare main for three developers
+### Prepara main para tres desarrolladores
 
-As on Day 2, the lead goes first. Quotes, invoices and bills will each need some of the same changes to shared code, so find them and make them once, before the three developers start.
+Como el día 2, el líder va primero. Presupuestos, facturas y facturas de proveedores necesitarán cada una algunos de los mismos cambios en el código compartido, así que encuéntralos y hazlos una vez, antes de que empiecen los tres desarrolladores.
 
 ```
 git checkout -b prepare
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Today three developers will build quotes, invoices and bills at the same time, each in its own worktree. Their intents are in course/instructions/week2day3.md. Read them with docs/spec.md and the code, and list what two or more of the three would each have to build or change in code they share, so I can make those changes once, first. For each, say which features need it and what you'd change, keeping what the app does the same. Don't change anything yet.
+Hoy tres desarrolladores construirán presupuestos, facturas y facturas de proveedores al mismo tiempo, cada uno en su propio worktree. Sus intenciones están en course/instructions/week2day3.md. Léelas junto con docs/spec.md y el código, y enumera lo que dos o más de los tres tendrían que construir o cambiar en el código que comparten, para que yo pueda hacer esos cambios una vez, primero. Para cada uno, di qué funcionalidades lo necesitan y qué cambiarías, manteniendo igual lo que hace la aplicación. No cambies nada todavía.
 ```
 
-Read the list. Two overlaps stay with the features on purpose: quotes and invoices each make their own PDF, and invoices and bills each add to a Money section on the dashboard. After the merges, the team brings those together, which is today's refactor. If the list asks you to decide anything, such as how the top bar fits the new sections, put your answers first in the same message, then:
+Lee la lista. Dos solapamientos se quedan con las funcionalidades a propósito: presupuestos y facturas generan cada uno su propio PDF, y facturas y facturas de proveedores añaden cada una algo a una sección de Dinero en el dashboard. Después de las fusiones, el equipo los une, que es la refactorización de hoy. Si la lista te pide que decidas algo, como cómo encajan las secciones nuevas en la barra superior, pon tus respuestas al principio del mismo mensaje, y luego:
 
 ```
-Make those changes on this branch, except anything for the PDFs or the Money section, which we'll bring together after the merges. Don't change what the app does. Update the spec and the layout tests to match, and run npm run check. Leave the commits to me.
+Haz esos cambios en esta rama, excepto cualquier cosa para los PDF o la sección de Dinero, que uniremos después de las fusiones. No cambies lo que hace la aplicación. Actualiza la especificación y las pruebas de estructura para que coincidan, y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -85,10 +85,10 @@ git add .
 git commit -m "Prepare: shared code for quotes, invoices and bills"
 ```
 
-Today three agents, and later four, work on this one computer, and each runs the tests when it finishes a piece of work. Start a fresh session, then:
+Hoy tres agentes, y más tarde cuatro, trabajan en este mismo ordenador, y cada uno ejecuta las pruebas cuando termina una parte del trabajo. Inicia una sesión nueva, y luego:
 
 ```
-Three or four agents will work on this computer at once, each in its own worktree, and each runs npm run check or npm run check:quick when it finishes a piece of work. More than two test runs at once overload the computer, and tests time out. Make test runs take turns, so that no more than two run at once and the rest wait, saying they're waiting. Keep the speed tests reliable. Prove it by running npm run check in three worktrees at once. Leave the commits to me.
+Tres o cuatro agentes trabajarán en este ordenador a la vez, cada uno en su propio worktree, y cada uno ejecuta npm run check o npm run check:quick cuando termina una parte del trabajo. Más de dos ejecuciones de pruebas a la vez sobrecargan el ordenador, y las pruebas agotan su tiempo. Haz que las ejecuciones de pruebas se turnen, de modo que no se ejecuten más de dos a la vez y el resto espere, indicando que está esperando. Mantén fiables las pruebas de velocidad. Demuéstralo ejecutando npm run check en tres worktrees a la vez. Déjame los commits a mí.
 ```
 
 ```
@@ -96,9 +96,9 @@ git add .
 git commit -m "Prepare: test runs take turns"
 ```
 
-In a real team each developer has their own computer, so nobody waits for anyone else's tests. Here you play the whole team on one.
+En un equipo real cada desarrollador tiene su propio ordenador, así que nadie espera a las pruebas de nadie. Aquí haces el papel de todo el equipo en uno solo.
 
-Then merge it into `main`:
+Luego fusiónalo en `main`:
 
 ```
 git checkout main
@@ -106,9 +106,9 @@ git merge --no-ff prepare
 git branch -d prepare
 ```
 
-### Three developers, three worktrees
+### Tres desarrolladores, tres worktrees
 
-From the `accountable` folder, on `main`:
+Desde la carpeta `accountable`, en `main`:
 
 ```
 git worktree add ../accountable-quotes -b quotes
@@ -116,180 +116,180 @@ git worktree add ../accountable-invoices -b invoices
 git worktree add ../accountable-bills -b bills
 ```
 
-Open each in its own VS Code window, and in each window's terminal:
+Abre cada uno en su propia ventana de VS Code, y en la terminal de cada ventana:
 
 ```
 npm install
 uv sync
 ```
 
-Then start Claude Code in each window, and give all three their prompts at once. Since Prepare main, their test runs take turns.
+Luego arranca Claude Code en cada ventana, y da a los tres sus prompts a la vez. Desde Prepare main, sus ejecuciones de pruebas se turnan.
 
-### The three features
+### Las tres funcionalidades
 
-Each feature goes through the same stages as on Day 2, with the same prompts and commits, in its own window. Only the Plan prompt and the build's commit differ.
+Cada funcionalidad pasa por las mismas etapas que el día 2, con los mismos prompts y commits, en su propia ventana. Solo cambian el prompt de Plan y el commit de la construcción.
 
-#### Quotes, in accountable-quotes
-
-````
-Create docs/changes/quotes/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
-
-# Intent: quotes
-
-## Problem
-
-We agree prices with customers in emails and spreadsheets. Nothing ties a quote to its deal, and nobody can see what was offered or whether the customer accepted.
-
-## Proposed outcome
-
-On any open deal, you can create a quote: pick products, set quantities, and adjust each line's description or price. The quote adds up its lines, applies the tax from Settings and shows the total. While you edit, a live preview beside the form shows the quote exactly as the customer will see it. When it's ready, you mark it sent and download it as a PDF that looks like the preview, with the company's details from Settings, in Accountable's brand. When the customer says yes, you mark it accepted, and the deal moves to Won with the quote's value. A Quotes section lists every quote with its status, with the total value of quotes in each status at the top, and each deal and organization shows its quotes.
-
-## Constraints
-
-- Amounts are stored as whole cents. A line's amount is its quantity times its unit price. Tax is worked out once, on the subtotal, and rounded to the nearest cent, with halves rounding up.
-- A quote's number is the quote prefix from Settings followed by a sequence, such as QT-0001, given when the quote is created, with no gaps or repeats.
-- A quote is valid for 30 days from when it's created, unless you change the date.
-- A quote is draft, sent, accepted or declined. A sent quote shows as expired once its valid-until date has passed. Only a draft can be changed. To change a sent quote, you copy it to a new draft.
-- A line keeps the product's name and price as they were when it was added, so a later change to the product doesn't change the quote. The quote keeps the tax label and rate as they were when it was sent.
-- Only active products can be added to a quote.
-- Accepting a quote moves its deal to Won by the same rules as dragging it on the board, with the timeline entry and who moved it, and sets the deal's value to the quote's subtotal, before tax, rounded to the nearest dollar. A deal can have only one accepted quote.
-- The backend works out every amount. It never trusts totals sent from the browser.
-- The PDF is made when you download it. Anything typed into the quote appears on the PDF as plain text, never as markup.
-- Any PDF library must install with uv and run on Render's native Python runtime with no system packages.
-- The sample data includes quotes, built from the sample products, on the deals in Proposal and Negotiation: some drafts, some sent, one or two expired and one declined. Every won deal from the last three months has an accepted quote that matches its value. Lists and panels look full from the first visit.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
-
-## Not in this change
-
-- Emailing quotes, or a page where the customer accepts online.
-- Discounts, or more than one tax rate.
-- Turning a quote into an invoice.
-
-## Success criteria
-
-1. npm run check passes.
-2. A quote with three lines adds up exactly, tax included, in the app and on the PDF.
-3. A sent quote can't be changed, through the page or the API.
-4. Accepting a quote moves the deal to Won with the quote's value, and the deal's timeline shows who moved it.
-5. The PDF downloads, looks like the preview, and shows the company's details, the lines and the totals.
-6. On a fresh copy with the sample data, the Quotes section and the deal pages are full of realistic quotes.
-````
-
-The build's commit is `git commit -m "Build: quotes"`.
-
-#### Invoices, in accountable-invoices
+#### Presupuestos, en accountable-quotes
 
 ````
-Create docs/changes/invoices/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/quotes/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: invoices and payments
+# Intención: presupuestos
 
-## Problem
+## Problema
 
-Once a deal is won, billing happens outside Accountable. Nobody can see what customers owe, which invoices are overdue or who has paid.
+Acordamos precios con los clientes en emails y hojas de cálculo. Nada vincula un presupuesto con su acuerdo, y nadie puede ver qué se ofreció ni si el cliente lo aceptó.
 
-## Proposed outcome
+## Resultado propuesto
 
-For a won deal, you can create an invoice: pick products, set quantities, and adjust each line's description or price. The invoice adds up its lines and applies the tax from Settings. While you edit, a live preview beside the form shows the invoice exactly as the customer will see it. When it's ready, you issue it: it gets its number, its due date comes from the payment terms in Settings, and you can download it as a PDF that looks like the preview. You record payments against an issued invoice as they arrive, in full or in part, and the invoice shows a bar of how much is paid and what's still owed. Paid, overdue and void invoices carry a clear mark on the preview and the PDF.
+En cualquier acuerdo abierto, puedes crear un presupuesto: elegir productos, fijar cantidades y ajustar la descripción o el precio de cada línea. El presupuesto suma sus líneas, aplica el impuesto de la Configuración y muestra el total. Mientras editas, una vista previa en vivo junto al formulario muestra el presupuesto exactamente como lo verá el cliente. Cuando está listo, lo marcas como enviado y lo descargas como un PDF que se ve como la vista previa, con los datos de la empresa de la Configuración, con la marca de Accountable. Cuando el cliente dice que sí, lo marcas como aceptado, y el acuerdo pasa a Ganado con el valor del presupuesto. Una sección de Presupuestos lista todos los presupuestos con su estado, con el valor total de los presupuestos de cada estado en la parte superior, y cada acuerdo y organización muestra sus presupuestos.
 
-The invoices look the way the business wants. In Settings, a new Documents section lets you choose one of three invoice designs, pick an accent color and upload the company's logo, with a preview of a sample invoice that updates as you choose.
+## Restricciones
 
-An Invoices section lists every invoice with its status and balance, each deal and organization shows its invoices, and a new Money section on the dashboard, below the sales charts, shows what customers owe, how much of it is overdue and how late (not yet due, 1 to 30, 31 to 60, 61 to 90 and over 90 days), and the payments received each month over the last 12 months.
+- Los importes se guardan como centavos enteros. El importe de una línea es su cantidad por su precio unitario. El impuesto se calcula una vez, sobre el subtotal, y se redondea al centavo más cercano, redondeando las mitades hacia arriba.
+- El número de un presupuesto es el prefijo de presupuesto de la Configuración seguido de una secuencia, como QT-0001, asignado cuando se crea el presupuesto, sin huecos ni repeticiones.
+- Un presupuesto es válido durante 30 días desde que se crea, a menos que cambies la fecha.
+- Un presupuesto está en borrador, enviado, aceptado o rechazado. Un presupuesto enviado aparece como caducado una vez pasada su fecha de validez. Solo se puede cambiar un borrador. Para cambiar un presupuesto enviado, lo copias en un borrador nuevo.
+- Una línea mantiene el nombre y el precio del producto tal como eran cuando se añadió, de modo que un cambio posterior en el producto no cambia el presupuesto. El presupuesto mantiene la etiqueta y el tipo de impuesto tal como eran cuando se envió.
+- Solo se pueden añadir productos activos a un presupuesto.
+- Aceptar un presupuesto pasa su acuerdo a Ganado con las mismas reglas que arrastrarlo en el tablero, con la entrada en la línea de tiempo y quién lo movió, y fija el valor del acuerdo al subtotal del presupuesto, antes de impuestos, redondeado al dólar más cercano. Un acuerdo solo puede tener un presupuesto aceptado.
+- El backend calcula cada importe. Nunca confía en los totales enviados desde el navegador.
+- El PDF se genera cuando lo descargas. Cualquier cosa escrita en el presupuesto aparece en el PDF como texto plano, nunca como marcado.
+- Cualquier librería de PDF debe instalarse con uv y ejecutarse en el runtime nativo de Python de Render sin paquetes del sistema.
+- Los datos de ejemplo incluyen presupuestos, construidos a partir de los productos de ejemplo, en los acuerdos en Propuesta y Negociación: algunos borradores, algunos enviados, uno o dos caducados y uno rechazado. Cada acuerdo ganado de los últimos tres meses tiene un presupuesto aceptado que coincide con su valor. Las listas y los paneles se ven llenos desde la primera visita.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Constraints
+## Fuera de este cambio
 
-- Amounts are stored as whole cents. A line's amount is its quantity times its unit price. Tax is worked out once, on the subtotal, and rounded to the nearest cent, with halves rounding up.
-- An invoice gets its number when it's issued, never as a draft: the invoice prefix from Settings followed by a sequence, such as INV-0001, with no gaps or repeats, even when two people issue invoices at the same moment.
-- The due date is the issue date plus the payment terms in Settings.
-- An invoice is draft, issued, paid or void. An issued invoice shows as part paid when some of it is paid, and as overdue when money is still owed after its due date.
-- Only a draft can be changed or deleted. An issued invoice never changes. A mistake is fixed by voiding the invoice, which keeps its number and marks the PDF VOID. An invoice with payments can't be voided.
-- A line keeps the product's name and price as they were when it was added. The invoice keeps the tax label and rate as they were when it was issued.
-- A payment has a date, an amount, a method (bank transfer, card, check, cash or other) and an optional reference. It must be more than zero and no more than what's still owed. A payment entered by mistake can be deleted, and the balance goes back up.
-- The backend works out every amount and balance. It never trusts totals sent from the browser.
-- The PDF is made when you download it. Anything typed into the invoice appears on the PDF as plain text, never as markup.
-- Any PDF library must install with uv and run on Render's native Python runtime with no system packages.
-- The three designs are distinct, professional and readable in print. The accent color is checked for contrast against white, and the page refuses one that would make text hard to read.
-- The logo is a PNG or JPEG of up to 1 MB, kept in the database, since Render's disk doesn't keep files. The backend checks that the file really is an image of that type, whatever its name says, and refuses anything else, including SVG.
-- The sample data includes invoices for the won deals of the last 12 months, each matching its deal's value: most paid, some part paid, some overdue by different amounts, and a few drafts, so every panel and chart looks full from the first visit. The sample company has a logo and a design chosen.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Enviar presupuestos por email, o una página donde el cliente acepte en línea.
+- Descuentos, o más de un tipo de impuesto.
+- Convertir un presupuesto en una factura.
 
-## Not in this change
+## Criterios de éxito
 
-- Credit notes or refunds.
-- Emailing invoices, payment reminders, online payment or recurring invoices.
-- Creating an invoice from a quote.
-- Accounting entries.
-
-## Success criteria
-
-1. npm run check passes.
-2. An invoice with three lines adds up exactly, tax included, in the app and on the PDF.
-3. An issued invoice can't be changed, through the page or the API, and its number never changes.
-4. Payments bring the balance down to zero and the invoice becomes paid. A payment for more than the balance is refused.
-5. An issued invoice past its due date shows as overdue on its page, in the list and on the dashboard.
-6. Invoice numbers have no gaps or repeats, even when two invoices are issued at the same moment.
-7. Each of the three designs, with any accepted accent color and a logo, gives a PDF that looks like its preview.
-8. A file that isn't a PNG or JPEG is refused as a logo, even when it's renamed to end in .png.
-9. On a fresh copy with the sample data, the Invoices section, the deal pages and the dashboard's Money section are full of realistic figures.
+1. npm run check pasa.
+2. Un presupuesto con tres líneas suma exactamente, impuestos incluidos, en la aplicación y en el PDF.
+3. Un presupuesto enviado no se puede cambiar, ni a través de la página ni de la API.
+4. Aceptar un presupuesto pasa el acuerdo a Ganado con el valor del presupuesto, y la línea de tiempo del acuerdo muestra quién lo movió.
+5. El PDF se descarga, se ve como la vista previa y muestra los datos de la empresa, las líneas y los totales.
+6. En una copia nueva con los datos de ejemplo, la sección de Presupuestos y las páginas de los acuerdos están llenas de presupuestos realistas.
 ````
 
-The build's commit is `git commit -m "Build: invoices and payments"`.
+El commit de la construcción es `git commit -m "Build: quotes"`.
 
-#### Bills, in accountable-bills
+#### Facturas, en accountable-invoices
 
 ````
-Create docs/changes/bills/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/invoices/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: bills
+# Intención: facturas y pagos
 
-## Problem
+## Problema
 
-Accountable tracks the money customers owe us but not the money we owe. Nobody can see which supplier bills are unpaid or when they're due.
+Una vez ganado un acuerdo, la facturación ocurre fuera de Accountable. Nadie puede ver lo que deben los clientes, qué facturas están vencidas ni quién ha pagado.
 
-## Proposed outcome
+## Resultado propuesto
 
-A Bills section records the bills the business receives: the supplier, the supplier's own bill number, the bill date, the due date, the amount before tax, the tax, a category and notes. You mark a bill paid when you pay it. The list shows what's unpaid, what's overdue and what's been paid, with each category in its own color, and each organization shows its bills.
+Para un acuerdo ganado, puedes crear una factura: elegir productos, fijar cantidades y ajustar la descripción o el precio de cada línea. La factura suma sus líneas y aplica el impuesto de la Configuración. Mientras editas, una vista previa en vivo junto al formulario muestra la factura exactamente como la verá el cliente. Cuando está lista, la emites: recibe su número, su fecha de vencimiento sale de las condiciones de pago de la Configuración, y puedes descargarla como un PDF que se ve como la vista previa. Registras los pagos contra una factura emitida a medida que llegan, completos o parciales, y la factura muestra una barra con cuánto está pagado y cuánto se debe todavía. Las facturas pagadas, vencidas y anuladas llevan una marca clara en la vista previa y en el PDF.
 
-A new Money section on the dashboard, below the sales charts, shows what we owe and how much of it is overdue, a timeline of the bills due in the next 30 days, and spending by category for each of the last 12 months.
+Las facturas se ven como quiere el negocio. En la Configuración, una nueva sección de Documentos te permite elegir uno de tres diseños de factura, escoger un color de acento y subir el logotipo de la empresa, con una vista previa de una factura de ejemplo que se actualiza a medida que eliges.
 
-## Constraints
+Una sección de Facturas lista todas las facturas con su estado y su saldo, cada acuerdo y organización muestra sus facturas, y una nueva sección de Dinero en el dashboard, debajo de los gráficos de ventas, muestra lo que deben los clientes, cuánto de ello está vencido y con cuánto retraso (aún no vencido, de 1 a 30, de 31 a 60, de 61 a 90 y más de 90 días), y los pagos recibidos cada mes durante los últimos 12 meses.
 
-- A bill's supplier is an organization, so an organization can be a customer, a supplier or both.
-- Amounts are stored as whole cents. The tax is entered as it appears on the bill, since a supplier's tax can differ from ours. The total is the amount plus the tax, worked out by the backend.
-- The due date starts as 30 days after the bill date, and can be changed.
-- Categories are a fixed list: Software, Contractors, Travel, Office, Marketing and Other.
-- A bill is unpaid or paid, with the date it was paid. An unpaid bill shows as overdue when its due date has passed. Marking a bill paid can be undone.
-- The same supplier can't have two bills with the same bill number.
-- Each bill records who added it and who last changed it, like every other record.
-- The sample data includes bills over the last 12 months from a handful of supplier organizations added for the purpose, such as a software vendor, a contractor and an office landlord, with regular monthly bills and occasional large ones: most paid, some unpaid and a few overdue, so every panel and chart looks full from the first visit.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+## Restricciones
 
-## Not in this change
+- Los importes se guardan como centavos enteros. El importe de una línea es su cantidad por su precio unitario. El impuesto se calcula una vez, sobre el subtotal, y se redondea al centavo más cercano, redondeando las mitades hacia arriba.
+- Una factura recibe su número cuando se emite, nunca como borrador: el prefijo de factura de la Configuración seguido de una secuencia, como INV-0001, sin huecos ni repeticiones, incluso cuando dos personas emiten facturas en el mismo momento.
+- La fecha de vencimiento es la fecha de emisión más las condiciones de pago de la Configuración.
+- Una factura está en borrador, emitida, pagada o anulada. Una factura emitida aparece como parcialmente pagada cuando una parte está pagada, y como vencida cuando aún se debe dinero después de su fecha de vencimiento.
+- Solo se puede cambiar o eliminar un borrador. Una factura emitida nunca cambia. Un error se corrige anulando la factura, que conserva su número y marca el PDF como VOID. Una factura con pagos no se puede anular.
+- Una línea mantiene el nombre y el precio del producto tal como eran cuando se añadió. La factura mantiene la etiqueta y el tipo de impuesto tal como eran cuando se emitió.
+- Un pago tiene una fecha, un importe, un método (transferencia bancaria, tarjeta, cheque, efectivo u otro) y una referencia opcional. Debe ser mayor que cero y no mayor que lo que se debe todavía. Un pago introducido por error se puede eliminar, y el saldo vuelve a subir.
+- El backend calcula cada importe y cada saldo. Nunca confía en los totales enviados desde el navegador.
+- El PDF se genera cuando lo descargas. Cualquier cosa escrita en la factura aparece en el PDF como texto plano, nunca como marcado.
+- Cualquier librería de PDF debe instalarse con uv y ejecutarse en el runtime nativo de Python de Render sin paquetes del sistema.
+- Los tres diseños son distintos, profesionales y legibles impresos. El color de acento se comprueba por contraste contra el blanco, y la página rechaza uno que haría el texto difícil de leer.
+- El logotipo es un PNG o JPEG de hasta 1 MB, guardado en la base de datos, ya que el disco de Render no conserva archivos. El backend comprueba que el archivo es realmente una imagen de ese tipo, diga lo que diga su nombre, y rechaza cualquier otra cosa, incluido SVG.
+- Los datos de ejemplo incluyen facturas para los acuerdos ganados de los últimos 12 meses, cada una coincidiendo con el valor de su acuerdo: la mayoría pagadas, algunas parcialmente pagadas, algunas vencidas por importes distintos y unos pocos borradores, para que todos los paneles y gráficos se vean llenos desde la primera visita. La empresa de ejemplo tiene un logotipo y un diseño elegido.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-- Purchase orders, receipts, or approving bills before they're paid.
-- Paying part of a bill.
-- Attaching a scan of the bill.
-- Recurring bills.
-- Accounting entries.
+## Fuera de este cambio
 
-## Success criteria
+- Notas de crédito o reembolsos.
+- Enviar facturas por email, recordatorios de pago, pago en línea o facturas recurrentes.
+- Crear una factura a partir de un presupuesto.
+- Asientos contables.
 
-1. npm run check passes.
-2. A bill can be added, edited, marked paid and marked unpaid again.
-3. The dashboard's figures for what we owe, what's overdue and what's due in the next 30 days match the unpaid bills, and the spending chart matches the bills by month and category.
-4. A bill number used twice for the same supplier is refused, through the page or the API.
-5. An unpaid bill past its due date shows as overdue in the list and on the dashboard.
-6. On a fresh copy with the sample data, the Bills section and the dashboard's Money section are full of realistic figures.
+## Criterios de éxito
+
+1. npm run check pasa.
+2. Una factura con tres líneas suma exactamente, impuestos incluidos, en la aplicación y en el PDF.
+3. Una factura emitida no se puede cambiar, ni a través de la página ni de la API, y su número nunca cambia.
+4. Los pagos reducen el saldo a cero y la factura pasa a pagada. Un pago por más del saldo se rechaza.
+5. Una factura emitida pasada su fecha de vencimiento aparece como vencida en su página, en la lista y en el dashboard.
+6. Los números de factura no tienen huecos ni repeticiones, incluso cuando se emiten dos facturas en el mismo momento.
+7. Cada uno de los tres diseños, con cualquier color de acento aceptado y un logotipo, produce un PDF que se ve como su vista previa.
+8. Un archivo que no es PNG ni JPEG se rechaza como logotipo, incluso cuando se renombra para terminar en .png.
+9. En una copia nueva con los datos de ejemplo, la sección de Facturas, las páginas de los acuerdos y la sección de Dinero del dashboard están llenas de cifras realistas.
 ````
 
-The build's commit is `git commit -m "Build: bills"`.
+El commit de la construcción es `git commit -m "Build: invoices and payments"`.
 
-#### The stages, in each window
+#### Facturas de proveedores, en accountable-bills
 
-After each Plan:
+````
+Crea docs/changes/bills/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
+
+# Intención: facturas de proveedores
+
+## Problema
+
+Accountable controla el dinero que nos deben los clientes pero no el dinero que debemos nosotros. Nadie puede ver qué facturas de proveedores están sin pagar ni cuándo vencen.
+
+## Resultado propuesto
+
+Una sección de Facturas de proveedores registra las facturas que recibe el negocio: el proveedor, el número de factura propio del proveedor, la fecha de la factura, la fecha de vencimiento, el importe antes de impuestos, el impuesto, una categoría y notas. Marcas una factura como pagada cuando la pagas. La lista muestra lo que está sin pagar, lo que está vencido y lo que se ha pagado, con cada categoría en su propio color, y cada organización muestra sus facturas de proveedores.
+
+Una nueva sección de Dinero en el dashboard, debajo de los gráficos de ventas, muestra lo que debemos y cuánto de ello está vencido, una línea de tiempo de las facturas que vencen en los próximos 30 días, y el gasto por categoría en cada uno de los últimos 12 meses.
+
+## Restricciones
+
+- El proveedor de una factura es una organización, así que una organización puede ser cliente, proveedor o ambas cosas.
+- Los importes se guardan como centavos enteros. El impuesto se introduce tal como aparece en la factura, ya que el impuesto de un proveedor puede diferir del nuestro. El total es el importe más el impuesto, calculado por el backend.
+- La fecha de vencimiento empieza siendo 30 días después de la fecha de la factura, y se puede cambiar.
+- Las categorías son una lista fija: Software, Contratistas, Viajes, Oficina, Marketing y Otros.
+- Una factura está sin pagar o pagada, con la fecha en que se pagó. Una factura sin pagar aparece como vencida cuando ha pasado su fecha de vencimiento. Marcar una factura como pagada se puede deshacer.
+- El mismo proveedor no puede tener dos facturas con el mismo número de factura.
+- Cada factura registra quién la añadió y quién la cambió por última vez, como cualquier otro registro.
+- Los datos de ejemplo incluyen facturas de los últimos 12 meses de un puñado de organizaciones proveedoras añadidas con ese fin, como un proveedor de software, un contratista y el arrendador de una oficina, con facturas mensuales regulares y alguna grande ocasional: la mayoría pagadas, algunas sin pagar y unas pocas vencidas, para que todos los paneles y gráficos se vean llenos desde la primera visita.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
+
+## Fuera de este cambio
+
+- Órdenes de compra, recibos, o aprobar facturas antes de pagarlas.
+- Pagar parte de una factura.
+- Adjuntar un escaneo de la factura.
+- Facturas recurrentes.
+- Asientos contables.
+
+## Criterios de éxito
+
+1. npm run check pasa.
+2. Una factura se puede añadir, editar, marcar como pagada y volver a marcar como sin pagar.
+3. Las cifras del dashboard de lo que debemos, lo que está vencido y lo que vence en los próximos 30 días coinciden con las facturas sin pagar, y el gráfico de gasto coincide con las facturas por mes y categoría.
+4. Un número de factura usado dos veces para el mismo proveedor se rechaza, a través de la página o de la API.
+5. Una factura sin pagar pasada su fecha de vencimiento aparece como vencida en la lista y en el dashboard.
+6. En una copia nueva con los datos de ejemplo, la sección de Facturas de proveedores y la sección de Dinero del dashboard están llenas de cifras realistas.
+````
+
+El commit de la construcción es `git commit -m "Build: bills"`.
+
+#### Las etapas, en cada ventana
+
+Después de cada Plan:
 
 ```
 git add .
@@ -299,7 +299,7 @@ git commit -m "Plan: intent.md agreed"
 Design:
 
 ```
-Read the intent for this branch, in docs/changes/, and update docs/spec.md and the area files in docs/specs/ so they describe the product with this change, as it will be once it's merged. Add an area file if the change needs one. Use the brand skill. List any concerns at the top of your reply.
+Lee la intención de esta rama, en docs/changes/, y actualiza docs/spec.md y los archivos de área de docs/specs/ para que describan el producto con este cambio, tal como será una vez fusionado. Añade un archivo de área si el cambio lo necesita. Usa la skill brand. Enumera cualquier duda al principio de tu respuesta.
 ```
 
 ```
@@ -310,7 +310,7 @@ git commit -m "Design: the spec"
 Build:
 
 ```
-Read the intent for this branch, in docs/changes/, with docs/spec.md, and write plan.md beside the intent with four sections: Files that change, Order of work, Risks and Proof. Proof lists the unit and end-to-end tests. The plan ends with the build, since ui-check, the review and docs/IMPROVE.md come later. Don't write any code yet.
+Lee la intención de esta rama, en docs/changes/, junto con docs/spec.md, y escribe plan.md junto a la intención con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Pruebas enumera las pruebas unitarias y end-to-end. El plan termina con la construcción, ya que ui-check, la revisión y docs/IMPROVE.md vienen después. No escribas código todavía.
 ```
 
 ```
@@ -318,22 +318,22 @@ git add .
 git commit -m "Build: plan.md"
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Implement the plan.md for this branch, in docs/changes/, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me.
+Implementa el plan.md de esta rama, en docs/changes/, siguiendo su orden de trabajo. Escribe las pruebas de su sección de Pruebas y ejecútalas sobre la marcha. Déjame los commits a mí.
 ```
 
-Then the build's commit, as above.
+Luego el commit de la construcción, como arriba.
 
 Test:
 
 ```
-Run npm run check and fix failures until it passes. Then use the ui-check subagent to check the pages this change adds or changes, signed in, and show me its report and the screenshots.
+Ejecuta npm run check y corrige los fallos hasta que pase. Luego usa el subagente ui-check para revisar las páginas que añade o cambia este cambio, con sesión iniciada, y muéstrame su informe y las capturas.
 ```
 
 ```
-Fix the problems ui-check found that this change caused, then run npm run check.
+Corrige los problemas que encontró ui-check causados por este cambio, y luego ejecuta npm run check.
 ```
 
 ```
@@ -341,14 +341,14 @@ git add .
 git commit -m "Test: checks and ui-check"
 ```
 
-Deploy, in a fresh session:
+Deploy, en una sesión nueva:
 
 ```
-Use the reviewer subagent to review this branch against main. Report only, skip style.
+Usa el subagente reviewer para revisar esta rama contra main. Solo informa, omite el estilo.
 ```
 
 ```
-Fix the Important findings from the review. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes de la revisión. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -357,7 +357,7 @@ git commit -m "Deploy: review fixes"
 ```
 
 ```
-Follow docs/IMPROVE.md for this change. Leave the commits to me.
+Sigue docs/IMPROVE.md para este cambio. Déjame los commits a mí.
 ```
 
 ```
@@ -365,14 +365,14 @@ git add .
 git commit -m "Deploy: harness improved"
 ```
 
-With Codex, in a second terminal in the same folder:
+Con Codex, en una segunda terminal en la misma carpeta:
 
 ```
-Review this branch against main with docs/REVIEW.md. Write your findings to independent-review.md in this branch's folder in docs/changes/, and don't change anything else. Skip style.
+Revisa esta rama contra main con docs/REVIEW.md. Escribe tus hallazgos en independent-review.md en la carpeta de esta rama en docs/changes/, y no cambies nada más. Omite el estilo.
 ```
 
 ```
-Fix the Important findings in this branch's independent-review.md, in docs/changes/. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes del independent-review.md de esta rama, en docs/changes/. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -380,34 +380,34 @@ git add .
 git commit -m "Deploy: independent review"
 ```
 
-### Merge all three
+### Fusiona las tres
 
-Merge them in the order they finish, so nobody waits. In my build that was bills, then quotes, then invoices. Before the first merge, note where `main` is, so you can review the three together afterward:
+Fusiónalas en el orden en que terminen, para que nadie espere. En mi construcción fue bills, luego quotes, luego invoices. Antes de la primera fusión, anota dónde está `main`, para poder revisar las tres juntas después:
 
 ```
 git tag before-erp main
 ```
 
-#### Merge bills
+#### Fusiona bills
 
-In the `accountable` window:
+En la ventana `accountable`:
 
 ```
 git merge --no-ff bills
 ```
 
-#### Bring quotes up to date and merge it
+#### Actualiza quotes y fusiónala
 
-In the `accountable-quotes` window:
+En la ventana `accountable-quotes`:
 
 ```
 git merge main
 ```
 
-Start a fresh session (`/clear`), then:
+Inicia una sesión nueva (`/clear`), y luego:
 
 ```
-Merging main into this branch stopped with conflicts. Resolve each one so that both changes keep working, keeping what each side added. Leave the commits to me.
+La fusión de main en esta rama se detuvo con conflictos. Resuelve cada uno de forma que ambos cambios sigan funcionando, conservando lo que añadió cada lado. Déjame los commits a mí.
 ```
 
 ```
@@ -416,10 +416,10 @@ git commit --no-edit
 npm run check:quick
 ```
 
-If it fails:
+Si falla:
 
 ```
-npm run check:quick failed after merging main with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me.
+npm run check:quick falló después de fusionar main con este error: [pega el error]. Encuentra la causa raíz, corrígela y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -427,49 +427,49 @@ git add .
 git commit -m "Merge: fix after merging main"
 ```
 
-Run `npm run check`, then merge it, in the `accountable` window:
+Ejecuta `npm run check`, y luego fusiónala, en la ventana `accountable`:
 
 ```
 git merge --no-ff quotes
 ```
 
-#### Bring invoices up to date and merge it
+#### Actualiza invoices y fusiónala
 
-The same steps in the `accountable-invoices` window: `git merge main`, the merge prompt in a fresh session, `git add .`, `git commit --no-edit` and `npm run check:quick`.
+Los mismos pasos en la ventana `accountable-invoices`: `git merge main`, el prompt de fusión en una sesión nueva, `git add .`, `git commit --no-edit` y `npm run check:quick`.
 
-#### A bug that only shows sometimes
+#### Un bug que solo aparece a veces
 
-In my build, `check:quick` passed here, but `npm run check` failed one test that had passed minutes before:
+En mi construcción, `check:quick` pasó aquí, pero `npm run check` falló en una prueba que había pasado minutos antes:
 
 ```
 FAIL  src/company/SettingsPage.test.tsx > saving > saves once, however quickly Save settings is pressed, says so and shows who saved
 AssertionError: expected '8.875' to be '8.5'
 ```
 
-Run on its own, it passed 15 times out of 15. A test that fails only sometimes is still a bug to find, so start a fresh session and say what you saw:
+Ejecutada por separado, pasó 15 de 15 veces. Una prueba que solo falla a veces sigue siendo un bug que hay que encontrar, así que inicia una sesión nueva y di lo que viste:
 
 ```
-After merging main into this branch, npm run check failed one frontend test that had passed in npm run check:quick a few minutes before: "saves once, however quickly Save settings is pressed, says so and shows who saved" in frontend/src/company/SettingsPage.test.tsx, with "AssertionError: expected '8.875' to be '8.5'" at line 272. Run on its own, it passed 15 times out of 15, so it seems to fail only when the computer is busy. Find the root cause and show me the evidence before you fix anything. Then write a test that fails without the fix, fix it and run npm run check. Leave the commits to me.
+Después de fusionar main en esta rama, npm run check falló en una prueba del frontend que había pasado en npm run check:quick unos minutos antes: "saves once, however quickly Save settings is pressed, says so and shows who saved" en frontend/src/company/SettingsPage.test.tsx, con "AssertionError: expected '8.875' to be '8.5'" en la línea 272. Ejecutada por separado, pasó 15 de 15 veces, así que parece fallar solo cuando el ordenador está ocupado. Encuentra la causa raíz y muéstrame las pruebas antes de corregir nada. Luego escribe una prueba que falle sin la corrección, corrígelo y ejecuta npm run check. Déjame los commits a mí.
 ```
 
-Read its evidence before you let it fix anything. In my build it found that the settings form went back to the old settings for a moment after every save, and showed it with a trace of the form over hundreds of runs. Then:
+Lee sus pruebas antes de dejar que corrija nada. En mi construcción encontró que el formulario de configuración volvía por un momento a la configuración anterior después de cada guardado, y lo demostró con un rastreo del formulario a lo largo de cientos de ejecuciones. Luego:
 
 ```
 git add .
 git commit -m "Fix: the settings form went back to the old settings after a save"
 ```
 
-If your build fails a different way, or not at all, use the same prompt with what you saw in place of the first three sentences.
+Si tu construcción falla de otra forma, o no falla, usa el mismo prompt con lo que viste en lugar de las tres primeras frases.
 
-Run `npm run check`, then merge it, in the `accountable` window:
+Ejecuta `npm run check`, y luego fusiónala, en la ventana `accountable`:
 
 ```
 git merge --no-ff invoices
 ```
 
-### Five at once
+### Cinco a la vez
 
-With the three features in `main`, five pieces of work go ahead side by side: the integration lead's one Money section, a review of the three features together, the refactor, one story in the sample data, and the cash flow chart, the day's finale. Cash flow's build needs the one Money section, so it plans first and builds once the Money section is merged. From the `accountable` folder, on `main`:
+Con las tres funcionalidades en `main`, cinco trabajos avanzan en paralelo: la sección única de Dinero del líder de integración, una revisión de las tres funcionalidades juntas, la refactorización, una historia en los datos de ejemplo y el gráfico de flujo de caja, el gran final del día. La construcción del flujo de caja necesita la sección única de Dinero, así que primero planifica y construye una vez fusionada la sección de Dinero. Desde la carpeta `accountable`, en `main`:
 
 ```
 git worktree add ../accountable-review -b review
@@ -478,20 +478,20 @@ git worktree add ../accountable-sample-story -b sample-story
 git worktree add ../accountable-cash-flow -b cash-flow
 ```
 
-Open each in its own VS Code window, run `npm install` and `uv sync` in each, start Claude Code, and give all four their first prompts. Then start the Money section in the `accountable` window.
+Abre cada uno en su propia ventana de VS Code, ejecuta `npm install` y `uv sync` en cada uno, arranca Claude Code y da a los cuatro sus primeros prompts. Luego empieza la sección de Dinero en la ventana `accountable`.
 
-#### One Money section, in accountable
+#### Una única sección de Dinero, en accountable
 
-Work on a branch of your own, in the `accountable` window:
+Trabaja en una rama propia, en la ventana `accountable`:
 
 ```
 git checkout -b money
 ```
 
-Invoices and bills each added a Money section to the dashboard, and the cash flow chart goes at the top of it later. Start a fresh session, then:
+Facturas y facturas de proveedores añadieron cada una una sección de Dinero al dashboard, y el gráfico de flujo de caja irá más tarde en la parte superior. Inicia una sesión nueva, y luego:
 
 ```
-Invoices and bills each added to the Money section of the dashboard, on their own. Make it one section designed as a whole, with what customers owe us and what we owe suppliers side by side, in the brand's style. Update the spec to match. Run npm run check when you're done. Leave the commits to me.
+Facturas y facturas de proveedores añadieron cada una algo a la sección de Dinero del dashboard, por separado. Conviértela en una única sección diseñada como un todo, con lo que nos deben los clientes y lo que debemos a los proveedores uno al lado del otro, con el estilo de la marca. Actualiza la especificación para que coincida. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -499,7 +499,7 @@ git add .
 git commit -m "Integrate: one Money section"
 ```
 
-Then merge it:
+Luego fusiónala:
 
 ```
 git checkout main
@@ -507,16 +507,16 @@ git merge --no-ff money
 git branch -d money
 ```
 
-#### Review the three together, in accountable-review
+#### Revisa las tres juntas, en accountable-review
 
-Start a fresh session, then:
-
-```
-Use the reviewer subagent to review what quotes, invoices and bills changed, together, from the tag before-erp to this branch. Look most for code that does the same job twice and for bugs where the three features meet. Report only, skip style.
-```
+Inicia una sesión nueva, y luego:
 
 ```
-Fix the Important findings from the review that aren't about code doing the same job twice. Run npm run check when you're done. Leave the commits to me.
+Usa el subagente reviewer para revisar lo que cambiaron presupuestos, facturas y facturas de proveedores, en conjunto, desde la etiqueta before-erp hasta esta rama. Busca sobre todo código que hace el mismo trabajo dos veces y bugs donde se encuentran las tres funcionalidades. Solo informa, omite el estilo.
+```
+
+```
+Corrige los hallazgos importantes de la revisión que no tratan de código que hace el mismo trabajo dos veces. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -524,12 +524,12 @@ git add .
 git commit -m "Integrate: review fixes"
 ```
 
-#### Refactor, in accountable-refactor
+#### Refactorización, en accountable-refactor
 
-First, tests that pin down what the code does today:
+Primero, pruebas que fijan lo que hace el código hoy:
 
 ```
-Before we refactor quotes and invoices, write characterization tests for what they do today: each line's amount, the subtotal, the tax and the total, the numbering, and what their PDFs contain. Change only test files. Run npm run check when you're done. Leave the commits to me.
+Antes de refactorizar presupuestos y facturas, escribe pruebas de caracterización de lo que hacen hoy: el importe de cada línea, el subtotal, el impuesto y el total, la numeración y lo que contienen sus PDF. Cambia solo archivos de prueba. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -537,10 +537,10 @@ git add .
 git commit -m "Refactor: characterization tests"
 ```
 
-Then the refactor itself:
+Luego la refactorización en sí:
 
 ```
-Quotes and invoices each have their own code for line items, totals and the PDF. Bring it together so both use the same code, and so quotes also use the invoice design, accent color and logo chosen in Settings. If they use two PDF libraries, keep the one invoices use. Change nothing else: not the database, the API's routes or what the pages do. Work in small steps, and run the characterization tests after each one, keeping every one passing without changing it. Update the spec to match. Run npm run check when you're done. Leave the commits to me.
+Presupuestos y facturas tienen cada uno su propio código para las líneas, los totales y el PDF. Únelo para que ambos usen el mismo código, y para que los presupuestos también usen el diseño de factura, el color de acento y el logotipo elegidos en la Configuración. Si usan dos librerías de PDF, quédate con la que usan las facturas. No cambies nada más: ni la base de datos, ni las rutas de la API, ni lo que hacen las páginas. Trabaja en pasos pequeños, y ejecuta las pruebas de caracterización después de cada uno, manteniendo todas pasando sin cambiarlas. Actualiza la especificación para que coincida. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -548,10 +548,10 @@ git add .
 git commit -m "Refactor: one document renderer"
 ```
 
-#### One story in the sample data, in accountable-sample-story
+#### Una historia en los datos de ejemplo, en accountable-sample-story
 
 ```
-The sample data for quotes and invoices was written separately. Make it tell one story: every won deal from the last three months has an accepted quote and an invoice with the same lines and the same value as the deal, and the dashboard's figures agree with each other. Run npm run check when you're done. Leave the commits to me.
+Los datos de ejemplo de presupuestos y facturas se escribieron por separado. Haz que cuenten una sola historia: cada acuerdo ganado de los últimos tres meses tiene un presupuesto aceptado y una factura con las mismas líneas y el mismo valor que el acuerdo, y las cifras del dashboard concuerdan entre sí. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -559,100 +559,100 @@ git add .
 git commit -m "Integrate: one story in the sample data"
 ```
 
-#### Cash flow, in accountable-cash-flow
+#### Flujo de caja, en accountable-cash-flow
 
-The finale: a new feature built on all three, with the same stages as this morning's features, starting with:
+El gran final: una funcionalidad nueva construida sobre las tres, con las mismas etapas que las funcionalidades de esta mañana, empezando por:
 
 ````
-Create docs/changes/cash-flow/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/cash-flow/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: cash flow
+# Intención: flujo de caja
 
-## Problem
+## Problema
 
-The dashboard shows what customers owe us and what we owe suppliers, but not the question a small business asks every week: how much cash will we have, and when?
+El dashboard muestra lo que nos deben los clientes y lo que debemos a los proveedores, pero no la pregunta que se hace una pequeña empresa cada semana: ¿cuánto efectivo tendremos, y cuándo?
 
-## Proposed outcome
+## Resultado propuesto
 
-A cash flow chart at the top of the dashboard's Money section. For each of the last 12 months it shows the money that came in from customers' payments and the money that went out on paid bills, and a line for the cash balance at the end of each month. From today, the line continues as a dashed forecast for the next 3 months, built from the open invoices and the unpaid bills. A switch adds the likely deals as a lighter band on top of the forecast. Hovering a month shows its figures, and clicking a forecast month lists the invoices, bills and deals behind it.
+Un gráfico de flujo de caja en la parte superior de la sección de Dinero del dashboard. Para cada uno de los últimos 12 meses muestra el dinero que entró por los pagos de los clientes y el dinero que salió en facturas de proveedores pagadas, y una línea para el saldo de caja al final de cada mes. A partir de hoy, la línea continúa como una previsión discontinua para los próximos 3 meses, construida a partir de las facturas abiertas y las facturas de proveedores sin pagar. Un interruptor añade los acuerdos probables como una banda más clara encima de la previsión. Pasar el ratón por un mes muestra sus cifras, y hacer clic en un mes de la previsión lista las facturas, las facturas de proveedores y los acuerdos que hay detrás.
 
-## Constraints
+## Restricciones
 
-- The balance starts from an opening cash balance and the date it applies to, entered once in Settings. Without one, the chart shows money in and out with no balance line.
-- Money in is the payments received, by payment date. Money out is the paid bills, by the date they were paid.
-- In the forecast, each open invoice's unpaid balance is expected on its due date plus that customer's average days late on the invoices they've paid before, or the average for all customers if they have no history, and never before tomorrow. Each unpaid bill is expected on its due date, and never before tomorrow.
-- Likely deals are the open deals' value times their probability, expected on the close date plus the payment terms in Settings. They're off by default and drawn apart from the forecast, so the forecast stays what the invoices and bills say.
-- The backend works out every figure when the dashboard loads. Nothing is stored, and the chart only draws what the backend sends.
-- The chart matches the dashboard's other charts: the same chart library, the brand's colors in light and dark mode, and the same tooltips.
-- The sample company has an opening balance, so the chart shows a full year of history and three months of forecast from the first visit.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- El saldo parte de un saldo de caja inicial y de la fecha a la que se aplica, introducidos una vez en la Configuración. Sin él, el gráfico muestra el dinero que entra y sale sin línea de saldo.
+- El dinero que entra son los pagos recibidos, por fecha de pago. El dinero que sale son las facturas de proveedores pagadas, por la fecha en que se pagaron.
+- En la previsión, el saldo pendiente de cada factura abierta se espera en su fecha de vencimiento más el promedio de días de retraso de ese cliente en las facturas que ha pagado antes, o el promedio de todos los clientes si no tiene historial, y nunca antes de mañana. Cada factura de proveedor sin pagar se espera en su fecha de vencimiento, y nunca antes de mañana.
+- Los acuerdos probables son el valor de los acuerdos abiertos por su probabilidad, esperados en la fecha de cierre más las condiciones de pago de la Configuración. Están desactivados por defecto y se dibujan aparte de la previsión, para que la previsión siga siendo lo que dicen las facturas y las facturas de proveedores.
+- El backend calcula cada cifra cuando se carga el dashboard. No se guarda nada, y el gráfico solo dibuja lo que envía el backend.
+- El gráfico coincide con los demás gráficos del dashboard: la misma librería de gráficos, los colores de la marca en modo claro y oscuro, y los mismos tooltips.
+- La empresa de ejemplo tiene un saldo inicial, así que el gráfico muestra un año completo de historial y tres meses de previsión desde la primera visita.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Bank feeds or reconciling with a bank statement.
-- Scenarios, such as what happens if a big customer pays late.
-- Predicting recurring bills that haven't arrived yet.
+- Conexiones bancarias o conciliar con un extracto bancario.
+- Escenarios, como qué pasa si un cliente grande paga tarde.
+- Predecir facturas de proveedores recurrentes que aún no han llegado.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. Each past month's money in and money out match the payments and paid bills exactly.
-3. Tests with fixed dates prove where each open invoice and unpaid bill lands in the forecast, including overdue ones and customers with and without a payment history.
-4. The balance line starts from the opening balance in Settings, and turning likely deals on or off doesn't change the forecast line.
-5. On a fresh copy with the sample data, the chart shows a year of history and three months of forecast, and looks like it belongs on the dashboard.
+1. npm run check pasa.
+2. El dinero que entra y sale en cada mes pasado coincide exactamente con los pagos y las facturas de proveedores pagadas.
+3. Pruebas con fechas fijas demuestran dónde cae en la previsión cada factura abierta y cada factura de proveedor sin pagar, incluidas las vencidas y los clientes con y sin historial de pagos.
+4. La línea de saldo parte del saldo inicial de la Configuración, y activar o desactivar los acuerdos probables no cambia la línea de previsión.
+5. En una copia nueva con los datos de ejemplo, el gráfico muestra un año de historial y tres meses de previsión, y se ve como parte del dashboard.
 ````
 
-Then Plan's commit, Design, and plan.md with its commit, with the same prompts as the three features. These only write docs. Once the Money section is merged, bring the branch up to date so it has it:
+Luego el commit de Plan, Design, y plan.md con su commit, con los mismos prompts que las tres funcionalidades. Estos solo escriben documentación. Una vez fusionada la sección de Dinero, actualiza la rama para que la tenga:
 
 ```
 git merge main
 ```
 
-If git stops with conflicts, start a fresh session and use the merge prompt from this morning, then `git add .` and `git commit --no-edit`. Then Build and Test with the same prompts and commits as the three features. The build's commit is `git commit -m "Build: cash flow"`.
+Si git se detiene con conflictos, inicia una sesión nueva y usa el prompt de fusión de esta mañana, luego `git add .` y `git commit --no-edit`. Luego Build y Test con los mismos prompts y commits que las tres funcionalidades. El commit de la construcción es `git commit -m "Build: cash flow"`.
 
-Deploy goes faster than this morning's, with no IMPROVE step and Codex reading at the same time as the reviewer. Start a fresh session with the review prompt, and at the same time start Codex in a second terminal with its prompt. When the reviewer reports, send the review-fix prompt and commit with `git commit -m "Deploy: review fixes"`. If Claude Code mentions that `docs/changes/cash-flow/independent-review.md` appeared while it worked, that's Codex's review, and it gets read in the next step. When Codex has written `independent-review.md`, send the Codex fix prompt in the same Claude Code session and commit with `git commit -m "Deploy: independent review"`.
+Deploy va más rápido que esta mañana, sin paso de IMPROVE y con Codex leyendo al mismo tiempo que el reviewer. Inicia una sesión nueva con el prompt de revisión, y al mismo tiempo arranca Codex en una segunda terminal con su prompt. Cuando el reviewer informe, envía el prompt de corrección de la revisión y haz commit con `git commit -m "Deploy: review fixes"`. Si Claude Code menciona que apareció `docs/changes/cash-flow/independent-review.md` mientras trabajaba, es la revisión de Codex, y se lee en el paso siguiente. Cuando Codex haya escrito `independent-review.md`, envía el prompt de corrección de Codex en la misma sesión de Claude Code y haz commit con `git commit -m "Deploy: independent review"`.
 
-#### Merge the others
+#### Fusiona los demás
 
-The Money section merges first, as above. Merge the other four in the order they finish, each with `git merge --no-ff <branch>` in the `accountable` window. Bring each one up to date first, in its window:
+La sección de Dinero se fusiona primero, como arriba. Fusiona los otros cuatro en el orden en que terminen, cada uno con `git merge --no-ff <branch>` en la ventana `accountable`. Actualiza cada uno primero, en su ventana:
 
 ```
 git merge main
 ```
 
-If git stops with conflicts, start a fresh session and use the same prompt as this morning:
+Si git se detiene con conflictos, inicia una sesión nueva y usa el mismo prompt que esta mañana:
 
 ```
-Merging main into this branch stopped with conflicts. Resolve each one so that both changes keep working, keeping what each side added. Leave the commits to me.
+La fusión de main en esta rama se detuvo con conflictos. Resuelve cada uno de forma que ambos cambios sigan funcionando, conservando lo que añadió cada lado. Déjame los commits a mí.
 ```
 
-Then `git add .`, `git commit --no-edit` and `npm run check:quick`, with the same fix prompt if it fails. Then merge it into `main`.
+Luego `git add .`, `git commit --no-edit` y `npm run check:quick`, con el mismo prompt de corrección si falla. Luego fusiónalo en `main`.
 
-### Finish together
+### Terminad juntos
 
-Back in the `accountable` window, on a branch of your own:
+De vuelta en la ventana `accountable`, en una rama propia:
 
 ```
 git checkout -b finish
 ```
 
-#### The first impression
+#### La primera impresión
 
 ```
-Use the ui-check subagent to check every page on a fresh copy of the app with the sample data, signed in, in light and dark mode, and show me its report and the screenshots.
+Usa el subagente ui-check para revisar todas las páginas de una copia nueva de la aplicación con los datos de ejemplo, con sesión iniciada, en modo claro y oscuro, y muéstrame su informe y las capturas.
 ```
 
-Fix what it finds with the same fix prompt as before, then merge it:
+Corrige lo que encuentre con el mismo prompt de corrección de antes, y luego fusiónala:
 
 ```
 git checkout main
 git merge --no-ff finish
 ```
 
-### Clean up
+### Limpia
 
-Close the worktree windows, then in the `accountable` window:
+Cierra las ventanas de los worktrees, y luego en la ventana `accountable`:
 
 ```
 git worktree remove ../accountable-quotes

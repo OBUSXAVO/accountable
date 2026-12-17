@@ -1,32 +1,32 @@
-# Week 1 Day 2 with GitHub Copilot
+# Semana 1, día 2 con GitHub Copilot
 
-GitHub Copilot is GitHub's coding agent. It runs in VS Code's chat and as a command-line tool, Copilot CLI. In the lesson I use Claude Code; this guide covers the same day in Copilot CLI, run in the VS Code terminal, which is the closest match to the lesson.
+GitHub Copilot es el agente de programación de GitHub. Se ejecuta en el chat de VS Code y como herramienta de línea de comandos, Copilot CLI. En la lección uso Claude Code; esta guía cubre el mismo día en Copilot CLI, ejecutado en la terminal de VS Code, que es lo más parecido a la lección.
 
-Copilot Chat in VS Code reads most of the same project files (`AGENTS.md`, `.agents/skills/` and a root `.mcp.json`). Where it differs, there's a note.
+Copilot Chat en VS Code lee la mayoría de los mismos archivos del proyecto (`AGENTS.md`, `.agents/skills/` y un `.mcp.json` en la raíz). Donde hay diferencias, hay una nota.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- These are Copilot CLI commands. `/model` also sets the reasoning effort, or start Copilot with `copilot --effort high` (or `low`, `medium`, `xhigh`, `max`).
-- `/usage` shows the session's token totals and credits, not your plan's limits.
+- Estos son comandos de Copilot CLI. `/model` también fija el esfuerzo de razonamiento, o arranca Copilot con `copilot --effort high` (o `low`, `medium`, `xhigh`, `max`).
+- `/usage` muestra los totales de tokens y los créditos de la sesión, no los límites de tu plan.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-Every Copilot plan includes Copilot CLI. Copilot Free has limited use, and the paid plans and their prices are at [github.com/features/copilot/plans](https://github.com/features/copilot/plans).
+Todos los planes de Copilot incluyen Copilot CLI. Copilot Free tiene un uso limitado, y los planes de pago y sus precios están en [github.com/features/copilot/plans](https://github.com/features/copilot/plans).
 
 Mac:
 
@@ -34,42 +34,42 @@ Mac:
 brew install --cask copilot-cli
 ```
 
-You can also use `curl -fsSL https://gh.io/copilot-install | bash`, or `npm install -g @github/copilot` (Node 22 or later).
+También puedes usar `curl -fsSL https://gh.io/copilot-install | bash`, o `npm install -g @github/copilot` (Node 22 o posterior).
 
-Windows (Copilot CLI needs PowerShell 6 or later, and VS Code's default terminal is Windows PowerShell 5.1, so install PowerShell 7 first):
+Windows (Copilot CLI necesita PowerShell 6 o posterior, y la terminal por defecto de VS Code es Windows PowerShell 5.1, así que instala primero PowerShell 7):
 
 ```powershell
 winget install --id Microsoft.PowerShell
 winget install GitHub.Copilot
 ```
 
-Then pick **PowerShell** (version 7) from the terminal's profile list in VS Code, the drop-down beside the **+**.
+Luego elige **PowerShell** (versión 7) en la lista de perfiles de la terminal en VS Code, el desplegable junto al **+**.
 
-Once you've cloned the repo ([../SETUP.md](../SETUP.md)), start Copilot in your `accountable` folder:
+Una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca Copilot en tu carpeta `accountable`:
 
 ```bash
 copilot
 ```
 
-Trust the folder when asked; choose "this and future sessions" so it doesn't ask again. If you aren't signed in, run `/login` and follow the steps.
+Confía en la carpeta cuando te lo pregunte; elige "this and future sessions" para que no vuelva a preguntar. Si no has iniciado sesión, ejecuta `/login` y sigue los pasos.
 
-**In VS Code:** Copilot is built in. Click "Sign in to use Copilot" in the Status Bar. Signing in without a plan gives you Copilot Free.
+**En VS Code:** Copilot viene integrado. Haz clic en "Sign in to use Copilot" en la barra de estado. Iniciar sesión sin un plan te da Copilot Free.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what Copilot reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que Copilot lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Copilot CLI reads `AGENTS.md` at the repo root and in the folder you started in. It also reads `CLAUDE.md`, `.github/copilot-instructions.md` and a few others, and combines them all. To see which files it found, run this in the terminal:
+Copilot CLI lee `AGENTS.md` en la raíz del repositorio y en la carpeta en la que arrancaste. También lee `CLAUDE.md`, `.github/copilot-instructions.md` y algunos otros, y los combina todos. Para ver qué archivos encontró, ejecuta esto en la terminal:
 
 ```bash
 copilot instruction list
 ```
 
-VS Code's chat reads `AGENTS.md` too.
+El chat de VS Code también lee `AGENTS.md`.
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.copilot/copilot-instructions.md`.
+Tus instrucciones personales para todos los proyectos van en `~/.copilot/copilot-instructions.md`.
 
 Mac:
 
@@ -83,49 +83,49 @@ Windows:
 code $HOME\.copilot\copilot-instructions.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.github/` folder.
+**En el proyecto:** la carpeta `.github/`.
 
-- `copilot-instructions.md`: project instructions (this repo uses `AGENTS.md` instead)
-- `agents/` and `skills/`
-- `copilot/settings.json`: shared settings for the repo; `copilot/settings.local.json` is your own
+- `copilot-instructions.md`: instrucciones del proyecto (este repositorio usa `AGENTS.md` en su lugar)
+- `agents/` y `skills/`
+- `copilot/settings.json`: ajustes compartidos del repositorio; `copilot/settings.local.json` es el tuyo propio
 
-The project's MCP servers go in `.mcp.json` at the repo root. Copilot CLI also reads several Claude Code project files: skills and agents in `.claude/`, `CLAUDE.md`, and some of `.claude/settings.json`.
+Los servidores MCP del proyecto van en `.mcp.json` en la raíz del repositorio. Copilot CLI también lee varios archivos de proyecto de Claude Code: skills y agentes en `.claude/`, `CLAUDE.md`, y parte de `.claude/settings.json`.
 
-**In your home folder:** `~/.copilot/` holds your `settings.json`, `mcp-config.json` (your own MCP servers), `copilot-instructions.md`, your own agents and skills, and `config.json`, which records the folders you trust.
+**En tu carpeta de inicio:** `~/.copilot/` contiene tu `settings.json`, `mcp-config.json` (tus propios servidores MCP), `copilot-instructions.md`, tus propios agentes y skills, y `config.json`, que registra las carpetas en las que confías.
 
-**The scopes:** for most keys, your own settings override the ones your organization manages. A few, such as sandbox limits, always follow your organization. The repository's `.github/copilot/settings.json` can set only a short list of keys, such as the model and plugins, and each key has its own rule for how it combines with your user settings. Everything else is a user setting in `~/.copilot/settings.json`.
+**Los ámbitos:** para la mayoría de las claves, tus propios ajustes anulan los que gestiona tu organización. Algunas, como los límites del sandbox, siempre siguen a tu organización. El `.github/copilot/settings.json` del repositorio solo puede fijar una lista corta de claves, como el modelo y los plugins, y cada clave tiene su propia regla sobre cómo se combina con tus ajustes de usuario. Todo lo demás es un ajuste de usuario en `~/.copilot/settings.json`.
 
-## 5. Settings
+## 5. Ajustes
 
-Copilot CLI has the same two kinds of settings file as Claude Code, in `.github/copilot/`: `settings.json`, which everyone working in the repo shares, and `settings.local.json`, your own settings for this project. As step 4 says, these repo files can set only a few keys, such as the model and plugins; most settings go in `~/.copilot/settings.json`. There's nothing to set today.
+Copilot CLI tiene los mismos dos tipos de archivo de ajustes que Claude Code, en `.github/copilot/`: `settings.json`, que comparten todos los que trabajan en el repositorio, y `settings.local.json`, tus propios ajustes para este proyecto. Como dice el paso 4, estos archivos del repositorio solo pueden fijar unas pocas claves, como el modelo y los plugins; la mayoría de los ajustes van en `~/.copilot/settings.json`. Hoy no hay nada que configurar.
 
-## 6. Permissions
+## 6. Permisos
 
-Copilot CLI doesn't read allow and deny rules from a project file. You give them as options when you start it:
+Copilot CLI no lee reglas allow y deny de un archivo del proyecto. Se las das como opciones al arrancarlo:
 
 ```bash
 copilot --allow-tool='shell(uv:*)' --allow-tool='shell(npm:*)' --deny-tool='read(.env)'
 ```
 
-The same command works in PowerShell. `shell(uv:*)` matches `uv` followed by anything. A deny always wins over an allow. When Copilot asks for approval during a session, it offers Once, This location or Always.
+El mismo comando funciona en PowerShell. `shell(uv:*)` coincide con `uv` seguido de cualquier cosa. Un deny siempre gana a un allow. Cuando Copilot pide aprobación durante una sesión, ofrece Once, This location o Always.
 
-**Modes.** Switch with `/permissions`:
+**Modos.** Cambia con `/permissions`:
 
-- `/permissions default`: asks before any tool that isn't already allowed
-- `/permissions assisted`: a model approves requests it judges safe and passes the rest to you
-- `/permissions allow-all` (or `/yolo`): approves everything
+- `/permissions default`: pregunta antes de cualquier herramienta que no esté ya permitida
+- `/permissions assisted`: un modelo aprueba las solicitudes que considera seguras y te pasa el resto a ti
+- `/permissions allow-all` (o `/yolo`): lo aprueba todo
 
-To choose the mode new sessions start in, set `defaultPermissionMode` in `~/.copilot/settings.json`. Shift+Tab switches between the standard, plan and autopilot modes.
+Para elegir el modo en el que empiezan las sesiones nuevas, fija `defaultPermissionMode` en `~/.copilot/settings.json`. Shift+Tab cambia entre los modos standard, plan y autopilot.
 
-**In VS Code:** choose the permission level (Manual, Assisted or Allow all) from the dropdown in the chat input. To let terminal commands run without asking, add this to `.vscode/settings.json` (this repo's `.gitignore` lets that file be committed):
+**En VS Code:** elige el nivel de permisos (Manual, Assisted o Allow all) en el desplegable de la entrada del chat. Para que los comandos de terminal se ejecuten sin preguntar, añade esto a `.vscode/settings.json` (el `.gitignore` de este repositorio permite hacer commit de ese archivo):
 
 ```json
 {
@@ -136,9 +136,9 @@ To choose the mode new sessions start in, set `defaultPermissionMode` in `~/.cop
 }
 ```
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-`copilot mcp add` writes to your own `~/.copilot/mcp-config.json`. For the project, create `.mcp.json` at the repo root:
+`copilot mcp add` escribe en tu propio `~/.copilot/mcp-config.json`. Para el proyecto, crea `.mcp.json` en la raíz del repositorio:
 
 ```json
 {
@@ -152,66 +152,66 @@ To choose the mode new sessions start in, set `defaultPermissionMode` in `~/.cop
 }
 ```
 
-Copilot loads project MCP servers only in a trusted folder. Restart Copilot and run `/mcp` to check that `playwright` is listed.
+Copilot solo carga los servidores MCP del proyecto en una carpeta de confianza. Reinicia Copilot y ejecuta `/mcp` para comprobar que aparece `playwright`.
 
-This is the same file Claude Code uses, and VS Code's chat reads it too. VS Code's own `.vscode/mcp.json` uses `servers` instead of `mcpServers`, so don't copy entries between the two without changing that key.
+Es el mismo archivo que usa Claude Code, y el chat de VS Code también lo lee. El propio `.vscode/mcp.json` de VS Code usa `servers` en lugar de `mcpServers`, así que no copies entradas entre ambos sin cambiar esa clave.
 
 ## 8. Code Mode
 
-Copilot doesn't have Code Mode, in the CLI or in VS Code. Copilot CLI saves context with tool search instead: once there are about 30 or more tools, it loads MCP tool definitions only when it needs them. It's on by default.
+Copilot no tiene Code Mode, ni en la CLI ni en VS Code. En su lugar, Copilot CLI ahorra contexto con la búsqueda de herramientas: cuando hay unas 30 herramientas o más, carga las definiciones de las herramientas MCP solo cuando las necesita. Está activada por defecto.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Copilot reads project skills from `.github/skills/`, `.agents/skills/` and `.claude/skills/`. Use `.agents/skills/`, which the other agents in this course read too. Ask Copilot:
+Copilot lee las skills del proyecto desde `.github/skills/`, `.agents/skills/` y `.claude/skills/`. Usa `.agents/skills/`, que también leen los otros agentes de este curso. Pide a Copilot:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/skills list` to see it. Until UI work comes up, only the name and description are in Copilot's context.
+Ejecuta `/skills list` para verla. Hasta que surja trabajo de UI, solo el nombre y la descripción están en el contexto de Copilot.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a github-copilot
 ```
 
-You don't need to install one today.
+Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-Copilot CLI can install Claude Code plugins from a marketplace. Add Anthropic's marketplace and install the same plugin I use:
+Copilot CLI puede instalar plugins de Claude Code desde un marketplace. Añade el marketplace de Anthropic e instala el mismo plugin que uso yo:
 
 ```bash
 copilot plugin marketplace add anthropics/claude-plugins-official
 copilot plugin install frontend-design@claude-plugins-official
 ```
 
-This installs it for you on this machine. A repo can turn plugins on for everyone with `enabledPlugins` in `.github/copilot/settings.json`. If the install fails, install the plugin's skill on its own:
+Esto lo instala para ti en esta máquina. Un repositorio puede activar plugins para todos con `enabledPlugins` en `.github/copilot/settings.json`. Si la instalación falla, instala la skill del plugin por separado:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a github-copilot
 ```
 
-**In VS Code:** agent plugins are off until you turn on the `chat.plugins.enabled` setting.
+**En VS Code:** los plugins de agente están desactivados hasta que activas el ajuste `chat.plugins.enabled`.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/skills/
-│   └── brand/SKILL.md           added today
+│   └── brand/SKILL.md           añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -220,32 +220,32 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── .mcp.json                    added today
-├── AGENTS.md                    changed today
+├── .mcp.json                    añadido hoy
+├── AGENTS.md                    modificado hoy
 └── README.md
 ```
 
-If you use Copilot in VS Code, `.vscode/settings.json` is there too. The `frontend-design` plugin is installed on your machine rather than in the repo; if you used the skills tool instead, it's in `.agents/skills/frontend-design/`, with `skills-lock.json` at the repo root.
+Si usas Copilot en VS Code, `.vscode/settings.json` también está ahí. El plugin `frontend-design` se instala en tu máquina en lugar de en el repositorio; si usaste la herramienta de skills en su lugar, está en `.agents/skills/frontend-design/`, con `skills-lock.json` en la raíz del repositorio.
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `/mcp` lists `playwright`
-- [ ] `/skills list` shows `brand`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `/mcp` lista `playwright`
+- [ ] `/skills list` muestra `brand`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup. Copilot reads its `.mcp.json` and the brand skill in `.claude/skills/`, so both work as they are. Plugins are installed on your machine, so if you skipped step 10, do it now.
+Mi rama tiene la configuración de Claude Code. Copilot lee su `.mcp.json` y la skill de marca en `.claude/skills/`, así que ambos funcionan tal cual. Los plugins se instalan en tu máquina, así que si te saltaste el paso 10, hazlo ahora.

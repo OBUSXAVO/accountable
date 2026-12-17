@@ -1,40 +1,40 @@
-# Brand
+# Marca
 
-## Fonts
+## Tipografías
 
-From Google Fonts:
+De Google Fonts:
 
-- **Headings and body**: Instrument Sans
-- **Accent (a tagline or a quote)**: Instrument Serif
-- **Code, numbers and identifiers**: JetBrains Mono
+- **Títulos y cuerpo de texto**: Instrument Sans
+- **Acento (un eslogan o una cita)**: Instrument Serif
+- **Código, números e identificadores**: JetBrains Mono
 
-## Colors
+## Colores
 
-The color scheme for this product:
+La paleta de colores de este producto:
 
-- **Primary**: Sea Green `#06D6A0`, Midnight text
-- **Secondary**: Marigold `#FFC145`, Midnight text
-- **Tertiary**: Coral `#F78C6B`, Midnight text
-- **Information**: Cerulean `#118AB2`, white text
-- **Highlight or alert**: Raspberry `#EF476F`, white text
-- **Ink on light backgrounds**: Midnight `#073B4C`
-- **Ink on dark backgrounds**: Sea Mist `#CDD8DB`
+- **Primario**: Sea Green `#06D6A0`, texto Midnight
+- **Secundario**: Marigold `#FFC145`, texto Midnight
+- **Terciario**: Coral `#F78C6B`, texto Midnight
+- **Información**: Cerulean `#118AB2`, texto blanco
+- **Resaltado o alerta**: Raspberry `#EF476F`, texto blanco
+- **Tinta sobre fondos claros**: Midnight `#073B4C`
+- **Tinta sobre fondos oscuros**: Sea Mist `#CDD8DB`
 
-Use Sea Green, Marigold and Coral when three things sit side by side, such as pipeline stages or chart series. Add Cerulean fourth and Raspberry fifth.
+Usa Sea Green, Marigold y Coral cuando haya tres elementos uno al lado del otro, como etapas de un pipeline o series de un gráfico. Añade Cerulean en cuarto lugar y Raspberry en quinto.
 
-## Surfaces
+## Superficies
 
-- **Light mode**: page background `#F0F4F5`, white panels and cards
-- **Dark mode**: page background `#04232E`, black panels and cards
+- **Modo claro**: fondo de página `#F0F4F5`, paneles y tarjetas blancos
+- **Modo oscuro**: fondo de página `#04232E`, paneles y tarjetas negros
 
-Panels are rounded with no outline. Sea Green and Marigold are too bright for small text, so darken them for headings and body copy on light backgrounds and lighten them on dark ones.
+Los paneles tienen esquinas redondeadas y sin contorno. Sea Green y Marigold son demasiado brillantes para texto pequeño, así que oscurécelos para títulos y cuerpo de texto sobre fondos claros y acláralos sobre fondos oscuros.
 
-## Avoid
+## Evitar
 
-Avoid borders on one edge of panels, or single-line borders at top of page.
-Avoid over-use of gradient fills.
+Evita bordes en un solo lado de los paneles, o bordes de una sola línea en la parte superior de la página.
+Evita el uso excesivo de rellenos con degradado.
 
-## Tone
+## Tono
 
-Plain business English. Short labels, no jargon, no exclamation marks. Money is always shown with its currency.
-Down-to-earth language without LLM smells like "It's not X. It's Y." and overly profound pithy statements where not needed.
+Inglés de negocios sencillo. Etiquetas cortas, sin jerga, sin signos de exclamación. El dinero siempre se muestra con su moneda.
+Lenguaje práctico, sin los vicios típicos de los LLM como "No es X. Es Y." ni frases ingeniosas excesivamente profundas donde no hacen falta.

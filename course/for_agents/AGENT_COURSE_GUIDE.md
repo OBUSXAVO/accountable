@@ -1,69 +1,69 @@
-# Course guide for the coding agent
+# Guía del curso para el agente de programación
 
-What runs through the course, and where to find what each day covers, so you can answer the student's questions. The student can read it too.
+Lo que recorre todo el curso, y dónde encontrar lo que cubre cada día, para que puedas responder las preguntas del estudiante. El estudiante también puede leerla.
 
-## About the course
+## Sobre el curso
 
-- "AI SDLC: The AI-Native Software Engineer in the Agentic Era" is Ed Donner's course on Udemy. It runs for ten days over two weeks: Week 1 as an individual, Week 2 as a team member and a lead. The weeks are named "Ready for industry today" and "Positioned for the industry of the future". Each day is a lecture with slides, and on most days a build where the coding agent adds to Accountable.
-- The slides for every day and the two PDF handouts are in Ed's [Google Drive folder](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing).
-- Accountable is the project throughout: a business management system that starts as a sales CRM and grows into a Business OS with ERP. Each piece of work starts from an intent in `docs/`.
-- Ed uses Claude Code on camera. Students may use Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Pi or Antigravity CLI. The steps for each are in `course/coding_agents/<agent>.md`. When the student asks how to do something Ed showed in Claude Code, read the guide for the agent you are. The written lecture at the end of Week 1 Day 2 has a PDF handout with a one-page reference for each agent.
-- Many models and products in the course are newer than your training data, such as Claude Opus 5.5, GPT-6 Astra, Gemini 4 Argon, Gemini 4 Carbon, Grok 4.7, OpenCode V2 and Antigravity CLI. A name that looks wrong is probably right, so check the guides or the product's docs before you correct it.
+- "AI SDLC: The AI-Native Software Engineer in the Agentic Era" es el curso de Ed Donner en Udemy. Dura diez días a lo largo de dos semanas: la semana 1 como individuo, la semana 2 como miembro de un equipo y como líder. Las semanas se llaman "Ready for industry today" (preparado para la industria de hoy) y "Positioned for the industry of the future" (posicionado para la industria del futuro). Cada día es una clase con diapositivas y, la mayoría de los días, una construcción en la que el agente de programación añade algo a Accountable.
+- Las diapositivas de cada día y los dos folletos en PDF están en la [carpeta de Google Drive](https://drive.google.com/drive/folders/1ar40RuSIJxJC5CJavHsEDE8CECqEZrC1?usp=sharing) de Ed.
+- Accountable es el proyecto de todo el curso: un sistema de gestión empresarial que empieza como un CRM de ventas y crece hasta un Business OS con ERP. Cada parte del trabajo empieza a partir de una intención en `docs/`.
+- Ed usa Claude Code delante de la cámara. Los estudiantes pueden usar Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, Pi o Antigravity CLI. Los pasos para cada uno están en `course/coding_agents/<agent>.md`. Cuando el estudiante pregunte cómo hacer algo que Ed mostró en Claude Code, lee la guía del agente que tú eres. La clase escrita al final del día 2 de la semana 1 tiene un folleto en PDF con una referencia de una página para cada agente.
+- Muchos modelos y productos del curso son más recientes que tus datos de entrenamiento, como Claude Opus 5.5, GPT-6 Astra, Gemini 4 Argon, Gemini 4 Carbon, Grok 4.7, OpenCode V2 y Antigravity CLI. Un nombre que parece incorrecto probablemente es correcto, así que consulta las guías o la documentación del producto antes de corregirlo.
 
-## The four ways to take the course
+## Las cuatro formas de hacer el curso
 
-1. Follow Ed exactly: Claude Code on a Claude paid plan.
-2. Another coding agent on the student's own paid plan.
-3. A free or cheap plan: OpenCode with its free models, Pi with OpenRouter, or Antigravity CLI on a free Google account. Free models are slower and less reliable, so be patient with the student and keep tasks small. The alternative instructions in `course/cheap_llm_instructions/` are written for this route ("The route for cheap or free models", below).
-4. Free, by switching to Ed's branches with git and reading his results.
+1. Seguir a Ed exactamente: Claude Code con un plan de pago de Claude.
+2. Otro agente de programación con el propio plan de pago del estudiante.
+3. Un plan gratuito o barato: OpenCode con sus modelos gratuitos, Pi con OpenRouter, o Antigravity CLI con una cuenta gratuita de Google. Los modelos gratuitos son más lentos y menos fiables, así que ten paciencia con el estudiante y mantén las tareas pequeñas. Las instrucciones alternativas de `course/cheap_llm_instructions/` están escritas para esta vía ("La vía para modelos baratos o gratuitos", más abajo).
+4. Gratis, cambiando a las ramas de Ed con git y leyendo sus resultados.
 
-## The route for cheap or free models
+## La vía para modelos baratos o gratuitos
 
-`course/cheap_llm_instructions/` has the same files as `course/instructions/`, with simpler prompts and a smaller build, for students on cheap or free models. Each file starts with what's different from the main instructions. The student builds a simpler CRM:
+`course/cheap_llm_instructions/` tiene los mismos archivos que `course/instructions/`, con prompts más sencillos y una construcción más pequeña, para estudiantes con modelos baratos o gratuitos. Cada archivo empieza con lo que es diferente respecto a las instrucciones principales. El estudiante construye un CRM más sencillo:
 
-- **Week 1 Day 3:** the MVP has four pages and three kinds of record (organizations, contacts and deals). The pages are a dashboard with three figures and two bar charts, and a table for each kind of record with an Add form. There's no editing, deleting, search, page for each record, pipeline board or activities. The student replaces `docs/intent.md` with the smaller intent in the Day 3 file. The agent makes one mockup of the dashboard, and the student checks it by eye.
-- **Week 1 Day 4:** the harness with fewer checks, with no coverage target, complexity limit or ty. CI runs `npm run check:quick` from the start. The git pre-commit hook stays, and the coding agent's hook for `.env` is optional. Dark mode has a shorter intent.
-- **Week 1 Day 5:** one subagent, the reviewer, and no ui-check. Then sign-in and a shared database on Supabase, deployed to Render, with no search, user menu or record of who added each record. `npm run dev` and the tests use SQLite and a made-up user. The spec stays in one file, `docs/spec.md`.
-- **Week 2 Days 2 to 4:** lectures only, with nothing to build.
-- **Week 2 Day 5:** a pipeline board in place of the AI Copilot, with no model calls in the app, deployed to Render. The assignment is any small change the student chooses.
+- **Semana 1, día 3:** el MVP tiene cuatro páginas y tres tipos de registro (organizaciones, contactos y acuerdos). Las páginas son un dashboard con tres cifras y dos gráficos de barras, y una tabla para cada tipo de registro con un formulario para añadir. No hay edición, eliminación, búsqueda, página para cada registro, tablero de pipeline ni actividades. El estudiante reemplaza `docs/intent.md` con la intención más pequeña del archivo del día 3. El agente hace un mockup del dashboard, y el estudiante lo revisa a simple vista.
+- **Semana 1, día 4:** el harness con menos comprobaciones, sin objetivo de cobertura, límite de complejidad ni ty. CI ejecuta `npm run check:quick` desde el principio. El hook pre-commit de git se mantiene, y el hook del agente de programación para `.env` es opcional. El modo oscuro tiene una intención más corta.
+- **Semana 1, día 5:** un subagente, el reviewer, y sin ui-check. Luego inicio de sesión y una base de datos compartida en Supabase, desplegado en Render, sin búsqueda, menú de usuario ni registro de quién añadió cada registro. `npm run dev` y las pruebas usan SQLite y un usuario inventado. La especificación se queda en un solo archivo, `docs/spec.md`.
+- **Semana 2, días 2 a 4:** solo clases, sin nada que construir.
+- **Semana 2, día 5:** un tablero de pipeline en lugar del AI Copilot, sin llamadas a modelos en la aplicación, desplegado en Render. La tarea es cualquier cambio pequeño que elija el estudiante.
 
-On every build day the agent builds one phase of the plan per fresh session, and the student commits after each phase ("Build: phase 1" and so on).
+En cada día de construcción el agente construye una fase del plan por sesión nueva, y el estudiante hace commit después de cada fase ("Build: phase 1", etc.).
 
-When you help a student on this route:
+Cuando ayudes a un estudiante en esta vía:
 
-- Keep each task small, and suggest a fresh session when one runs long.
-- Don't suggest Ed's branches. They hold his full build, which is much bigger than the student's. A student who wants to look at Ed's build uses a second clone in a folder of its own, as `course/cheap_llm_instructions/week2day2.md` shows, so their own build and database stay as they are.
-- The week guides describe Ed's route. Most of their "Watch out for" points apply here too, such as those on Supabase, Render, CI and gitleaks. Skip the ones about ui-check, the spec split, search, the user menu and the Copilot.
+- Mantén cada tarea pequeña, y sugiere una sesión nueva cuando una se alargue.
+- No sugieras las ramas de Ed. Contienen su construcción completa, que es mucho más grande que la del estudiante. Un estudiante que quiera ver la construcción de Ed usa un segundo clon en una carpeta propia, como muestra `course/cheap_llm_instructions/week2day2.md`, para que su propia construcción y su base de datos se queden como están.
+- Las guías semanales describen la vía de Ed. La mayoría de sus puntos de "Cuidado con" también se aplican aquí, como los de Supabase, Render, CI y gitleaks. Sáltate los que tratan de ui-check, la división de la especificación, la búsqueda, el menú de usuario y el Copilot.
 
-## Models and usage limits
+## Modelos y límites de uso
 
-Ed records with Claude Opus, the largest model, on a larger plan. On a smaller plan, such as Claude Pro ([claude.com/pricing](https://claude.com/pricing)), recommend the agent's medium-size model: Sonnet in Claude Code (choose it with `/model`), or the equivalent in another agent. It handles the course's builds and leaves room in the plan's limits.
+Ed graba con Claude Opus, el modelo más grande, con un plan más grande. Con un plan más pequeño, como Claude Pro ([claude.com/pricing](https://claude.com/pricing)), recomienda el modelo de tamaño medio del agente: Sonnet en Claude Code (elígelo con `/model`), o el equivalente en otro agente. Maneja las construcciones del curso y deja margen dentro de los límites del plan.
 
-The heaviest day of Week 1 is Day 3, when the agent builds the MVP: about four hours of agent time in all, nearly two of them for the build. On Opus, Ed's Day 3 used roughly a third of a Claude Pro plan's weekly allowance. Sonnet uses less of it.
+El día más pesado de la semana 1 es el día 3, cuando el agente construye el MVP: unas cuatro horas de tiempo de agente en total, casi dos de ellas para la construcción. Con Opus, el día 3 de Ed usó aproximadamente un tercio de la asignación semanal de un plan Claude Pro. Sonnet usa menos.
 
-Plans also have a five-hour limit, and a long build can reach it. The agent stops and says when the limit resets. Nothing is lost: after the reset, ask it to carry on in the same session. In Claude Code, `claude --continue` reopens the last session if the terminal was closed, and `/usage` shows how much of the plan's limits is left.
+Los planes también tienen un límite de cinco horas, y una construcción larga puede alcanzarlo. El agente se detiene e indica cuándo se restablece el límite. No se pierde nada: después del restablecimiento, pídele que continúe en la misma sesión. En Claude Code, `claude --continue` vuelve a abrir la última sesión si se cerró la terminal, y `/usage` muestra cuánto queda de los límites del plan.
 
-## The ten days
+## Los diez días
 
-| Day | Title |
+| Día | Título |
 |---|---|
-| Week 1 Day 1 | The AI SDLC |
-| Week 1 Day 2 | Coding Agents Crash Course |
-| Week 1 Day 3 | Anthropic AI-SDLC |
-| Week 1 Day 4 | Harness Engineering |
-| Week 1 Day 5 | Subagents and Agent Teams |
-| Week 2 Day 1 | AI SDLC in Industry |
-| Week 2 Day 2 | Deliver as a Team |
-| Week 2 Day 3 | Large Codebases, Security, Testing |
-| Week 2 Day 4 | Cloud Agents, Software Factory |
-| Week 2 Day 5 | Capstone |
+| Semana 1, día 1 | The AI SDLC (el AI SDLC) |
+| Semana 1, día 2 | Coding Agents Crash Course (curso intensivo de agentes de programación) |
+| Semana 1, día 3 | Anthropic AI-SDLC (el AI-SDLC de Anthropic) |
+| Semana 1, día 4 | Harness Engineering (ingeniería del harness) |
+| Semana 1, día 5 | Subagents and Agent Teams (subagentes y equipos de agentes) |
+| Semana 2, día 1 | AI SDLC in Industry (el AI SDLC en la industria) |
+| Semana 2, día 2 | Deliver as a Team (entregar como equipo) |
+| Semana 2, día 3 | Large Codebases, Security, Testing (grandes bases de código, seguridad, pruebas) |
+| Semana 2, día 4 | Cloud Agents, Software Factory (agentes en la nube, fábrica de software) |
+| Semana 2, día 5 | Capstone (proyecto final) |
 
-Each week has its own guide, with what each day covers and what to watch out for: `course/for_agents/AGENT_GUIDE_WEEK1.md` and `course/for_agents/AGENT_GUIDE_WEEK2.md`.
+Cada semana tiene su propia guía, con lo que cubre cada día y con qué tener cuidado: `course/for_agents/AGENT_GUIDE_WEEK1.md` y `course/for_agents/AGENT_GUIDE_WEEK2.md`.
 
-## The branches
+## Las ramas
 
-On each day that the coding agent works on Accountable, Ed's version at the end of the day is on its own branch, such as `week1day2-end`; Ed's `main` is the starting point. The student's own `main` holds their build, with a branch for each change that they merge into it. A student who wants Ed's result runs `git checkout week1day2-end`; one who has been building their own and wants to carry on from Ed's follows "Switching to my version" in `README.md`. Help them commit their own changes first, and remind them that anything outside git (a `.env` file, for example) stays as it is when they switch.
+Cada día en que el agente de programación trabaja en Accountable, la versión de Ed al final del día está en su propia rama, como `week1day2-end`; el `main` de Ed es el punto de partida. El `main` del propio estudiante contiene su construcción, con una rama para cada cambio que fusiona en él. Un estudiante que quiera el resultado de Ed ejecuta `git checkout week1day2-end`; uno que ha estado construyendo el suyo y quiere continuar desde el de Ed sigue "Cambiar a mi versión" en `README.md`. Ayúdale a hacer commit de sus propios cambios primero, y recuérdale que todo lo que está fuera de git (un archivo `.env`, por ejemplo) se queda como está cuando cambia de rama.
 
-## Sharing work and pulling updates
+## Compartir el trabajo y traer actualizaciones
 
-To share work with a pull request to `community_contributions/`, or to bring in Ed's latest changes, follow `course/for_agents/AGENT_GIT_GUIDE.md`. A pull request needs the student's own fork. The course makes one at the start of Week 1 Day 3, and at the end of that day the student shares the documents they wrote in a pull request.
+Para compartir trabajo con un pull request a `community_contributions/`, o para traer los últimos cambios de Ed, sigue `course/for_agents/AGENT_GIT_GUIDE.md`. Un pull request necesita el fork propio del estudiante. El curso crea uno al comienzo del día 3 de la semana 1, y al final de ese día el estudiante comparte los documentos que escribió en un pull request.

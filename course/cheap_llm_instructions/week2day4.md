@@ -1,22 +1,22 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week2day4.md](../instructions/week2day4.md). They're more suitable if you're working with cheap or free models.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week2day4.md](../instructions/week2day4.md). Son más adecuadas si trabajas con modelos baratos o gratuitos.
 
-**What's different from the main instructions:** there's nothing to build today. The software factory runs coding agents on GitHub with a Claude subscription and takes many hours of agent time. On this route you watch the lectures instead. Your own build stays as it is on your `main`, ready for the pipeline board on Week 2 Day 5.
+**Qué es diferente respecto a las instrucciones principales:** hoy no hay nada que construir. La fábrica de software ejecuta agentes de programación en GitHub con una suscripción de Claude y lleva muchas horas de tiempo de agente. En esta vía ves las clases en su lugar. Tu propia construcción se queda como está en tu `main`, lista para el tablero de pipeline del día 5 de la semana 2.
 
-# Week 2 Day 4 instructions
+# Instrucciones de la semana 2, día 4
 
-In today's lectures a software factory builds the accounting side of Accountable. Each issue starts a coding agent on GitHub's own computers, which takes it through the six stages and opens a pull request. A second agent reviews each one, and the lead merges. The books come first, then profit and loss, a balance sheet, the journal, aged balances, and an invoice made from an accepted quote.
+En las clases de hoy una fábrica de software construye la parte contable de Accountable. Cada issue arranca un agente de programación en los propios ordenadores de GitHub, que lo lleva por las seis etapas y abre un pull request. Un segundo agente revisa cada uno, y el líder fusiona. Primero va la contabilidad, luego pérdidas y ganancias, un balance, el libro diario, antigüedad de saldos y una factura creada a partir de un presupuesto aceptado.
 
-## On this route
+## En esta vía
 
-Watch the lectures. Your build doesn't change today.
+Ve las clases. Tu construcción no cambia hoy.
 
-## If you'd like to look at my build
+## Si quieres ver mi construcción
 
-This isn't recommended. My build is much bigger than yours, and the rest of this route doesn't need it. If you'd still like to see it, use a second clone of the repo in a folder of its own beside `accountable`, so your own build and its database stay as they are.
+No es recomendable. Mi construcción es mucho más grande que la tuya, y el resto de esta vía no la necesita. Si aun así quieres verla, usa un segundo clon del repositorio en una carpeta propia junto a `accountable`, para que tu propia construcción y su base de datos se queden como están.
 
-If you made the second clone on Day 2 or Day 3, open a terminal in your `accountable-ed` folder and skip the first three lines. Otherwise start in your `accountable` folder:
+Si hiciste el segundo clon el día 2 o el día 3, abre una terminal en tu carpeta `accountable-ed` y sáltate las tres primeras líneas. Si no, empieza en tu carpeta `accountable`:
 
 ```
 cd ..
@@ -29,8 +29,8 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` puts my sample data in the second folder's own database. It asks first: type `yes`. Stop your own app before you start mine, since both use the same ports. Press Ctrl+C to stop it. When you're done, you can delete the `accountable-ed` folder.
+`npm run seed` pone mis datos de ejemplo en la propia base de datos de la segunda carpeta. Pide confirmación primero: escribe `yes`. Detén tu propia aplicación antes de arrancar la mía, ya que ambas usan los mismos puertos. Pulsa Ctrl+C para detenerla. Cuando termines, puedes eliminar la carpeta `accountable-ed`.
 
-## The optional extra
+## El extra opcional
 
-The day ends with two optional lectures: I use Claude Code Projects to build Accountable Support, a ticket system for the support team behind Accountable. Projects need a Claude Pro plan or above. Every step is in its own template repo, if you'd like to try it: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support).
+El día termina con dos clases opcionales: uso Claude Code Projects para construir Accountable Support, un sistema de tickets para el equipo de soporte de Accountable. Projects necesita un plan Claude Pro o superior. Todos los pasos están en su propio repositorio plantilla, por si quieres probarlo: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support).

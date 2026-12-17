@@ -1,20 +1,20 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week2day2.md](../instructions/week2day2.md). They're more suitable if you're working with cheap or free models.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week2day2.md](../instructions/week2day2.md). Son más adecuadas si trabajas con modelos baratos o gratuitos.
 
-**What's different from the main instructions:** there's nothing to build today. Building features side by side takes a large model and hours of agent time. On this route you watch the lectures instead. Your own build stays as it is on your `main`, ready for the pipeline board on Week 2 Day 5.
+**Qué es diferente respecto a las instrucciones principales:** hoy no hay nada que construir. Construir funcionalidades en paralelo requiere un modelo grande y horas de tiempo de agente. En esta vía ves las clases en su lugar. Tu propia construcción se queda como está en tu `main`, lista para el tablero de pipeline del día 5 de la semana 2.
 
-# Week 2 Day 2 instructions
+# Instrucciones de la semana 2, día 2
 
-In today's lectures a team builds two features at the same time: products and company settings. The lead prepares `main` first. Then two developers each build one feature with their own coding agent in their own worktree, and the person who merges brings both together.
+En las clases de hoy un equipo construye dos funcionalidades al mismo tiempo: productos y configuración de la empresa. El líder prepara `main` primero. Luego dos desarrolladores construyen cada uno una funcionalidad con su propio agente de programación en su propio worktree, y la persona que fusiona junta ambas.
 
-## On this route
+## En esta vía
 
-Watch the lectures. Your build doesn't change today.
+Ve las clases. Tu construcción no cambia hoy.
 
-## If you'd like to look at my build
+## Si quieres ver mi construcción
 
-This isn't recommended. My build is much bigger than yours, and the rest of this route doesn't need it. If you'd still like to see it, clone the repo a second time into a folder of its own beside `accountable`, so your own build and its database stay as they are. In a terminal in your `accountable` folder:
+No es recomendable. Mi construcción es mucho más grande que la tuya, y el resto de esta vía no la necesita. Si aun así quieres verla, clona el repositorio una segunda vez en una carpeta propia junto a `accountable`, para que tu propia construcción y su base de datos se queden como están. En una terminal en tu carpeta `accountable`:
 
 ```
 cd ..
@@ -27,8 +27,8 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` puts my sample data in the second folder's own database. It asks first: type `yes`. Stop your own app before you start mine, since both use the same ports. Press Ctrl+C to stop it. When you're done, you can delete the `accountable-ed` folder.
+`npm run seed` pone mis datos de ejemplo en la propia base de datos de la segunda carpeta. Pide confirmación primero: escribe `yes`. Detén tu propia aplicación antes de arrancar la mía, ya que ambas usan los mismos puertos. Pulsa Ctrl+C para detenerla. Cuando termines, puedes eliminar la carpeta `accountable-ed`.
 
-## The optional extra
+## El extra opcional
 
-The day ends with an optional lecture: I use Claude Code and AWS's AI-DLC v2 to build Accountable Status, a status page for Accountable. Every step is in its own repo, if you'd like to try it: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status).
+El día termina con una clase opcional: uso Claude Code y el AI-DLC v2 de AWS para construir Accountable Status, una página de estado para Accountable. Todos los pasos están en su propio repositorio, por si quieres probarlo: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status).

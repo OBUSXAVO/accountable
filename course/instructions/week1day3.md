@@ -1,30 +1,30 @@
-# Week 1 Day 3 instructions
+# Instrucciones de la semana 1, día 3
 
-All the prompts to take Accountable's MVP through the six stages, then share your documents in a pull request.
+Todos los prompts para llevar el MVP de Accountable por las seis etapas, y luego compartir tus documentos en un pull request.
 
-## Fork the repo
+## Haz un fork del repositorio
 
-You share today's documents in a pull request at the end of the day, and that needs your own fork:
+Compartes los documentos de hoy en un pull request al final del día, y para eso necesitas tu propio fork:
 
-1. Open https://github.com/ed-donner/accountable and click **Fork**, then **Create fork**.
-2. Add your fork as a second remote, with your GitHub username in place of `<username>`:
+1. Abre https://github.com/ed-donner/accountable y haz clic en **Fork**, luego en **Create fork**.
+2. Añade tu fork como segundo remoto, con tu nombre de usuario de GitHub en lugar de `<username>`:
 
 ```
 git remote add fork https://github.com/<username>/accountable.git
 ```
 
-Your coding agent can explain each step.
+Tu agente de programación puede explicarte cada paso.
 
-## Start the branch
+## Crea la rama
 
-From your own `main`, with yesterday's setup committed:
+Desde tu propio `main`, con la configuración de ayer ya en un commit:
 
 ```
 git checkout main
 git checkout -b mvp
 ```
 
-Or to start from my Day 2 setup. This keeps your own work on a branch called `my-day2` and moves your `main` onto my branch:
+O para empezar desde mi configuración del día 2. Esto guarda tu propio trabajo en una rama llamada `my-day2` y mueve tu `main` a mi rama:
 
 ```
 git branch my-day2
@@ -32,148 +32,148 @@ git checkout --no-track -B main origin/week1day2-end
 git checkout -b mvp
 ```
 
-## Stage 1: Plan
+## Etapa 1: Plan
 
 ```
-Read docs/intent.md and interview me about anything unclear or missing: scope, users, constraints and what success looks like. Then update intent.md with my answers.
+Lee docs/intent.md y entrevístame sobre cualquier cosa poco clara o que falte: alcance, usuarios, restricciones y cómo es el éxito. Luego actualiza intent.md con mis respuestas.
 ```
 
-Answer its questions. Claude Code asks multiple-choice questions, and you can type your own answer.
+Responde a sus preguntas. Claude Code hace preguntas de opción múltiple, y puedes escribir tu propia respuesta.
 
-Read the changes in VS Code's Source Control view and fix anything the agent got wrong.
+Lee los cambios en la vista Source Control de VS Code y corrige cualquier cosa que el agente haya entendido mal.
 
 ```
 git add .
 git commit -m "Plan: intent.md agreed"
 ```
 
-## Stage 2: Design
+## Etapa 2: Design
 
-### The spec
+### La especificación
 
 ```
-Read docs/intent.md and write docs/spec.md with the requirements and the design for the MVP. Use the brand skill. List any concerns at the top.
+Lee docs/intent.md y escribe docs/spec.md con los requisitos y el diseño del MVP. Usa la skill brand. Enumera cualquier duda al principio.
 ```
 
-Answer each concern and ask your agent to update `docs/spec.md`. Then check the spec against the problem and the open questions in `docs/intent.md`.
+Responde a cada duda y pide a tu agente que actualice `docs/spec.md`. Luego revisa la especificación contra el problema y las preguntas abiertas de `docs/intent.md`.
 
 ```
 git add .
 git commit -m "Design: spec.md"
 ```
 
-### Choose the look
+### Elige el aspecto
 
 ```
-Make three different mockups of the MVP's dashboard and pipeline as HTML files in docs/mockups/, following spec.md and the brand skill. Take a screenshot of each with Playwright and save it beside the HTML.
+Haz tres mockups distintos del dashboard y del pipeline del MVP como archivos HTML en docs/mockups/, siguiendo spec.md y la skill brand. Haz una captura de pantalla de cada uno con Playwright y guárdala junto al HTML.
 ```
 
-Open the screenshots in VS Code and choose the one you like best. Then ask your agent to record your choice and your reasons in `docs/spec.md`.
+Abre las capturas en VS Code y elige la que más te guste. Luego pide a tu agente que registre tu elección y tus motivos en `docs/spec.md`.
 
 ```
 git add .
 git commit -m "Design: chosen mockup"
 ```
 
-## Stage 3: Build
+## Etapa 3: Build
 
-### Write the plan
+### Escribe el plan
 
 ```
-Read docs/intent.md and docs/spec.md and write docs/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases. Proof lists the unit and end-to-end tests. Don't write any code yet.
+Lee docs/intent.md y docs/spec.md y escribe docs/plan.md con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Ordena el trabajo en fases. Pruebas enumera las pruebas unitarias y end-to-end. No escribas código todavía.
 ```
 
-Then question the plan. For example: What could this break? Which step is riskiest? What did you decide against? Keep revising it until another engineer could build from `docs/plan.md` alone.
+Luego cuestiona el plan. Por ejemplo: ¿Qué podría romper esto? ¿Qué paso es el más arriesgado? ¿Qué descartaste? Sigue revisándolo hasta que otro ingeniero pudiera construir a partir de `docs/plan.md` solo.
 
 ```
 git add .
 git commit -m "Build: plan.md"
 ```
 
-### Build the MVP
+### Construye el MVP
 
-Check you're on the branch: `git branch` shows `* mvp`. Then start a fresh session with a clean context (`/clear` in Claude Code), and:
+Comprueba que estás en la rama: `git branch` muestra `* mvp`. Luego inicia una sesión nueva con un contexto limpio (`/clear` en Claude Code), y:
 
 ```
-Implement docs/plan.md, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me.
+Implementa docs/plan.md, siguiendo su orden de trabajo. Escribe las pruebas de su sección de Pruebas y ejecútalas sobre la marcha. Déjame los commits a mí.
 ```
 
-This is the longest step of the day. If a usage limit stops the build, wait for the limit to reset and carry on in the same session.
+Este es el paso más largo del día. Si un límite de uso detiene la construcción, espera a que se restablezca el límite y continúa en la misma sesión.
 
 ```
 git add .
 git commit -m "Build: the MVP"
 ```
 
-## Stage 4: Test
+## Etapa 4: Test
 
-### One command runs all the tests
-
-```
-Make sure npm test runs all the unit and end-to-end tests and fails if any fail. Add it to AGENTS.md, run it, fix failures until it passes, and show me the output.
-```
-
-### Check the look
+### Un comando ejecuta todas las pruebas
 
 ```
-Start the app, use Playwright to compare it with the chosen mockup, and fix what differs. Show me the screenshots.
+Asegúrate de que npm test ejecuta todas las pruebas unitarias y end-to-end y falla si alguna falla. Añádelo a AGENTS.md, ejecútalo, corrige los fallos hasta que pase y muéstrame la salida.
 ```
 
-### Check it yourself
+### Revisa el aspecto
 
-Run `npm test` yourself. Then start the app the way `docs/STATUS.md` says, open it in your browser and check the success criteria in `docs/intent.md`.
+```
+Arranca la aplicación, usa Playwright para compararla con el mockup elegido y corrige lo que difiera. Muéstrame las capturas de pantalla.
+```
+
+### Revísalo tú mismo
+
+Ejecuta `npm test` tú mismo. Luego arranca la aplicación como indica `docs/STATUS.md`, ábrela en tu navegador y comprueba los criterios de éxito de `docs/intent.md`.
 
 ```
 git add .
 git commit -m "Test: check command"
 ```
 
-## Stage 5: Deploy
+## Etapa 5: Deploy
 
-### Write the review policy
+### Escribe la política de revisión
 
-A review policy is your judgment about what matters in this project, so you write this file yourself. Add a new file, `docs/REVIEW.md`, with the contents below. Change anything you'd judge differently.
+Una política de revisión es tu criterio sobre lo que importa en este proyecto, así que este archivo lo escribes tú. Añade un archivo nuevo, `docs/REVIEW.md`, con el contenido de abajo. Cambia cualquier cosa que tú juzgarías de otra forma.
 
 ```markdown
-# Review policy
+# Política de revisión
 
-Every change is reviewed against this policy before it merges. The reviewer reports its findings and doesn't change any code.
+Cada cambio se revisa contra esta política antes de fusionarse. El revisor informa de sus hallazgos y no cambia ningún código.
 
-## Passes
+## Pasadas
 
-Make a separate pass over every change for each of these:
+Haz una pasada separada sobre cada cambio para cada uno de estos puntos:
 
-- **Bugs:** the code does what it's meant to, including when something goes wrong.
-- **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
-- **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra.
+- **Bugs:** el código hace lo que debe, incluso cuando algo sale mal.
+- **Seguridad:** no se exponen secretos ni datos personales, y nadie puede hacer lo que no debería.
+- **Coincide con spec.md y plan.md:** el cambio hace lo que dicen esos documentos, sin que falte nada y sin nada de más.
 
-## Important
+## Importante
 
-An Important finding must be fixed before the change merges. A finding is Important if the change breaks behavior that should work, leaks data or breaks a rule in AGENTS.md.
+Un hallazgo Importante debe corregirse antes de que el cambio se fusione. Un hallazgo es Importante si el cambio rompe un comportamiento que debería funcionar, filtra datos o incumple una regla de AGENTS.md.
 
-## Nits
+## Detalles menores
 
-A nit is a small point, such as style or naming, that doesn't block the merge. Report at most five per review.
+Un detalle menor (nit) es un punto pequeño, como el estilo o los nombres, que no bloquea la fusión. Informa de cinco como máximo por revisión.
 ```
 
-### Review the branch
+### Revisa la rama
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Review this branch against main with docs/REVIEW.md. Report only, skip style.
+Revisa esta rama contra main con docs/REVIEW.md. Solo informa, omite el estilo.
 ```
 
-Ask your agent to fix the Important findings, then use your judgment to spot check the fixes.
+Pide a tu agente que corrija los hallazgos importantes, y luego usa tu criterio para revisar las correcciones por muestreo.
 
 ```
 git add .
 git commit -m "Deploy: review fixes"
 ```
 
-### Merge it
+### Fusiónala
 
-Run `npm test` and check it passes after the fixes. Then merge the branch into your `main` and delete it:
+Ejecuta `npm test` y comprueba que pasa después de las correcciones. Luego fusiona la rama en tu `main` y elimínala:
 
 ```
 git checkout main
@@ -181,14 +181,14 @@ git merge mvp
 git branch -d mvp
 ```
 
-`git log --oneline` now shows your commits from Plan to Deploy, newest at the top.
+`git log --oneline` muestra ahora tus commits de Plan a Deploy, con el más reciente arriba.
 
-## Stage 6: Maintain
+## Etapa 6: Maintain
 
-Start Accountable the way `docs/STATUS.md` says and use it like a salesperson would: add a deal, move it along the pipeline and log a follow-up. Note what's missing or wrong, then:
+Arranca Accountable como indica `docs/STATUS.md` y úsalo como lo haría un comercial: añade un acuerdo, muévelo por el pipeline y registra un seguimiento. Anota lo que falta o está mal, y luego:
 
 ```
-Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each.
+Esto es lo que noté usando la aplicación: [tus notas]. Añádelo a docs/STATUS.md en Ideas para más adelante, una línea cada una.
 ```
 
 ```
@@ -196,10 +196,10 @@ git add .
 git commit -m "Maintain: ideas for later"
 ```
 
-## Share your documents
+## Comparte tus documentos
 
 ```
-Share today's documents in a pull request to community_contributions, following course/for_agents/AGENT_GIT_GUIDE.md.
+Comparte los documentos de hoy en un pull request a community_contributions, siguiendo course/for_agents/AGENT_GIT_GUIDE.md.
 ```
 
-Approve the push when your agent asks. Then check the pull request on GitHub. Its Files changed tab lists five files, all in `community_contributions/<your folder>/`: `intent.md`, `spec.md`, `plan.md`, `REVIEW.md` and `README.md`.
+Aprueba el push cuando tu agente lo pida. Luego revisa el pull request en GitHub. Su pestaña Files changed lista cinco archivos, todos en `community_contributions/<your folder>/`: `intent.md`, `spec.md`, `plan.md`, `REVIEW.md` y `README.md`.

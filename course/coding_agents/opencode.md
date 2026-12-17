@@ -1,30 +1,30 @@
-# Week 1 Day 2 with OpenCode
+# Semana 1, día 2 con OpenCode
 
-OpenCode is an open source coding agent that works with many model providers, including free models through OpenCode's own service, OpenCode Zen (its docs now call it the OpenCode Console). In the lesson I use Claude Code; this guide covers the same day in OpenCode V2, run in the VS Code terminal. With its free models, OpenCode is one of the free routes for the course. Expect to need patience: free models are slower and less capable than paid ones.
+OpenCode es un agente de programación de código abierto que funciona con muchos proveedores de modelos, incluidos modelos gratuitos a través del servicio propio de OpenCode, OpenCode Zen (su documentación ahora lo llama OpenCode Console). En la lección uso Claude Code; esta guía cubre el mismo día en OpenCode V2, ejecutado en la terminal de VS Code. Con sus modelos gratuitos, OpenCode es una de las vías gratuitas para el curso. Ten en cuenta que necesitarás paciencia: los modelos gratuitos son más lentos y menos capaces que los de pago.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- OpenCode uses plurals: `/models`, `/mcps` and `/plugins`.
-- `/variants` sets the reasoning effort (`/thinking` and `/effort` open it too), and Ctrl+T cycles through the variants.
-- OpenCode has no `/context` command: the session sidebar shows tokens, the share of the context window used and the cost.
-- `/compact` only appears in the list once the conversation has started.
+- OpenCode usa plurales: `/models`, `/mcps` y `/plugins`.
+- `/variants` fija el esfuerzo de razonamiento (`/thinking` y `/effort` también lo abren), y Ctrl+T recorre las variantes.
+- OpenCode no tiene un comando `/context`: la barra lateral de la sesión muestra los tokens, la parte de la ventana de contexto usada y el coste.
+- `/compact` solo aparece en la lista una vez que la conversación ha empezado.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
 Mac:
 
@@ -32,37 +32,37 @@ Mac:
 curl -fsSL https://opencode.ai/v2/install | bash
 ```
 
-You can also use `brew install anomalyco/tap/opencode-v2` or `npm install -g @opencode/cli`.
+También puedes usar `brew install anomalyco/tap/opencode-v2` o `npm install -g @opencode/cli`.
 
-Windows (OpenCode doesn't support Windows package managers; npm works):
+Windows (OpenCode no soporta los gestores de paquetes de Windows; npm funciona):
 
 ```powershell
 npm install -g @opencode/cli
 ```
 
-There's also a standalone Windows binary on [opencode.ai](https://opencode.ai/docs/).
+También hay un binario independiente para Windows en [opencode.ai](https://opencode.ai/docs/).
 
-Be careful with older instructions: `curl https://opencode.ai/install`, without `v2`, installs OpenCode 1, which uses different config keys. If you installed OpenCode 1 with a package manager, remove it first. Both versions use the `opencode` command.
+Cuidado con las instrucciones antiguas: `curl https://opencode.ai/install`, sin `v2`, instala OpenCode 1, que usa claves de configuración distintas. Si instalaste OpenCode 1 con un gestor de paquetes, elimínalo primero. Ambas versiones usan el comando `opencode`.
 
-Once you've cloned the repo ([../SETUP.md](../SETUP.md)), start OpenCode in your `accountable` folder:
+Una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca OpenCode en tu carpeta `accountable`:
 
 ```bash
 opencode
 ```
 
-**Free models:** run `/models` and choose one marked Free. These are free for a limited time and the list changes, so keep a second choice in mind. Some of the free models' providers use your prompts to improve their models; OpenCode's [privacy notes](https://opencode.ai/docs/console/models/#privacy) say which.
+**Modelos gratuitos:** ejecuta `/models` y elige uno marcado como Free. Son gratuitos por tiempo limitado y la lista cambia, así que ten en mente una segunda opción. Algunos proveedores de los modelos gratuitos usan tus prompts para mejorar sus modelos; las [notas de privacidad](https://opencode.ai/docs/console/models/#privacy) de OpenCode dicen cuáles.
 
-**Paid options:** OpenCode Go is a monthly subscription ([opencode.ai/go](https://opencode.ai/go)), and the OpenCode Console also sells pay-as-you-go credit. You can also use your own provider account. Connect any of these with `/connect`.
+**Opciones de pago:** OpenCode Go es una suscripción mensual ([opencode.ai/go](https://opencode.ai/go)), y OpenCode Console también vende crédito de pago por uso. También puedes usar tu propia cuenta de un proveedor. Conecta cualquiera de ellas con `/connect`.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what OpenCode reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que OpenCode lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-OpenCode V2 reads only `AGENTS.md`: your own global file first, then each `AGENTS.md` from the folder you started in up toward your home folder. It doesn't read `CLAUDE.md` (OpenCode 1 did).
+OpenCode V2 solo lee `AGENTS.md`: primero tu propio archivo global, y luego cada `AGENTS.md` desde la carpeta en la que arrancaste subiendo hacia tu carpeta de inicio. No lee `CLAUDE.md` (OpenCode 1 sí lo hacía).
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.config/opencode/AGENTS.md`. Create the folder if it isn't there.
+Tus instrucciones personales para todos los proyectos van en `~/.config/opencode/AGENTS.md`. Crea la carpeta si no existe.
 
 Mac:
 
@@ -78,29 +78,29 @@ mkdir $HOME\.config\opencode
 code $HOME\.config\opencode\AGENTS.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** `opencode.jsonc` (or `opencode.json`) at the repo root holds the settings. The `.opencode/` folder holds `agents/`, `commands/`, `skills/` and `plugins/`, and can hold its own `opencode.jsonc`.
+**En el proyecto:** `opencode.jsonc` (u `opencode.json`) en la raíz del repositorio contiene los ajustes. La carpeta `.opencode/` contiene `agents/`, `commands/`, `skills/` y `plugins/`, y puede contener su propio `opencode.jsonc`.
 
-**In your home folder:** `~/.config/opencode/` has the same layout, for all your projects.
+**En tu carpeta de inicio:** `~/.config/opencode/` tiene la misma estructura, para todos tus proyectos.
 
-**The scopes,** lowest first: your global config, then project configs (a config closer to the folder you started in wins, and a config inside `.opencode/` wins over one beside it), then the system folder and managed settings, which an organization can use to lock values. Settings that don't conflict are kept. OpenCode also reads skills from Claude Code's `.claude/skills/` and the shared `.agents/skills/`.
+**Los ámbitos,** de menor a mayor prioridad: tu configuración global, luego las configuraciones del proyecto (gana una configuración más cercana a la carpeta en la que arrancaste, y una configuración dentro de `.opencode/` gana a una que esté a su lado), y luego la carpeta del sistema y los ajustes gestionados, que una organización puede usar para bloquear valores. Los ajustes que no entran en conflicto se conservan. OpenCode también lee skills desde `.claude/skills/` de Claude Code y desde el compartido `.agents/skills/`.
 
-## 5. Settings
+## 5. Ajustes
 
-OpenCode's settings live in `opencode.jsonc`. The one at the repo root is shared with everyone working in the repo, and the one in `~/.config/opencode/` is yours, for every project. Step 6 creates the project file.
+Los ajustes de OpenCode viven en `opencode.jsonc`. El de la raíz del repositorio se comparte con todos los que trabajan en el repositorio, y el de `~/.config/opencode/` es el tuyo, para todos los proyectos. El paso 6 crea el archivo del proyecto.
 
-## 6. Permissions
+## 6. Permisos
 
-OpenCode's default is permissive. Its `build` agent edits files and runs commands without asking; it asks only before reading `.env` files.
+El comportamiento por defecto de OpenCode es permisivo. Su agente `build` edita archivos y ejecuta comandos sin preguntar; solo pregunta antes de leer archivos `.env`.
 
-Create `opencode.jsonc` at the repo root with these rules:
+Crea `opencode.jsonc` en la raíz del repositorio con estas reglas:
 
 ```jsonc
 {
@@ -114,22 +114,22 @@ Create `opencode.jsonc` at the repo root with these rules:
 }
 ```
 
-The last rule that matches wins, so the broad rule goes first. The first rule makes OpenCode ask before shell commands other than `uv` and `npm`; leave it out if you'd rather it ran them without asking. OpenCode 1 used `permission` and `bash`; V2 uses `permissions` and `shell`.
+Gana la última regla que coincide, así que la regla amplia va primero. La primera regla hace que OpenCode pregunte antes de comandos de shell distintos de `uv` y `npm`; omítela si prefieres que los ejecute sin preguntar. OpenCode 1 usaba `permission` y `bash`; V2 usa `permissions` y `shell`.
 
-When OpenCode asks, you can allow once, allow always (saved as a rule for this project) or reject.
+Cuando OpenCode pregunta, puedes permitir una vez, permitir siempre (guardado como regla para este proyecto) o rechazar.
 
-**Modes.** Press Shift+Tab to switch between the two main agents: `build`, the default, which makes changes, and `plan`, which explores and plans without editing your project files.
+**Modos.** Pulsa Shift+Tab para cambiar entre los dos agentes principales: `build`, el predeterminado, que hace cambios, y `plan`, que explora y planifica sin editar los archivos de tu proyecto.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-Run:
+Ejecuta:
 
 ```bash
 opencode mcp add playwright -- npx @playwright/mcp@latest
 opencode mcp list
 ```
 
-`opencode mcp add` writes to the project config by default (`--global` would add it for every project). The entry looks like this; note that the command is a list:
+`opencode mcp add` escribe en la configuración del proyecto por defecto (`--global` lo añadiría para todos los proyectos). La entrada tiene este aspecto; fíjate en que el comando es una lista:
 
 ```jsonc
 "mcp": {
@@ -142,58 +142,58 @@ opencode mcp list
 }
 ```
 
-Inside OpenCode, `/mcps` shows the servers. Playwright's own README shows the OpenCode 1 format, so don't copy its example into a V2 config.
+Dentro de OpenCode, `/mcps` muestra los servidores. El propio README de Playwright muestra el formato de OpenCode 1, así que no copies su ejemplo en una configuración de V2.
 
 ## 8. Code Mode
 
-OpenCode V2 has Code Mode, and it's on by default for MCP servers. The model reaches Playwright's tools through OpenCode's `execute` tool, which runs a short JavaScript program in a sandbox; only what the program returns comes back into the context. To have a server's tools called directly instead, add `"codemode": false` to that server's entry.
+OpenCode V2 tiene Code Mode, y está activado por defecto para los servidores MCP. El modelo accede a las herramientas de Playwright a través de la herramienta `execute` de OpenCode, que ejecuta un programa corto de JavaScript en un sandbox; solo lo que devuelve el programa vuelve al contexto. Para que las herramientas de un servidor se llamen directamente, añade `"codemode": false` a la entrada de ese servidor.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-OpenCode reads project skills from `.opencode/skills/`, `.claude/skills/` and `.agents/skills/`. Use `.agents/skills/`, which the other agents in this course read too. Ask OpenCode:
+OpenCode lee las skills del proyecto desde `.opencode/skills/`, `.claude/skills/` y `.agents/skills/`. Usa `.agents/skills/`, que también leen los otros agentes de este curso. Pide a OpenCode:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/skills` to see it. OpenCode tells the model which skills exist, and the model loads one when the task calls for it. You can also ask for the skill by name.
+Ejecuta `/skills` para verla. OpenCode le dice al modelo qué skills existen, y el modelo carga una cuando la tarea lo requiere. También puedes pedir la skill por su nombre.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a opencode
 ```
 
-You don't need to install one today.
+Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-OpenCode's plugins are JavaScript or TypeScript code: npm packages listed under `plugins` in the config, or files in `.opencode/plugins/`. The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+Los plugins de OpenCode son código JavaScript o TypeScript: paquetes de npm listados en `plugins` en la configuración, o archivos en `.opencode/plugins/`. El plugin que instalo en Claude Code, `frontend-design` de Anthropic, es un plugin de Claude Code con una sola skill dentro. Anthropic publica la misma skill en su repositorio de skills. Instálala con la herramienta de skills de Vercel:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a opencode
 ```
 
-It installs into `.agents/skills/frontend-design/` and records the install in `skills-lock.json`. Commit both with the rest of today's setup.
+Se instala en `.agents/skills/frontend-design/` y registra la instalación en `skills-lock.json`. Haz commit de ambos junto con el resto de la configuración de hoy.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/skills/
-│   ├── brand/SKILL.md           added today
-│   └── frontend-design/         added today
+│   ├── brand/SKILL.md           añadido hoy
+│   └── frontend-design/         añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -202,35 +202,35 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── AGENTS.md                    changed today
-├── opencode.jsonc               added today
+├── AGENTS.md                    modificado hoy
+├── opencode.jsonc               añadido hoy
 ├── README.md
-└── skills-lock.json             added today
+└── skills-lock.json             añadido hoy
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `opencode.jsonc` has the four permission rules and the `playwright` server
-- [ ] `/mcps` lists `playwright` (or run `opencode mcp list` in the terminal)
-- [ ] `/skills` lists `brand` and `frontend-design`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `opencode.jsonc` tiene las cuatro reglas de permisos y el servidor `playwright`
+- [ ] `/mcps` lista `playwright` (o ejecuta `opencode mcp list` en la terminal)
+- [ ] `/skills` lista `brand` y `frontend-design`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup, not yours. After switching:
+Mi rama tiene la configuración de Claude Code, no la tuya. Después de cambiar:
 
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents opencode.jsonc skills-lock.json`.
-- If you didn't, redo steps 6, 7 and 10 of this guide. The brand skill works as it is, since OpenCode reads `.claude/skills/`.
+- Si hiciste los pasos de hoy y les hiciste commit, trae tus archivos desde `main` con `git checkout main -- .agents opencode.jsonc skills-lock.json`.
+- Si no, repite los pasos 6, 7 y 10 de esta guía. La skill de marca funciona tal cual, ya que OpenCode lee `.claude/skills/`.

@@ -1,34 +1,34 @@
-# Week 1 Day 2 with Cursor
+# Semana 1, día 2 con Cursor
 
-Cursor is an AI code editor built on VS Code, with its own coding agent. In the lesson I use Claude Code in VS Code; this guide covers the same day in Cursor's agent, with the `accountable` folder open in Cursor instead of VS Code. Cursor also has a command-line agent, `agent`, and the guide notes where it differs.
+Cursor es un editor de código con IA construido sobre VS Code, con su propio agente de programación. En la lección uso Claude Code en VS Code; esta guía cubre el mismo día en el agente de Cursor, con la carpeta `accountable` abierta en Cursor en lugar de VS Code. Cursor también tiene un agente de línea de comandos, `agent`, y la guía indica dónde difiere.
 
-Run the commands in Cursor's terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de Cursor, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- These are the commands in Cursor's command-line agent, `agent`. `/model` also sets the reasoning effort.
-- Cursor's reference page lists the compact command as `/summarize`; `/compact` and `/compress` do the same.
+- Estos son los comandos del agente de línea de comandos de Cursor, `agent`. `/model` también fija el esfuerzo de razonamiento.
+- La página de referencia de Cursor lista el comando de compactar como `/summarize`; `/compact` y `/compress` hacen lo mismo.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-Download Cursor from [cursor.com/download](https://cursor.com/download), install it, and sign in to a Cursor account in the app.
+Descarga Cursor desde [cursor.com/download](https://cursor.com/download), instálalo e inicia sesión con una cuenta de Cursor en la aplicación.
 
-The Free plan gives limited agent use with Cursor's own models. Plus gives you Cursor's own models only (Grok and Composer). Claude, GPT and Gemini models start at Premium, billed at API list price from prepaid credit. The prices are at [cursor.com/pricing](https://cursor.com/pricing). You can follow the course with Cursor's own models, though your results will differ from mine.
+El plan Free ofrece un uso limitado del agente con los modelos propios de Cursor. Plus solo te da los modelos propios de Cursor (Grok y Composer). Los modelos de Claude, GPT y Gemini empiezan en Premium, facturados al precio de lista de la API con crédito prepago. Los precios están en [cursor.com/pricing](https://cursor.com/pricing). Puedes seguir el curso con los modelos propios de Cursor, aunque tus resultados serán distintos de los míos.
 
-The command-line agent is optional. Mac:
+El agente de línea de comandos es opcional. Mac:
 
 ```bash
 curl https://cursor.com/install -fsS | bash
@@ -40,51 +40,51 @@ Windows (PowerShell):
 irm 'https://cursor.com/install?win32=true' | iex
 ```
 
-Sign in with `agent login`. Older guides call this command `cursor-agent`.
+Inicia sesión con `agent login`. Las guías más antiguas llaman a este comando `cursor-agent`.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` and read them. This is what Cursor's agent reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` y léelos. Esto es lo que el agente de Cursor lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Cursor reads `AGENTS.md` at the project root and in subfolders. Cursor also has project rules in `.cursor/rules/`, written as `.mdc` files with their own frontmatter (plain `.md` files there are ignored). This course doesn't need them.
+Cursor lee `AGENTS.md` en la raíz del proyecto y en las subcarpetas. Cursor también tiene reglas de proyecto en `.cursor/rules/`, escritas como archivos `.mdc` con su propio frontmatter (los archivos `.md` normales que haya allí se ignoran). Este curso no las necesita.
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Cursor keeps your personal instructions in the app rather than in a file. Open **Customize** in the sidebar, go to **Rules**, and add a User Rule. Add one preference of your own, for example:
+Cursor guarda tus instrucciones personales en la aplicación en lugar de en un archivo. Abre **Customize** en la barra lateral, ve a **Rules** y añade una User Rule. Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-User Rules apply in every project. When rules conflict, team rules win over project rules, and project rules win over user rules.
+Las User Rules se aplican en todos los proyectos. Cuando las reglas entran en conflicto, las reglas del equipo ganan a las del proyecto, y las del proyecto ganan a las del usuario.
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.cursor/` folder.
+**En el proyecto:** la carpeta `.cursor/`.
 
-- `mcp.json`: the project's MCP servers
-- `permissions.json`: guidance for Auto-review (step 6)
-- `cli.json`: permissions for the command-line agent
-- `sandbox.json`: what sandboxed commands can reach
-- `rules/`, `skills/` and `agents/`
+- `mcp.json`: los servidores MCP del proyecto
+- `permissions.json`: indicaciones para Auto-review (paso 6)
+- `cli.json`: permisos para el agente de línea de comandos
+- `sandbox.json`: a qué pueden acceder los comandos en el sandbox
+- `rules/`, `skills/` y `agents/`
 
-**In your home folder:** `~/.cursor/` has the same kinds of file for every project (`mcp.json`, `permissions.json`, `cli-config.json`, `sandbox.json`, `skills/`, `agents/`).
+**En tu carpeta de inicio:** `~/.cursor/` tiene los mismos tipos de archivo para todos los proyectos (`mcp.json`, `permissions.json`, `cli-config.json`, `sandbox.json`, `skills/`, `agents/`).
 
-**The scopes:** project files apply to this repo, and files in `~/.cursor/` apply to all your projects. Where both exist, Cursor merges them. A team plan can add settings from Cursor's dashboard that take priority. Cursor also reads skills and agents from Claude Code's and Codex's folders (`.claude/` and `.codex/`).
+**Los ámbitos:** los archivos del proyecto se aplican a este repositorio, y los archivos de `~/.cursor/` se aplican a todos tus proyectos. Donde existen ambos, Cursor los combina. Un plan de equipo puede añadir ajustes desde el dashboard de Cursor que tienen prioridad. Cursor también lee skills y agentes de las carpetas de Claude Code y de Codex (`.claude/` y `.codex/`).
 
-## 5. Settings
+## 5. Ajustes
 
-Cursor has no single settings file for the project. Each kind of setting has its own file in `.cursor/` (step 4), and the editor's other settings are in **Cursor Settings**. There's nothing to set today; step 6 adds the permission files.
+Cursor no tiene un único archivo de ajustes para el proyecto. Cada tipo de ajuste tiene su propio archivo en `.cursor/` (paso 4), y los demás ajustes del editor están en **Cursor Settings**. Hoy no hay nada que configurar; el paso 6 añade los archivos de permisos.
 
-## 6. Permissions
+## 6. Permisos
 
-**Modes.** In **Settings > Agents > Approvals & Execution**, choose a run mode:
+**Modos.** En **Settings > Agents > Approvals & Execution**, elige un modo de ejecución:
 
-- **Auto-review:** the default. Known-safe calls run, other shell commands run in a sandbox where possible, and a classifier model reviews the rest.
-- **Allowlist:** only actions on your allowlist run without approval.
-- **Run Everything:** every tool call runs automatically.
+- **Auto-review:** el modo por defecto. Las llamadas conocidas como seguras se ejecutan, los demás comandos de shell se ejecutan en un sandbox cuando es posible, y un modelo clasificador revisa el resto.
+- **Allowlist:** solo las acciones de tu lista de permitidos se ejecutan sin aprobación.
+- **Run Everything:** todas las llamadas a herramientas se ejecutan automáticamente.
 
-**Allow uv and npm.** Auto-review takes guidance in plain English. Create `.cursor/permissions.json` (or ask the agent to write it for you):
+**Permitir uv y npm.** Auto-review acepta indicaciones en lenguaje natural. Crea `.cursor/permissions.json` (o pide al agente que lo escriba por ti):
 
 ```json
 {
@@ -99,13 +99,13 @@ Cursor has no single settings file for the project. Each kind of setting has its
 }
 ```
 
-**Hide `.env`.** Cursor already ignores `.env` files by default. To make it explicit, create a `.cursorignore` file at the repo root with this line. It blocks the agent's file tools, though terminal commands and MCP tools can still read the file:
+**Ocultar `.env`.** Cursor ya ignora los archivos `.env` por defecto. Para hacerlo explícito, crea un archivo `.cursorignore` en la raíz del repositorio con esta línea. Bloquea las herramientas de archivos del agente, aunque los comandos de terminal y las herramientas MCP aún pueden leer el archivo:
 
 ```text
 .env
 ```
 
-**The command-line agent** uses rules much like Claude Code's. Put them in `.cursor/cli.json`:
+**El agente de línea de comandos** usa reglas muy parecidas a las de Claude Code. Ponlas en `.cursor/cli.json`:
 
 ```json
 {
@@ -116,11 +116,11 @@ Cursor has no single settings file for the project. Each kind of setting has its
 }
 ```
 
-A deny always wins. In the command-line agent, Shift+Tab cycles between the Agent, Plan and Ask modes.
+Un deny siempre gana. En el agente de línea de comandos, Shift+Tab recorre los modos Agent, Plan y Ask.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-Cursor has no command for adding a server. Create `.cursor/mcp.json`:
+Cursor no tiene un comando para añadir un servidor. Crea `.cursor/mcp.json`:
 
 ```json
 {
@@ -133,9 +133,9 @@ Cursor has no command for adding a server. Create `.cursor/mcp.json`:
 }
 ```
 
-Open **Customize** in the sidebar to check that `playwright` is listed and turned on. In the terminal, `agent mcp list` shows the same servers.
+Abre **Customize** en la barra lateral para comprobar que `playwright` aparece y está activado. En la terminal, `agent mcp list` muestra los mismos servidores.
 
-The command-line agent loads a project's servers only after you approve them. Run this once in the terminal:
+El agente de línea de comandos solo carga los servidores de un proyecto después de que los apruebes. Ejecuta esto una vez en la terminal:
 
 ```bash
 agent mcp enable playwright
@@ -143,58 +143,58 @@ agent mcp enable playwright
 
 ## 8. Code Mode
 
-Cursor doesn't have Code Mode. It saves context another way: Cursor writes MCP tool descriptions to files and loads them only when they're needed, and the agent still calls the tools directly.
+Cursor no tiene Code Mode. Ahorra contexto de otra forma: Cursor escribe las descripciones de las herramientas MCP en archivos y solo las carga cuando se necesitan, y el agente sigue llamando a las herramientas directamente.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Cursor reads project skills from `.agents/skills/` and `.cursor/skills/`. Use `.agents/skills/`, which the other agents in this course read too. Ask the agent:
+Cursor lee las skills del proyecto desde `.agents/skills/` y `.cursor/skills/`. Usa `.agents/skills/`, que también leen los otros agentes de este curso. Pide al agente:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Open **Customize > Skills** to see it, or type `/` in the agent chat and search for `brand`. Until UI work comes up, only the name and description are in the agent's context.
+Abre **Customize > Skills** para verla, o escribe `/` en el chat del agente y busca `brand`. Hasta que surja trabajo de UI, solo el nombre y la descripción están en el contexto del agente.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a cursor
 ```
 
-You don't need to install one today.
+Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-Cursor has plugins, installed from the Cursor Marketplace in **Customize**. The plugin I install in Claude Code, Anthropic's `frontend-design`, isn't listed there. It has a single skill inside, and Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+Cursor tiene plugins, que se instalan desde el Cursor Marketplace en **Customize**. El plugin que instalo en Claude Code, `frontend-design` de Anthropic, no aparece allí. Tiene una sola skill dentro, y Anthropic publica la misma skill en su repositorio de skills. Instálala con la herramienta de skills de Vercel:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a cursor
 ```
 
-It installs into `.agents/skills/frontend-design/` and records the install in `skills-lock.json`. Commit both with the rest of today's setup.
+Se instala en `.agents/skills/frontend-design/` y registra la instalación en `skills-lock.json`. Haz commit de ambos junto con el resto de la configuración de hoy.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/skills/
-│   ├── brand/SKILL.md           added today
-│   └── frontend-design/         added today
+│   ├── brand/SKILL.md           añadido hoy
+│   └── frontend-design/         añadido hoy
 ├── .cursor/
-│   ├── cli.json                 added today
-│   ├── mcp.json                 added today
-│   └── permissions.json         added today
+│   ├── cli.json                 añadido hoy
+│   ├── mcp.json                 añadido hoy
+│   └── permissions.json         añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -202,35 +202,35 @@ accountable/
 │   ├── intent.md
 │   ├── STATUS.md
 │   └── TECH_STACK.md
-├── .cursorignore                added today
+├── .cursorignore                añadido hoy
 ├── .gitignore
-├── AGENTS.md                    changed today
+├── AGENTS.md                    modificado hoy
 ├── README.md
-└── skills-lock.json             added today
+└── skills-lock.json             añadido hoy
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] **Customize** lists `playwright`, turned on (or run `agent mcp list` in the terminal)
-- [ ] **Customize > Skills** shows `brand` and `frontend-design`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] **Customize** lista `playwright`, activado (o ejecuta `agent mcp list` en la terminal)
+- [ ] **Customize > Skills** muestra `brand` y `frontend-design`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup, not yours. After switching:
+Mi rama tiene la configuración de Claude Code, no la tuya. Después de cambiar:
 
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents .cursor .cursorignore skills-lock.json`.
-- If you didn't, redo steps 6, 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.
+- Si hiciste los pasos de hoy y les hiciste commit, trae tus archivos desde `main` con `git checkout main -- .agents .cursor .cursorignore skills-lock.json`.
+- Si no, repite los pasos 6, 7 y 10 de esta guía. Para la skill de marca, copia mi carpeta `.claude/skills/brand/` a `.agents/skills/brand/`, ya que `docs/BRAND.md` no existe en mi rama.

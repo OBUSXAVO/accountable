@@ -1,22 +1,22 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week2day5.md](../instructions/week2day5.md). They're more suitable if you're working with cheap or free models. You take the capstone through the same six stages and deploy it to Render, as in the lecture.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week2day5.md](../instructions/week2day5.md). Son más adecuadas si trabajas con modelos baratos o gratuitos. Llevas el proyecto final por las mismas seis etapas y lo despliegas en Render, como en la clase.
 
-**What's different from the main instructions:**
+**Qué es diferente respecto a las instrucciones principales:**
 
-- The capstone is a pipeline board in place of the AI Copilot. A Copilot sends your records to a model and acts on its answers. That's too risky with a free model, and the model calls cost extra.
-- You build on your own `main`, from the earlier days.
-- No OpenRouter key.
-- Your agent builds one phase per session.
-- Your assignment is a small change of your own.
+- El proyecto final es un tablero de pipeline en lugar del AI Copilot. Un Copilot envía tus registros a un modelo y actúa según sus respuestas. Eso es demasiado arriesgado con un modelo gratuito, y las llamadas al modelo cuestan más.
+- Construyes sobre tu propio `main`, de los días anteriores.
+- Sin clave de OpenRouter.
+- Tu agente construye una fase por sesión.
+- Tu tarea es un cambio pequeño propio.
 
-The tips in [week1day3.md](week1day3.md) still apply.
+Los consejos de [week1day3.md](week1day3.md) siguen siendo válidos.
 
-# Week 2 Day 5 instructions
+# Instrucciones de la semana 2, día 5
 
-Today you build the capstone yourself: a pipeline board for Accountable, with a column for each stage, where you drag a deal to another column to change its stage. You write its intent and take it through the same stages as before, then deploy it to Render.
+Hoy construyes el proyecto final tú mismo: un tablero de pipeline para Accountable, con una columna para cada etapa, donde arrastras un acuerdo a otra columna para cambiar su etapa. Escribes su intención y lo llevas por las mismas etapas que antes, y luego lo despliegas en Render.
 
-## Start the branch
+## Crea la rama
 
 ```
 git checkout main
@@ -25,27 +25,27 @@ git checkout -b pipeline
 
 ## Plan
 
-Write your intent in your own words. A few lines of notes are enough, and your agent turns them into the intent. Some things to think about:
+Escribe tu intención con tus propias palabras. Unas pocas líneas de notas bastan, y tu agente las convierte en la intención. Algunas cosas en las que pensar:
 
-- What does each card show?
-- What happens when you drop a card in another column? Does a move to Won or Lost need anything more?
-- What does each column show at the top?
-- What order do the cards go in within a column?
-- Which library handles the drag and drop? `docs/TECH_STACK.md` prefers popular libraries to custom code.
-- What happens if a move fails to save?
-- How do the tests check a drag?
+- ¿Qué muestra cada tarjeta?
+- ¿Qué pasa cuando sueltas una tarjeta en otra columna? ¿Un movimiento a Ganado o Perdido necesita algo más?
+- ¿Qué muestra cada columna en la parte superior?
+- ¿En qué orden van las tarjetas dentro de una columna?
+- ¿Qué librería se encarga del arrastrar y soltar? `docs/TECH_STACK.md` prefiere librerías populares antes que código propio.
+- ¿Qué pasa si un movimiento no se guarda?
+- ¿Cómo comprueban las pruebas un arrastre?
 
-Then give your agent your notes:
+Luego dale tus notas a tu agente:
 
 ```
-Create docs/changes/pipeline/intent.md from my notes below, with five sections: Problem, Proposed outcome, Constraints, Not in this change and Success criteria. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/pipeline/intent.md a partir de mis notas de abajo, con cinco secciones: Problema, Resultado propuesto, Restricciones, Fuera de este cambio y Criterios de éxito. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-My notes: (your notes here)
+Mis notas: (tus notas aquí)
 ```
 
-If you'd rather start from mine, it's in full at the end of these instructions, under "My intent in full", with the prompt that creates it.
+Si prefieres empezar desde la mía, está completa al final de estas instrucciones, en "Mi intención completa", con el prompt que la crea.
 
-Answer its questions, then:
+Responde a sus preguntas, y luego:
 
 ```
 git add .
@@ -55,10 +55,10 @@ git commit -m "Plan: intent.md agreed"
 ## Design
 
 ```
-Read the intent for this branch, in docs/changes/, and update docs/spec.md so it describes the product with this change, as it will be once it's merged. Use the brand skill. List any concerns at the top of your reply.
+Lee la intención de esta rama, en docs/changes/, y actualiza docs/spec.md para que describa el producto con este cambio, tal como será una vez fusionado. Usa la skill brand. Enumera cualquier duda al principio de tu respuesta.
 ```
 
-Resolve the concerns, then read the changes in VS Code's Source Control view. That diff is your design.
+Resuelve las dudas, y luego lee los cambios en la vista Source Control de VS Code. Ese diff es tu diseño.
 
 ```
 git add .
@@ -68,7 +68,7 @@ git commit -m "Design: the spec"
 ## Build
 
 ```
-Read the intent for this branch, in docs/changes/, with docs/spec.md, and write plan.md beside the intent with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases, each small enough to build in one session. Proof lists the tests. Don't write any code yet.
+Lee la intención de esta rama, en docs/changes/, junto con docs/spec.md, y escribe plan.md junto a la intención con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Ordena el trabajo en fases, cada una lo bastante pequeña para construirla en una sesión. Pruebas enumera las pruebas. No escribas código todavía.
 ```
 
 ```
@@ -76,10 +76,10 @@ git add .
 git commit -m "Build: plan.md"
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Read the plan.md for this branch, in docs/changes/, and implement the first phase that isn't marked done, and only that phase. Write its tests and run them. Then mark the phase done in the plan. Leave the commits to me.
+Lee el plan.md de esta rama, en docs/changes/, e implementa la primera fase que no esté marcada como hecha, y solo esa fase. Escribe sus pruebas y ejecútalas. Luego marca la fase como hecha en el plan. Déjame los commits a mí.
 ```
 
 ```
@@ -87,41 +87,41 @@ git add .
 git commit -m "Build: phase 1"
 ```
 
-Repeat for each phase, in a fresh session each time, with the phase's number in the commit message.
+Repite para cada fase, en una sesión nueva cada vez, con el número de la fase en el mensaje del commit.
 
 ## Test
 
 ```
-Run npm run check and fix failures until it passes. Show me the output.
+Ejecuta npm run check y corrige los fallos hasta que pase. Muéstrame la salida.
 ```
 
-If the end-to-end test of a drag keeps failing:
+Si la prueba end-to-end de un arrastre sigue fallando:
 
 ```
-Drag-and-drop libraries often ignore a drag that jumps straight to its target. Make the end-to-end test move the mouse in small steps, then run npm run check.
+Las librerías de arrastrar y soltar a menudo ignoran un arrastre que salta directamente a su destino. Haz que la prueba end-to-end mueva el ratón en pasos pequeños, y luego ejecuta npm run check.
 ```
 
-Then try it yourself. Run `npm run dev`, open the board and drag a deal to another column. Refresh the page and check that it stayed there. Then check that the deals table and the dashboard show its new stage. Go through the success criteria in the intent, and press Ctrl+C to stop the app when you're done.
+Luego pruébalo tú mismo. Ejecuta `npm run dev`, abre el tablero y arrastra un acuerdo a otra columna. Refresca la página y comprueba que se quedó ahí. Luego comprueba que la tabla de acuerdos y el dashboard muestran su nueva etapa. Repasa los criterios de éxito de la intención, y pulsa Ctrl+C para detener la aplicación cuando termines.
 
 ```
 git add .
 git commit -m "Test: checks"
 ```
 
-If git says there's nothing to commit, carry on.
+Si git dice que no hay nada de lo que hacer commit, continúa.
 
 ## Deploy
 
-Start a fresh session, then:
+Inicia una sesión nueva, y luego:
 
 ```
-Use the reviewer subagent to review this branch against main. Report only, skip style.
+Usa el subagente reviewer para revisar esta rama contra main. Solo informa, omite el estilo.
 ```
 
-If your agent has no subagents, use this prompt instead: "Review this branch against main with docs/REVIEW.md. Report only, skip style."
+Si tu agente no tiene subagentes, usa este prompt en su lugar: "Revisa esta rama contra main con docs/REVIEW.md. Solo informa, omite el estilo."
 
 ```
-Fix the Important findings from the review. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes de la revisión. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -130,7 +130,7 @@ git commit -m "Deploy: review fixes"
 ```
 
 ```
-Follow docs/IMPROVE.md for this change. Leave the commits to me.
+Sigue docs/IMPROVE.md para este cambio. Déjame los commits a mí.
 ```
 
 ```
@@ -139,10 +139,10 @@ git commit -m "Deploy: harness improved"
 git push fork pipeline
 ```
 
-Wait for the **Actions** tab. If the run fails, open it and copy the error:
+Espera a la pestaña **Actions**. Si la ejecución falla, ábrela y copia el error:
 
 ```
-The CI run failed with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me.
+La ejecución de CI falló con este error: [pega el error]. Encuentra la causa raíz, corrígela y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -151,7 +151,7 @@ git commit -m "Deploy: CI fix"
 git push fork pipeline
 ```
 
-When the run passes, merge into `main` and push it to your fork:
+Cuando la ejecución pase, fusiona en `main` y haz push a tu fork:
 
 ```
 git checkout main
@@ -160,53 +160,53 @@ git branch -d pipeline
 git push fork main
 ```
 
-Render deploys `main` once its CI checks pass. Open your app on Render, sign in and try the board. On the free plan the app sleeps after 15 minutes without visits, and the next visit takes about a minute to wake it.
+Render despliega `main` una vez que pasan sus comprobaciones de CI. Abre tu aplicación en Render, inicia sesión y prueba el tablero. En el plan gratuito la aplicación se duerme tras 15 minutos sin visitas, y la siguiente visita tarda alrededor de un minuto en despertarla.
 
-## Your assignment
+## Tu tarea
 
-Make one small change of your own and take it through the six stages on a branch of its own. Any small change is fine, such as one of your Ideas for later in `docs/STATUS.md`. As an example, translate the whole app into another language, and better still, add a language selector.
+Haz un cambio pequeño propio y llévalo por las seis etapas en una rama propia. Cualquier cambio pequeño sirve, como una de tus Ideas para más adelante de `docs/STATUS.md`. Por ejemplo, traduce toda la aplicación a otro idioma, y mejor aún, añade un selector de idioma.
 
 ```
 git checkout main
 git checkout -b my-change
 ```
 
-## My intent in full
+## Mi intención completa
 
-Here's my intent, if you'd like to use it or compare it with yours. This prompt creates it, in place of the Plan prompt above.
+Esta es mi intención, por si quieres usarla o compararla con la tuya. Este prompt la crea, en lugar del prompt de Plan de arriba.
 
 ````
-Create docs/changes/pipeline/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/pipeline/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: the pipeline board
+# Intención: el tablero de pipeline
 
-## Problem
+## Problema
 
-The deals table shows each deal's stage, but there's no quick way to see the whole pipeline or move a deal along it.
+La tabla de acuerdos muestra la etapa de cada acuerdo, pero no hay una forma rápida de ver todo el pipeline ni de mover un acuerdo a lo largo de él.
 
-## Proposed outcome
+## Resultado propuesto
 
-A Pipeline page in the top navigation shows the deals as cards on a board, with one column for each stage: New, Qualified, Proposal, Negotiation, Won and Lost. Each card shows the deal's name, its organization, its value and its close date. Dragging a card to another column changes the deal's stage. Each column shows how many deals it has and their total value.
+Una página Pipeline en la navegación superior muestra los acuerdos como tarjetas en un tablero, con una columna para cada etapa: Nuevo, Cualificado, Propuesta, Negociación, Ganado y Perdido. Cada tarjeta muestra el nombre del acuerdo, su organización, su valor y su fecha de cierre. Arrastrar una tarjeta a otra columna cambia la etapa del acuerdo. Cada columna muestra cuántos acuerdos tiene y su valor total.
 
-## Constraints
+## Restricciones
 
-- The drag and drop uses a popular library rather than custom code.
-- Within a column, cards are ordered by close date, soonest first.
-- A move is saved straight away and is still there after a refresh.
-- If a move fails to save, the card goes back to its column and a message says so.
-- The board follows the brand, in light and dark mode.
-- No other new dependencies unless the plan makes the case for one.
+- El arrastrar y soltar usa una librería popular en lugar de código propio.
+- Dentro de una columna, las tarjetas se ordenan por fecha de cierre, la más próxima primero.
+- Un movimiento se guarda inmediatamente y sigue ahí después de refrescar.
+- Si un movimiento no se guarda, la tarjeta vuelve a su columna y un mensaje lo indica.
+- El tablero sigue la marca, en modo claro y oscuro.
+- Ninguna otra dependencia nueva a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Changing the order of the cards within a column.
-- Adding, editing or deleting deals from the board.
-- Changing the stages.
+- Cambiar el orden de las tarjetas dentro de una columna.
+- Añadir, editar o eliminar acuerdos desde el tablero.
+- Cambiar las etapas.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. Dragging a deal to another column changes its stage, and it stays there after a refresh.
-3. The column totals change as soon as a card moves.
-4. The deals table and the dashboard show the deal's new stage.
+1. npm run check pasa.
+2. Arrastrar un acuerdo a otra columna cambia su etapa, y se queda ahí después de refrescar.
+3. Los totales de las columnas cambian en cuanto se mueve una tarjeta.
+4. La tabla de acuerdos y el dashboard muestran la nueva etapa del acuerdo.
 ````

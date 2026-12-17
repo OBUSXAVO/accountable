@@ -1,33 +1,33 @@
-# Week 1 Day 2 with Claude Code
+# Semana 1, día 2 con Claude Code
 
-Claude Code is Anthropic's coding agent, and it's the one I use on camera, in the VS Code terminal. This guide is the written version of what I do in the Week 1 Day 2 lesson, with one section per step.
+Claude Code es el agente de programación de Anthropic, y es el que uso en cámara, en la terminal de VS Code. Esta guía es la versión escrita de lo que hago en la lección del día 2 de la semana 1, con una sección por paso.
 
-The other guides in this folder cover the same steps in Codex, GitHub Copilot, Cursor, OpenCode, Pi and Antigravity CLI, with the same headings.
+Las otras guías de esta carpeta cubren los mismos pasos en Codex, GitHub Copilot, Cursor, OpenCode, Pi y Antigravity CLI, con los mismos títulos.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- In the `/model` picker, the left and right arrow keys set the effort too.
-- `/usage` shows the session's cost and your plan's usage limits. `/cost` and `/stats` open it as well.
-- `/compact` takes optional instructions for what the summary should focus on.
+- En el selector de `/model`, las flechas izquierda y derecha también fijan el esfuerzo.
+- `/usage` muestra el coste de la sesión y los límites de uso de tu plan. `/cost` y `/stats` también lo abren.
+- `/compact` acepta instrucciones opcionales sobre en qué debe centrarse el resumen.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-You need a Claude Pro plan or higher. The plans and their prices are at [claude.com/pricing](https://claude.com/pricing). A Claude Console account with prepaid API credits also works. Claude Code has no free route; if you want to spend nothing, use the OpenCode, Pi or Antigravity guide.
+Necesitas un plan Claude Pro o superior. Los planes y sus precios están en [claude.com/pricing](https://claude.com/pricing). También sirve una cuenta de Claude Console con créditos de API prepago. Claude Code no tiene una opción gratuita; si no quieres gastar nada, usa la guía de OpenCode, Pi o Antigravity.
 
 Mac:
 
@@ -41,33 +41,33 @@ Windows (PowerShell):
 irm https://claude.ai/install.ps1 | iex
 ```
 
-Start it once with `claude` to sign in. Then, once you've cloned the repo ([../SETUP.md](../SETUP.md)), start Claude Code in your `accountable` folder:
+Arráncalo una vez con `claude` para iniciar sesión. Luego, una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca Claude Code en tu carpeta `accountable`:
 
 ```bash
 claude
 ```
 
-The first run opens your browser to sign in; `/login` does the same if you're not signed in, or to switch accounts. Claude Code also asks whether you trust the folder. Say yes: until you do, it ignores the project's settings.
+La primera ejecución abre tu navegador para iniciar sesión; `/login` hace lo mismo si no has iniciado sesión, o para cambiar de cuenta. Claude Code también pregunta si confías en la carpeta. Di que sí: hasta que lo hagas, ignora la configuración del proyecto.
 
-Then run `/memory` and turn off auto memory. When it's on, Claude Code saves its own notes as you work and loads them into later sessions. The switch in `/memory` turns it off for every project.
+Luego ejecuta `/memory` y desactiva la memoria automática. Cuando está activada, Claude Code guarda sus propias notas mientras trabajas y las carga en sesiones posteriores. El interruptor de `/memory` la desactiva para todos los proyectos.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what Claude Code reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que Claude Code lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Claude Code reads `AGENTS.md` only when the repo has no `CLAUDE.md` (or `.claude/CLAUDE.md` or `CLAUDE.local.md`). This repo has no `CLAUDE.md` on purpose, so every coding agent reads the same file. When a session starts, you'll see a line saying that no `CLAUDE.md` was found and `AGENTS.md` was loaded.
+Claude Code solo lee `AGENTS.md` cuando el repositorio no tiene `CLAUDE.md` (ni `.claude/CLAUDE.md` ni `CLAUDE.local.md`). Este repositorio no tiene `CLAUDE.md` a propósito, para que todos los agentes de programación lean el mismo archivo. Cuando empieza una sesión, verás una línea que dice que no se encontró `CLAUDE.md` y que se cargó `AGENTS.md`.
 
-Claude Code reads `AGENTS.md` from version 2.1.277 (2.1.281 on Amazon Bedrock). If your company pins an older version, add a `CLAUDE.md` at the repo root that contains this one line:
+Claude Code lee `AGENTS.md` a partir de la versión 2.1.277 (2.1.281 en Amazon Bedrock). Si tu empresa fija una versión anterior, añade un `CLAUDE.md` en la raíz del repositorio que contenga esta única línea:
 
 ```text
 @AGENTS.md
 ```
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.claude/CLAUDE.md`. Claude Code loads it alongside the project's `AGENTS.md`.
+Tus instrucciones personales para todos los proyectos van en `~/.claude/CLAUDE.md`. Claude Code lo carga junto con el `AGENTS.md` del proyecto.
 
-Run `/memory` and choose your user file, or open it in VS Code.
+Ejecuta `/memory` y elige tu archivo de usuario, o ábrelo en VS Code.
 
 Mac:
 
@@ -81,57 +81,57 @@ Windows:
 code $HOME\.claude\CLAUDE.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.claude/` folder. Commit all of it except `settings.local.json`.
+**En el proyecto:** la carpeta `.claude/`. Haz commit de todo excepto `settings.local.json`.
 
-- `settings.json`: shared settings, such as permissions and plugins
-- `settings.local.json`: your own settings for this project, kept out of git
-- `skills/`, `agents/`, `rules/` and `commands/`
+- `settings.json`: ajustes compartidos, como permisos y plugins
+- `settings.local.json`: tus propios ajustes para este proyecto, fuera de git
+- `skills/`, `agents/`, `rules/` y `commands/`
 
-At the repo root, `.mcp.json` holds the project's MCP servers.
+En la raíz del repositorio, `.mcp.json` contiene los servidores MCP del proyecto.
 
-To look around your home folder's copy, run `ls ~/.claude` in the terminal (Finder hides folders whose names start with a dot).
+Para echar un vistazo a la copia de tu carpeta de inicio, ejecuta `ls ~/.claude` en la terminal (Finder oculta las carpetas cuyo nombre empieza por un punto).
 
-**In your home folder:** `~/.claude/` holds your `settings.json`, `CLAUDE.md`, your own skills and agents, installed plugins, and session transcripts. A separate file, `~/.claude.json`, holds your account, the folders you've trusted, and MCP servers you added for yourself. You don't need to edit it.
+**En tu carpeta de inicio:** `~/.claude/` contiene tu `settings.json`, tu `CLAUDE.md`, tus propias skills y agentes, los plugins instalados y las transcripciones de las sesiones. Un archivo aparte, `~/.claude.json`, contiene tu cuenta, las carpetas en las que has confiado y los servidores MCP que añadiste para ti. No necesitas editarlo.
 
-**The four scopes:**
+**Los cuatro ámbitos:**
 
-| Scope | File | Who it affects |
+| Ámbito | Archivo | A quién afecta |
 |---|---|---|
-| Managed | Set by your organization's IT | Everyone it's deployed to |
-| Local | `.claude/settings.local.json` | You, in this project only (not committed) |
-| Project | `.claude/settings.json` | Everyone working in the repo (commit it) |
-| User | `~/.claude/settings.json` | You, in every project |
+| Managed (gestionado) | Lo fija el departamento de TI de tu organización | A todos a los que se despliega |
+| Local | `.claude/settings.local.json` | A ti, solo en este proyecto (sin commit) |
+| Project (proyecto) | `.claude/settings.json` | A todos los que trabajan en el repositorio (haz commit) |
+| User (usuario) | `~/.claude/settings.json` | A ti, en todos los proyectos |
 
-A higher row wins when two set the same thing (and any `--settings` you pass on the command line comes just below managed). Lists such as permission rules are merged across the files rather than replaced.
+Una fila superior gana cuando dos fijan lo mismo (y cualquier `--settings` que pases en la línea de comandos va justo debajo de managed). Las listas, como las reglas de permisos, se combinan entre los archivos en lugar de reemplazarse.
 
-## 5. Settings
+## 5. Ajustes
 
-Claude Code keeps the project's settings in two files in `.claude/`:
+Claude Code guarda los ajustes del proyecto en dos archivos dentro de `.claude/`:
 
-- `settings.json`: shared settings for everyone working in the repo. Commit it.
-- `settings.local.json`: your own settings for this project. It stays out of git, and this repo's `.gitignore` already lists it.
+- `settings.json`: ajustes compartidos para todos los que trabajan en el repositorio. Haz commit de él.
+- `settings.local.json`: tus propios ajustes para este proyecto. Se queda fuera de git, y el `.gitignore` de este repositorio ya lo incluye.
 
-Both files hold the same kinds of settings, such as permissions. You rarely need to edit them by hand: commands such as `/permissions` and `/plugin` ask which scope to use and write the file for you. When you answer "Yes, and don't ask again" to a prompt, Claude Code saves that rule in `settings.local.json`.
+Ambos archivos contienen el mismo tipo de ajustes, como los permisos. Rara vez necesitas editarlos a mano: comandos como `/permissions` y `/plugin` preguntan qué ámbito usar y escriben el archivo por ti. Cuando respondes "Yes, and don't ask again" a una solicitud, Claude Code guarda esa regla en `settings.local.json`.
 
-Step 6 adds the first rules to `settings.json`.
+El paso 6 añade las primeras reglas a `settings.json`.
 
-## 6. Permissions
+## 6. Permisos
 
-Run `/permissions` and add these three rules, saving each one to the project settings:
+Ejecuta `/permissions` y añade estas tres reglas, guardando cada una en los ajustes del proyecto:
 
 - Allow `Bash(npm test)`
 - Ask `Bash(git push *)`
 - Deny `Read(./.env)`
 
-`.claude/settings.json` now looks like this:
+`.claude/settings.json` queda ahora así:
 
 ```json
 {
@@ -143,74 +143,74 @@ Run `/permissions` and add these three rules, saving each one to the project set
 }
 ```
 
-Claude Code checks deny rules first, then ask rules, then allow rules. Deny rules apply in every mode, and ask rules still prompt in Auto. In Auto mode, Claude Code sets aside broad allow rules that would let the agent run any code, such as `Bash(npm run *)` or `Bash(uv run *)`, and keeps narrow ones such as `Bash(npm test)`.
+Claude Code comprueba primero las reglas deny, luego las ask y luego las allow. Las reglas deny se aplican en todos los modos, y las reglas ask siguen preguntando en Auto. En modo Auto, Claude Code deja de lado las reglas allow amplias que permitirían al agente ejecutar cualquier código, como `Bash(npm run *)` o `Bash(uv run *)`, y mantiene las estrechas como `Bash(npm test)`.
 
-**Permission modes.** Press Shift+Tab to cycle through them.
+**Modos de permisos.** Pulsa Shift+Tab para recorrerlos.
 
-- **Auto:** the starting mode. Claude works without asking, and a background model reviews actions such as shell commands and network requests.
-- **Manual:** asks before edits and commands. Older material calls this "default mode".
-- **Accept edits:** file edits and simple file commands go ahead; other commands ask.
-- **Plan:** Claude reads and plans, and makes no edits until you approve the plan.
+- **Auto:** el modo inicial. Claude trabaja sin preguntar, y un modelo en segundo plano revisa acciones como comandos de shell y peticiones de red.
+- **Manual:** pregunta antes de ediciones y comandos. El material antiguo lo llama "default mode".
+- **Accept edits:** las ediciones de archivos y los comandos de archivos sencillos se ejecutan; los demás comandos preguntan.
+- **Plan:** Claude lee y planifica, y no hace ninguna edición hasta que apruebes el plan.
 
-Two more modes, Don't ask and Bypass permissions, are meant for automation and for containers. Neither is in the Shift+Tab cycle by default: Bypass joins it, after Plan, only when you start Claude Code with a flag such as `--allow-dangerously-skip-permissions`.
+Hay dos modos más, Don't ask y Bypass permissions, pensados para automatización y para contenedores. Ninguno está por defecto en el ciclo de Shift+Tab: Bypass se une a él, después de Plan, solo cuando arrancas Claude Code con una opción como `--allow-dangerously-skip-permissions`.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-In a terminal in the repo (outside Claude Code), run:
+En una terminal en el repositorio (fuera de Claude Code), ejecuta:
 
 ```bash
 claude mcp add -s project playwright -- npx @playwright/mcp@latest
 ```
 
-This writes `.mcp.json` at the repo root. `-s` is short for `--scope`. Without `-s project`, the server would be stored privately in `~/.claude.json` for you alone, and there would be nothing to commit.
+Esto escribe `.mcp.json` en la raíz del repositorio. `-s` es la forma corta de `--scope`. Sin `-s project`, el servidor se guardaría de forma privada en `~/.claude.json` solo para ti, y no habría nada de lo que hacer commit.
 
-Start `claude` again. When it says it found a new MCP server in this project, choose "Use this MCP server" (pressing Enter straight away picks "Continue without using this MCP server"). Your answer is saved in `.claude/settings.local.json`, so everyone who clones the repo is asked once. Then run `/mcp` to check that `playwright` is connected. If you turned it down by mistake, run `claude mcp reset-project-choices` in the terminal and start `claude` again.
+Vuelve a arrancar `claude`. Cuando diga que ha encontrado un servidor MCP nuevo en este proyecto, elige "Use this MCP server" (pulsar Enter directamente elige "Continue without using this MCP server"). Tu respuesta se guarda en `.claude/settings.local.json`, así que a todo el que clone el repositorio se le pregunta una vez. Luego ejecuta `/mcp` para comprobar que `playwright` está conectado. Si lo rechazaste por error, ejecuta `claude mcp reset-project-choices` en la terminal y vuelve a arrancar `claude`.
 
 ## 8. Code Mode
 
-Claude Code doesn't have Code Mode. It saves context in a different way: MCP tool search is on by default, so only the names of MCP tools load at the start and their full definitions load when Claude needs them.
+Claude Code no tiene Code Mode. Ahorra contexto de otra forma: la búsqueda de herramientas MCP está activada por defecto, así que al principio solo se cargan los nombres de las herramientas MCP y sus definiciones completas se cargan cuando Claude las necesita.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Ask Claude:
+Pide a Claude:
 
 ```text
-Please move docs/BRAND.md into a project skill called brand in .claude/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Mueve docs/BRAND.md a una skill de proyecto llamada brand en .claude/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/skills` to see it. Until UI work comes up, only the name and description are in Claude's context. The full content loads when Claude needs it.
+Ejecuta `/skills` para verla. Hasta que surja trabajo de UI, solo el nombre y la descripción están en el contexto de Claude. El contenido completo se carga cuando Claude lo necesita.
 
-To install a skill someone else has published, Vercel's skills tool works with every agent in this course (it needs Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, la herramienta de skills de Vercel funciona con todos los agentes de este curso (necesita Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code
 ```
 
-`npx skills find` searches for skills. You don't need to install one today.
+`npx skills find` busca skills. Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-In Claude Code, run `/plugin`. On the Discover tab, type `frontend-design`, press Enter on it, and choose "Install for all collaborators on this repository (project scope)". The plugin is recorded in `.claude/settings.json` as `frontend-design@anthropic-plugin-directory`; anyone else working in the repo installs it once on their own machine. It contains one skill, `frontend-design`, which Claude uses for front-end work. If Claude Code asks you to, run `/reload-plugins`.
+En Claude Code, ejecuta `/plugin`. En la pestaña Discover, escribe `frontend-design`, pulsa Enter sobre él y elige "Install for all collaborators on this repository (project scope)". El plugin queda registrado en `.claude/settings.json` como `frontend-design@anthropic-plugin-directory`; cualquier otra persona que trabaje en el repositorio lo instala una vez en su propia máquina. Contiene una skill, `frontend-design`, que Claude usa para el trabajo de front-end. Si Claude Code te lo pide, ejecuta `/reload-plugins`.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .claude/
-│   ├── skills/brand/SKILL.md    added today
-│   ├── settings.json            added today
-│   └── settings.local.json      ignored by git
+│   ├── skills/brand/SKILL.md    añadido hoy
+│   ├── settings.json            añadido hoy
+│   └── settings.local.json      ignorado por git
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -219,29 +219,29 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── .mcp.json                    added today
-├── AGENTS.md                    changed today
+├── .mcp.json                    añadido hoy
+├── AGENTS.md                    modificado hoy
 └── README.md
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `/permissions` shows the three rules
-- [ ] `/mcp` shows `playwright` connected
-- [ ] `/skills` lists `brand`
-- [ ] `/plugin` lists `frontend-design` on its Installed tab
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `/permissions` muestra las tres reglas
+- [ ] `/mcp` muestra `playwright` conectado
+- [ ] `/skills` lista `brand`
+- [ ] `/plugin` lista `frontend-design` en su pestaña Installed
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.claude/settings.local.json` and `.env` out of the commit.
+`.gitignore` deja `.claude/settings.local.json` y `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end

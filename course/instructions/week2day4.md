@@ -1,20 +1,20 @@
-# Week 2 Day 4 instructions
+# Instrucciones de la semana 2, día 4
 
-Today a software factory builds the accounting side of Accountable. The books come first, because every report needs them: they go through the factory on their own, and the lead merges them. Then four issues go to the factory at once, one for each report: profit and loss, a balance sheet, the journal, and aged balances. A fifth small one turns an accepted quote into an invoice. Each issue starts an agent in the cloud, on GitHub's own computers, that takes it through the six stages on its own branch and opens a pull request. A second agent reviews each one, the first fixes what the review found, and the lead reviews and merges. On the course, you follow along with my checkpoints. Every prompt and file I used is at the end, if you'd rather build it yourself.
+Hoy una fábrica de software construye la parte contable de Accountable. La contabilidad va primero, porque todos los informes la necesitan: pasa por la fábrica sola, y el líder la fusiona. Luego cuatro issues van a la fábrica a la vez, uno por cada informe: pérdidas y ganancias, un balance, el libro diario y la antigüedad de saldos. Un quinto, pequeño, convierte un presupuesto aceptado en una factura. Cada issue arranca un agente en la nube, en los propios ordenadores de GitHub, que lo lleva por las seis etapas en su propia rama y abre un pull request. Un segundo agente revisa cada uno, el primero corrige lo que encontró la revisión, y el líder revisa y fusiona. En el curso, sigues mis puntos de control. Todos los prompts y archivos que usé están al final, por si prefieres construirlo tú mismo.
 
-## Follow along with my checkpoints
+## Sigue mis puntos de control
 
-My checkpoints are branches, like my versions of the earlier days, so they came with your copy of the repo. In the `accountable` folder:
+Mis puntos de control son ramas, como mis versiones de los días anteriores, así que vinieron con tu copia del repositorio. En la carpeta `accountable`:
 
-### The books, and the factory
+### La contabilidad, y la fábrica
 
 ```
 git checkout week2day4-books
 ```
 
-The books were the factory's first issue: read their intent, with the agent's own decisions, and their plan in `docs/changes/books/`. The factory is a few files: `.github/workflows/factory.yml` runs it, `.github/workflows/merging-agent.yml`, the merging agent, brings its pull requests up to date after each merge, `.github/workflows/review.yml`, the review agent, reviews each pull request a person opens, and `.github/factory/` holds the prompts, which are the same prompts as in the earlier days' instructions. The issues I gave it are below, under "The issues".
+La contabilidad fue el primer issue de la fábrica: lee su intención, con las decisiones propias del agente, y su plan en `docs/changes/books/`. La fábrica son unos pocos archivos: `.github/workflows/factory.yml` la ejecuta, `.github/workflows/merging-agent.yml`, el agente de fusión, actualiza sus pull requests después de cada fusión, `.github/workflows/review.yml`, el agente de revisión, revisa cada pull request que abre una persona, y `.github/factory/` contiene los prompts, que son los mismos prompts que en las instrucciones de los días anteriores. Los issues que le di están abajo, en "Los issues".
 
-### The day's end
+### El final del día
 
 ```
 git checkout week2day4-end
@@ -22,23 +22,23 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` brings your local database up to date and puts the sample data back, with its journal entries. It asks first, because it replaces what's in your local copy: type `yes`.
+`npm run seed` actualiza tu base de datos local y vuelve a poner los datos de ejemplo, con sus asientos del libro diario. Pide confirmación primero, porque reemplaza lo que hay en tu copia local: escribe `yes`.
 
-Open the menu under your initials, where Accounting lists the four reports: the profit and loss chart, the balance sheet's slider, the journal and the aged balances. Open any invoice or bill to see the entries it made, and an accepted quote for its Create invoice button. In `docs/changes/`, each report has its intent with the agent's own decisions, its plan, ui-check's report and the review. Stop the app with Ctrl+C when you're done.
+Abre el menú bajo tus iniciales, donde Accounting lista los cuatro informes: el gráfico de pérdidas y ganancias, el control deslizante del balance, el libro diario y la antigüedad de saldos. Abre cualquier factura o factura de proveedor para ver los asientos que generó, y un presupuesto aceptado para ver su botón Create invoice. En `docs/changes/`, cada informe tiene su intención con las decisiones propias del agente, su plan, el informe de ui-check y la revisión. Detén la aplicación con Ctrl+C cuando termines.
 
-## Optional extra: Claude Code Projects
+## Extra opcional: Claude Code Projects
 
-In the optional last two lectures of the day, I use Claude Code Projects to build Accountable Support, a ticket system for the support team behind Accountable. A coordinator hands each feature to a thread that runs in the cloud, and I review and merge each pull request. It has its own template repo: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support). Make your own copy with **Use this template** rather than a fork. Every step and the project instructions are in its [course/instructions.md](https://github.com/ed-donner/accountable-support/blob/main/course/instructions.md). Projects are part of Claude Code. If you use a different coding agent, I suggest watching these two lectures.
+En las dos últimas clases opcionales del día, uso Claude Code Projects para construir Accountable Support, un sistema de tickets para el equipo de soporte de Accountable. Un coordinador entrega cada funcionalidad a un hilo que se ejecuta en la nube, y yo reviso y fusiono cada pull request. Tiene su propio repositorio plantilla: [ed-donner/accountable-support](https://github.com/ed-donner/accountable-support). Haz tu propia copia con **Use this template** en lugar de un fork. Todos los pasos y las instrucciones del proyecto están en su [course/instructions.md](https://github.com/ed-donner/accountable-support/blob/main/course/instructions.md). Projects forma parte de Claude Code. Si usas otro agente de programación, te sugiero ver estas dos clases.
 
-## If you'd rather build it yourself
+## Si prefieres construirlo tú mismo
 
-These are the steps and prompts behind my checkpoints. They take many hours of agent time. The factory runs on GitHub's computers with your Claude subscription, so it needs a Pro plan or above.
+Estos son los pasos y los prompts detrás de mis puntos de control. Llevan muchas horas de tiempo de agente. La fábrica se ejecuta en los ordenadores de GitHub con tu suscripción de Claude, así que necesita un plan Pro o superior.
 
-### Start from main
+### Empieza desde main
 
-Your `main` holds your build from Day 3.
+Tu `main` contiene tu construcción del día 3.
 
-Or to build on my Day 3 version, this keeps your own work on a branch called `my-week2day3` and moves your `main` onto my branch:
+O para construir sobre mi versión del día 3, esto guarda tu propio trabajo en una rama llamada `my-week2day3` y mueve tu `main` a mi rama:
 
 ```
 git checkout main
@@ -46,277 +46,277 @@ git branch my-week2day3
 git checkout --no-track -B main origin/week2day3-end
 ```
 
-### Set up the factory
+### Configura la fábrica
 
-The factory's files are in my checkpoint. Copy them onto your `main`:
+Los archivos de la fábrica están en mi punto de control. Cópialos en tu `main`:
 
 ```
 git checkout origin/week2day4-books -- .github/workflows/factory.yml .github/workflows/merging-agent.yml .github/workflows/review.yml .github/factory
 git commit -m "The factory"
 ```
 
-Then on GitHub, in your fork:
+Luego en GitHub, en tu fork:
 
-1. Push your `main`:
+1. Haz push de tu `main`:
 
    ```
    git push fork main
    ```
 
-   If you moved your `main` onto my branch and GitHub refuses the push, your fork's `main` still has your own work on it. Save that work to GitHub as its own branch, then replace your fork's `main`:
+   Si moviste tu `main` a mi rama y GitHub rechaza el push, el `main` de tu fork todavía tiene tu propio trabajo. Guarda ese trabajo en GitHub como una rama propia, y luego reemplaza el `main` de tu fork:
 
    ```
    git push fork my-week2day3
    git push --force fork main
    ```
 
-2. Open the Actions tab. If GitHub asks, enable workflows, as on Week 1 Day 4.
-3. Make a token for the factory, in a terminal: `claude setup-token`. It signs in with your browser and prints a token that lasts a year.
-4. In your fork on GitHub, open Settings, then Secrets and variables, then Actions, and add a repository secret called `CLAUDE_CODE_OAUTH_TOKEN` with the token as its value.
-5. In Settings, open Actions, then General, and under Workflow permissions tick "Allow GitHub Actions to create and approve pull requests", then Save. The factory opens its pull requests as GitHub Actions.
-6. Open the Issues tab, turn Issues on in Settings if it's off, and add a label called `factory`.
+2. Abre la pestaña Actions. Si GitHub te lo pide, habilita los workflows, como en el día 4 de la semana 1.
+3. Crea un token para la fábrica, en una terminal: `claude setup-token`. Inicia sesión con tu navegador e imprime un token que dura un año.
+4. En tu fork en GitHub, abre Settings, luego Secrets and variables, luego Actions, y añade un secreto de repositorio llamado `CLAUDE_CODE_OAUTH_TOKEN` con el token como valor.
+5. En Settings, abre Actions, luego General, y en Workflow permissions marca "Allow GitHub Actions to create and approve pull requests", y luego Save. La fábrica abre sus pull requests como GitHub Actions.
+6. Abre la pestaña Issues, activa Issues en Settings si está desactivado, y añade una etiqueta llamada `factory`.
 
-### Prepare main: the books, through the factory
+### Prepara main: la contabilidad, a través de la fábrica
 
-Every report needs the books, so they go to the factory first, on their own. The books' intent also covers what the four reports share, so they don't each build it their own way: the Accounting menu with a place for each report, and the backend's questions about balances and entries.
+Todos los informes necesitan la contabilidad, así que va a la fábrica primero, sola. La intención de la contabilidad también cubre lo que comparten los cuatro informes, para que no lo construya cada uno a su manera: el menú Accounting con un lugar para cada informe, y las consultas del backend sobre saldos y asientos.
 
-Open an issue titled `Books` with the intent below as its text, and add the `factory` label. The checklist on the issue ticks off the stages as the factory works. When its pull request is ready, review and merge it as under "Review and merge" below, before you open the other issues.
-
-````
-# Intent: the books
-
-## Problem
-
-Accountable records invoices, payments and bills, but it keeps no books. Nobody can see whether the business is making a profit, what it owns and owes on a given day, or check that the figures add up the way an accountant would.
-
-## Proposed outcome
-
-Accountable keeps double-entry books in the background. Every event that moves money posts a journal entry: issuing or voiding an invoice, recording or deleting a payment, adding, changing or deleting a bill, marking a bill paid or unpaid, and the opening cash balance in Settings. The records that already exist get their entries too, so the books are complete from the first day.
-
-A new Accounting section in the menu has four pages for the reports to come: Profit and loss, Balance sheet, Journal and Aged balances. For now each says the report is coming soon. The backend gives those reports what they'll need: any account's balance on a given date, each account's totals month by month, and the entries behind any figure, each linking to the invoice, payment or bill it came from.
-
-## Constraints
-
-- A fixed chart of accounts: Cash, Receivable, Payable, Tax payable, Owner's equity, Revenue, and one expense account for each bill category (Software, Contractors, Travel, Office, Marketing and Other).
-- Issuing an invoice debits Receivable with its total, and credits Revenue with its subtotal and Tax payable with its tax, on the issue date. A payment debits Cash and credits Receivable, on the payment date.
-- A bill debits the expense account for its category with its total, tax included, and credits Payable, on the bill date. Tax on a bill counts as part of the expense, since Accountable doesn't claim tax back. Marking a bill paid debits Payable and credits Cash, on the date it was paid.
-- The opening balance in Settings debits Cash and credits Owner's equity, on its date.
-- Every entry balances: its debits equal its credits, to the cent. Amounts are whole cents.
-- Entries are never changed or deleted. When something is voided, deleted, changed or undone, a reversing entry cancels the old one, dated the same as the entry it reverses, and a changed bill or opening balance then posts a new entry. That way every month's figures still match the records.
-- An entry is posted in the same database transaction as the change that causes it, so a record never exists without its entry, or an entry without its record.
-- Each entry records which record it came from, what kind of event it was, and who made the change.
-- The four checks below run in their own test file, backend/tests/test_books_checks.py, which no later change may edit: every entry balances; the books as a whole balance; Receivable equals what the issued invoices say is still owed; Payable equals the total of the unpaid bills.
-- The Accounting pages follow the app's design, in light and dark mode, and each placeholder says plainly what the page will show.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
-
-## Not in this change
-
-- The reports themselves.
-- Entering journal entries by hand, or changing the chart of accounts.
-- Closing a year, tax returns, or claiming tax back on bills.
-- Bank accounts or reconciling with a bank statement.
-
-## Success criteria
-
-1. npm run check passes.
-2. Every invoice issued, payment, void, bill, bill paid and opening balance has exactly the entries above, and a reversal cancels its entry exactly.
-3. Receivable matches the invoices, Payable matches the bills, and the books balance, on the sample data and after every kind of change.
-4. On a fresh copy with the sample data, the ledger's Cash today equals the cash balance the dashboard's cash flow chart shows for today.
-5. The Accounting section appears in the menu with its four pages, each saying what's coming.
-````
-
-### The issues
-
-Open one issue for each change below, with the title shown and the intent as its text. Then select all of them in the issue list and add the `factory` label to every one at once. Each label starts its own run of the factory: watch them in the Actions tab, and the checklist on each issue ticks off the stages.
-
-#### Profit and loss
+Abre un issue titulado `Books` con la intención de abajo como texto, y añade la etiqueta `factory`. La lista de comprobación del issue va marcando las etapas a medida que trabaja la fábrica. Cuando su pull request esté listo, revísalo y fusiónalo como se indica en "Revisa y fusiona" más abajo, antes de abrir los otros issues.
 
 ````
-# Intent: profit and loss
+# Intención: la contabilidad
 
-## Problem
+## Problema
 
-The dashboard shows sales and cash, but nobody can see whether the business is making a profit, or where its money goes.
+Accountable registra facturas, pagos y facturas de proveedores, pero no lleva contabilidad. Nadie puede ver si el negocio está obteniendo beneficios, qué posee y qué debe en un día concreto, ni comprobar que las cifras cuadran como lo haría un contable.
 
-## Proposed outcome
+## Resultado propuesto
 
-The Profit and loss page under Accounting opens with a chart of the last 12 months: revenue as one bar each month, expenses beside it stacked by category in each category's color, and a bold line for the profit. Below the chart, the statement for a chosen period: revenue, each expense category, total expenses, profit, and the profit margin as a percentage. A switch picks a month, a quarter or a year, with arrows to step back through earlier periods, and each figure shows its change from the period before. Clicking any figure, in the chart or the statement, opens the entries behind it, each linking to its invoice or bill.
+Accountable lleva una contabilidad por partida doble en segundo plano. Cada evento que mueve dinero registra un asiento en el libro diario: emitir o anular una factura, registrar o eliminar un pago, añadir, cambiar o eliminar una factura de proveedor, marcar una factura de proveedor como pagada o sin pagar, y el saldo de caja inicial de la Configuración. Los registros que ya existen también reciben sus asientos, para que la contabilidad esté completa desde el primer día.
 
-## Constraints
+Una nueva sección Accounting en el menú tiene cuatro páginas para los informes futuros: Profit and loss, Balance sheet, Journal y Aged balances. Por ahora cada una dice que el informe llegará pronto. El backend proporciona a esos informes lo que necesitarán: el saldo de cualquier cuenta en una fecha dada, los totales de cada cuenta mes a mes, y los asientos que hay detrás de cualquier cifra, cada uno enlazado a la factura, el pago o la factura de proveedor de la que procede.
 
-- Every figure comes from the books, never worked out again from the invoices and bills.
-- Revenue counts when an invoice is issued, and expenses on the bill date, so the page explains in one line that profit isn't the same as cash.
-- The expense categories use the same colors as the spending chart in the dashboard's Money section.
-- The chart matches the dashboard's other charts: the same chart library, the brand's colors in light and dark mode, and the same tooltips.
-- A change from a period with nothing in it shows as new, never as a percentage, and nothing divides by zero.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+## Restricciones
 
-## Not in this change
+- Un plan de cuentas fijo: Cash, Receivable, Payable, Tax payable, Owner's equity, Revenue, y una cuenta de gastos para cada categoría de factura de proveedor (Software, Contractors, Travel, Office, Marketing y Other).
+- Emitir una factura carga en Receivable su total, y abona en Revenue su subtotal y en Tax payable su impuesto, en la fecha de emisión. Un pago carga en Cash y abona en Receivable, en la fecha de pago.
+- Una factura de proveedor carga en la cuenta de gastos de su categoría su total, impuesto incluido, y abona en Payable, en la fecha de la factura. El impuesto de una factura de proveedor cuenta como parte del gasto, ya que Accountable no recupera impuestos. Marcar una factura de proveedor como pagada carga en Payable y abona en Cash, en la fecha en que se pagó.
+- El saldo inicial de la Configuración carga en Cash y abona en Owner's equity, en su fecha.
+- Cada asiento cuadra: sus cargos igualan sus abonos, al centavo. Los importes son centavos enteros.
+- Los asientos nunca se cambian ni se eliminan. Cuando algo se anula, se elimina, se cambia o se deshace, un asiento de reversión cancela el antiguo, con la misma fecha que el asiento que revierte, y una factura de proveedor o un saldo inicial cambiado registra después un asiento nuevo. Así las cifras de cada mes siguen coincidiendo con los registros.
+- Un asiento se registra en la misma transacción de base de datos que el cambio que lo provoca, para que nunca exista un registro sin su asiento, ni un asiento sin su registro.
+- Cada asiento registra de qué registro procede, qué tipo de evento fue y quién hizo el cambio.
+- Las cuatro comprobaciones de abajo se ejecutan en su propio archivo de pruebas, backend/tests/test_books_checks.py, que ningún cambio posterior puede editar: cada asiento cuadra; la contabilidad en su conjunto cuadra; Receivable es igual a lo que las facturas emitidas dicen que aún se debe; Payable es igual al total de las facturas de proveedores sin pagar.
+- Las páginas de Accounting siguen el diseño de la aplicación, en modo claro y oscuro, y cada marcador de posición dice claramente qué mostrará la página.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-- Budgets, or comparing against a budget.
-- A cash basis view.
-- Exporting or printing the statement.
+## Fuera de este cambio
 
-## Success criteria
+- Los informes en sí.
+- Introducir asientos a mano, o cambiar el plan de cuentas.
+- Cerrar un ejercicio, declaraciones de impuestos, o recuperar impuestos de facturas de proveedores.
+- Cuentas bancarias o conciliar con un extracto bancario.
 
-1. npm run check passes.
-2. Each month's revenue and expenses match the books' entries for that month exactly, and the statement adds up.
-3. Clicking a figure lists exactly the entries behind it.
-4. The month, quarter and year switches and the arrows show the right periods, with the right changes from the period before.
-5. On a fresh copy with the sample data, the chart shows a full year and the page looks like it belongs in the app.
+## Criterios de éxito
+
+1. npm run check pasa.
+2. Cada factura emitida, pago, anulación, factura de proveedor, factura de proveedor pagada y saldo inicial tiene exactamente los asientos de arriba, y una reversión cancela su asiento exactamente.
+3. Receivable coincide con las facturas, Payable coincide con las facturas de proveedores, y la contabilidad cuadra, con los datos de ejemplo y después de cada tipo de cambio.
+4. En una copia nueva con los datos de ejemplo, el Cash de hoy en el libro mayor es igual al saldo de caja que muestra hoy el gráfico de flujo de caja del dashboard.
+5. La sección Accounting aparece en el menú con sus cuatro páginas, cada una diciendo lo que llegará.
 ````
 
-#### Balance sheet
+### Los issues
+
+Abre un issue para cada cambio de abajo, con el título indicado y la intención como texto. Usa el título en inglés tal cual, porque la rama y la carpeta del cambio toman su nombre de él. Luego selecciónalos todos en la lista de issues y añade la etiqueta `factory` a todos a la vez. Cada etiqueta arranca su propia ejecución de la fábrica: obsérvalas en la pestaña Actions, y la lista de comprobación de cada issue va marcando las etapas.
+
+#### Profit and loss (pérdidas y ganancias)
 
 ````
-# Intent: balance sheet
+# Intención: pérdidas y ganancias
 
-## Problem
+## Problema
 
-Nobody can see what the business owns and what it owes on a given day, or see for themselves that the books balance.
+El dashboard muestra las ventas y la caja, pero nadie puede ver si el negocio está obteniendo beneficios, ni a dónde va su dinero.
 
-## Proposed outcome
+## Resultado propuesto
 
-The Balance sheet page under Accounting shows two columns side by side. On the left, what the business owns: Cash and Receivable. On the right, what it owes and what belongs to the owner: Payable, Tax payable, Owner's equity and the profit to date. Each column's total sits at the bottom, with a clear mark when the two are equal. Above the columns, two stacked bars of the same height, one for each side, are made of the accounts in their own colors. A slider runs across the last 12 months, stopping at each month's end and at today. Moving it redraws the bars and the figures for that date, so you can watch the business change month by month and stay balanced. Clicking any figure opens the entries behind it, up to that date.
+La página Profit and loss bajo Accounting se abre con un gráfico de los últimos 12 meses: los ingresos como una barra cada mes, los gastos a su lado apilados por categoría con el color de cada categoría, y una línea gruesa para el beneficio. Debajo del gráfico, el estado de un periodo elegido: ingresos, cada categoría de gasto, gastos totales, beneficio y el margen de beneficio como porcentaje. Un interruptor elige un mes, un trimestre o un año, con flechas para retroceder por periodos anteriores, y cada cifra muestra su cambio respecto al periodo anterior. Hacer clic en cualquier cifra, en el gráfico o en el estado, abre los asientos que hay detrás, cada uno enlazado a su factura o factura de proveedor.
 
-## Constraints
+## Restricciones
 
-- Every figure comes from the books, as they stood at the end of the chosen date.
-- The profit to date is all revenue less all expenses up to that date, since the books are never closed.
-- If the two sides ever differ, the page says so plainly, with the difference, rather than hiding it.
-- The slider works with the keyboard as well as the mouse.
-- The bars match the dashboard's charts: the same chart library, the brand's colors in light and dark mode, and the same tooltips.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Cada cifra sale de la contabilidad, nunca se vuelve a calcular a partir de las facturas y las facturas de proveedores.
+- Los ingresos cuentan cuando se emite una factura, y los gastos en la fecha de la factura de proveedor, así que la página explica en una línea que el beneficio no es lo mismo que la caja.
+- Las categorías de gasto usan los mismos colores que el gráfico de gasto de la sección de Dinero del dashboard.
+- El gráfico coincide con los demás gráficos del dashboard: la misma librería de gráficos, los colores de la marca en modo claro y oscuro, y los mismos tooltips.
+- Un cambio respecto a un periodo sin nada aparece como nuevo, nunca como un porcentaje, y nada se divide entre cero.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Comparing two dates side by side.
-- Financial ratios.
-- Exporting or printing the statement.
+- Presupuestos de gasto, o comparar con un presupuesto.
+- Una vista en base de caja.
+- Exportar o imprimir el estado.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. For every date on the slider, each account's figure matches its balance in the books on that date, and the two sides are equal.
-3. Clicking a figure lists exactly the entries behind it up to that date.
-4. On a fresh copy with the sample data, the bars and columns are full for every month and the page looks like it belongs in the app.
+1. npm run check pasa.
+2. Los ingresos y los gastos de cada mes coinciden exactamente con los asientos de la contabilidad de ese mes, y el estado cuadra.
+3. Hacer clic en una cifra lista exactamente los asientos que hay detrás.
+4. Los interruptores de mes, trimestre y año y las flechas muestran los periodos correctos, con los cambios correctos respecto al periodo anterior.
+5. En una copia nueva con los datos de ejemplo, el gráfico muestra un año completo y la página se ve como parte de la aplicación.
 ````
 
-#### Journal
+#### Balance sheet (balance)
 
 ````
-# Intent: the journal
+# Intención: balance
 
-## Problem
+## Problema
 
-The books are hidden. Nobody can see the entries an invoice or a bill made, or follow an account's balance over time.
+Nadie puede ver qué posee el negocio y qué debe en un día concreto, ni comprobar por sí mismo que la contabilidad cuadra.
 
-## Proposed outcome
+## Resultado propuesto
 
-Every invoice, payment and bill shows an Accounting panel with the entries it made: each line's account, debit and credit, with reversals marked. The Journal page under Accounting lists every entry, newest first, with filters for the account and the dates, and a search by description or document number, each entry linking to the record it came from. Clicking an account anywhere opens its ledger: a chart of its balance over the last 12 months, and every line that touched it with a running balance.
+La página Balance sheet bajo Accounting muestra dos columnas una al lado de la otra. A la izquierda, lo que posee el negocio: Cash y Receivable. A la derecha, lo que debe y lo que pertenece al propietario: Payable, Tax payable, Owner's equity y el beneficio hasta la fecha. El total de cada columna está al final, con una marca clara cuando ambos son iguales. Encima de las columnas, dos barras apiladas de la misma altura, una por cada lado, formadas por las cuentas con sus propios colores. Un control deslizante recorre los últimos 12 meses, deteniéndose en el final de cada mes y en hoy. Moverlo vuelve a dibujar las barras y las cifras para esa fecha, para que puedas ver cómo cambia el negocio mes a mes sin dejar de cuadrar. Hacer clic en cualquier cifra abre los asientos que hay detrás, hasta esa fecha.
 
-## Constraints
+## Restricciones
 
-- Everything here is read only. Entries can't be changed from these pages.
-- Debits and credits are shown the way an accountant expects: in two columns, with each entry's totals equal.
-- The Journal and each ledger stay quick with every entry in the sample data, and load more as you scroll or page.
-- The chart matches the dashboard's other charts: the same chart library, the brand's colors in light and dark mode, and the same tooltips.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Cada cifra sale de la contabilidad, tal como estaba al final de la fecha elegida.
+- El beneficio hasta la fecha son todos los ingresos menos todos los gastos hasta esa fecha, ya que la contabilidad nunca se cierra.
+- Si los dos lados llegan a diferir, la página lo dice claramente, con la diferencia, en lugar de ocultarlo.
+- El control deslizante funciona con el teclado además de con el ratón.
+- Las barras coinciden con los gráficos del dashboard: la misma librería de gráficos, los colores de la marca en modo claro y oscuro, y los mismos tooltips.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Entering or editing journal entries.
-- Exporting the journal.
+- Comparar dos fechas una al lado de la otra.
+- Ratios financieros.
+- Exportar o imprimir el estado.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. The Accounting panel on an invoice, a payment or a bill shows exactly the entries it made, reversals included.
-3. Each ledger's running balance ends at the account's balance in the books.
-4. The filters and search find the right entries.
-5. On a fresh copy with the sample data, the Journal, the ledgers and the panels are full and look like they belong in the app.
+1. npm run check pasa.
+2. Para cada fecha del control deslizante, la cifra de cada cuenta coincide con su saldo en la contabilidad en esa fecha, y los dos lados son iguales.
+3. Hacer clic en una cifra lista exactamente los asientos que hay detrás hasta esa fecha.
+4. En una copia nueva con los datos de ejemplo, las barras y las columnas están llenas para cada mes y la página se ve como parte de la aplicación.
 ````
 
-#### Aged balances
+#### Journal (libro diario)
 
 ````
-# Intent: aged balances
+# Intención: el libro diario
 
-## Problem
+## Problema
 
-The dashboard shows how much is overdue in total, but not who owes it or for how long. The same goes for what we owe our suppliers.
+La contabilidad está oculta. Nadie puede ver los asientos que generó una factura o una factura de proveedor, ni seguir el saldo de una cuenta a lo largo del tiempo.
 
-## Proposed outcome
+## Resultado propuesto
 
-The Aged balances page under Accounting has two views: what customers owe us, and what we owe suppliers. Each lists the organizations with money outstanding, splitting what each owes into not yet due, 1 to 30, 31 to 60, 61 to 90 and over 90 days past due. Each organization has a horizontal bar made of those parts, in colors that go from calm to alarming, and the list starts with whoever has the oldest money outstanding. A totals row sits at the bottom. Clicking an organization shows its open invoices or bills, and a date picker shows the balances as they stood on an earlier day.
+Cada factura, pago y factura de proveedor muestra un panel de Contabilidad con los asientos que generó: la cuenta, el cargo y el abono de cada línea, con las reversiones marcadas. La página Journal bajo Accounting lista todos los asientos, del más reciente al más antiguo, con filtros por cuenta y por fechas, y una búsqueda por descripción o número de documento, cada asiento enlazado al registro del que procede. Hacer clic en una cuenta en cualquier lugar abre su libro mayor: un gráfico de su saldo durante los últimos 12 meses, y cada línea que la afectó con un saldo acumulado.
 
-## Constraints
+## Restricciones
 
-- Money is aged by its due date.
-- The totals agree with the books: what customers owe equals Receivable, and what we owe equals Payable, on the chosen date.
-- The parts use the same colors as the overdue chart in the dashboard's Money section.
-- The bars match the dashboard's charts: the same chart library, the brand's colors in light and dark mode, and the same tooltips.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Todo aquí es de solo lectura. Los asientos no se pueden cambiar desde estas páginas.
+- Los cargos y los abonos se muestran como espera un contable: en dos columnas, con los totales de cada asiento iguales.
+- El Journal y cada libro mayor siguen siendo rápidos con todos los asientos de los datos de ejemplo, y cargan más a medida que te desplazas o pasas de página.
+- El gráfico coincide con los demás gráficos del dashboard: la misma librería de gráficos, los colores de la marca en modo claro y oscuro, y los mismos tooltips.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Sending statements or reminders.
-- Exporting or printing the report.
+- Introducir o editar asientos.
+- Exportar el libro diario.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. Each organization's parts add up to what it owes, and the totals equal Receivable and Payable in the books on the chosen date.
-3. Tests with fixed dates prove which part each invoice and bill falls in, including on the boundary days.
-4. On a fresh copy with the sample data, both views have customers and suppliers in every part and the page looks like it belongs in the app.
+1. npm run check pasa.
+2. El panel de Contabilidad de una factura, un pago o una factura de proveedor muestra exactamente los asientos que generó, reversiones incluidas.
+3. El saldo acumulado de cada libro mayor termina en el saldo de la cuenta en la contabilidad.
+4. Los filtros y la búsqueda encuentran los asientos correctos.
+5. En una copia nueva con los datos de ejemplo, el Journal, los libros mayores y los paneles están llenos y se ven como parte de la aplicación.
 ````
 
-#### Quote to invoice
-
-In the video I started this one from my phone with Claude Code on the web instead. The factory builds it just as well.
+#### Aged balances (antigüedad de saldos)
 
 ````
-# Intent: quote to invoice
+# Intención: antigüedad de saldos
 
-## Problem
+## Problema
 
-When a customer accepts a quote, someone has to type its lines again into a new invoice, which is slow and invites mistakes.
+El dashboard muestra cuánto está vencido en total, pero no quién lo debe ni desde cuándo. Lo mismo ocurre con lo que debemos a nuestros proveedores.
 
-## Proposed outcome
+## Resultado propuesto
 
-An accepted quote has a Create invoice button. It makes a draft invoice on the quote's deal with the quote's lines, quantities, prices and Bill to, and opens it. The quote then links to its invoice, and the invoice links back to the quote.
+La página Aged balances bajo Accounting tiene dos vistas: lo que nos deben los clientes, y lo que debemos a los proveedores. Cada una lista las organizaciones con dinero pendiente, dividiendo lo que debe cada una en aún no vencido, de 1 a 30, de 31 a 60, de 61 a 90 y más de 90 días de retraso. Cada organización tiene una barra horizontal formada por esas partes, en colores que van de tranquilos a alarmantes, y la lista empieza por quien tiene el dinero pendiente más antiguo. Una fila de totales está al final. Hacer clic en una organización muestra sus facturas o facturas de proveedores abiertas, y un selector de fecha muestra los saldos tal como estaban en un día anterior.
 
-## Constraints
+## Restricciones
 
-- Only an accepted quote can make an invoice, and only one. After that the button opens the invoice.
-- The invoice is an ordinary draft that can be changed until it's issued.
-- The lines keep the quote's prices, even if a product's price has changed since.
-- The tax comes from Settings, as on every invoice. If the rate has changed since the quote, the draft says so.
-- The sample invoices that match an accepted quote are linked to it.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- El dinero se clasifica por antigüedad según su fecha de vencimiento.
+- Los totales concuerdan con la contabilidad: lo que deben los clientes es igual a Receivable, y lo que debemos es igual a Payable, en la fecha elegida.
+- Las partes usan los mismos colores que el gráfico de vencidos de la sección de Dinero del dashboard.
+- Las barras coinciden con los gráficos del dashboard: la misma librería de gráficos, los colores de la marca en modo claro y oscuro, y los mismos tooltips.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Invoicing part of a quote, or a deposit.
-- One invoice for several quotes.
+- Enviar extractos o recordatorios.
+- Exportar o imprimir el informe.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. The invoice's lines, quantities and prices match the quote's exactly.
-3. A second invoice from the same quote is refused, through the page or the API.
-4. The quote and the invoice link to each other.
+1. npm run check pasa.
+2. Las partes de cada organización suman lo que debe, y los totales son iguales a Receivable y Payable en la contabilidad en la fecha elegida.
+3. Pruebas con fechas fijas demuestran en qué parte cae cada factura y cada factura de proveedor, incluidos los días límite.
+4. En una copia nueva con los datos de ejemplo, ambas vistas tienen clientes y proveedores en cada parte y la página se ve como parte de la aplicación.
 ````
 
-### Review and merge
+#### Quote to invoice (de presupuesto a factura)
 
-Each pull request opens as a draft while the factory works, and becomes ready when the review's fixes are in. Then, as the lead, read the change and the review, and run the full checks on your computer before you merge it:
+En el vídeo inicié este desde mi teléfono con Claude Code en la web. La fábrica lo construye igual de bien.
+
+````
+# Intención: de presupuesto a factura
+
+## Problema
+
+Cuando un cliente acepta un presupuesto, alguien tiene que volver a escribir sus líneas en una factura nueva, lo que es lento y propicia errores.
+
+## Resultado propuesto
+
+Un presupuesto aceptado tiene un botón Create invoice. Crea un borrador de factura en el acuerdo del presupuesto con las líneas, las cantidades, los precios y el destinatario (Bill to) del presupuesto, y lo abre. Después el presupuesto enlaza a su factura, y la factura enlaza de vuelta al presupuesto.
+
+## Restricciones
+
+- Solo un presupuesto aceptado puede generar una factura, y solo una. Después de eso el botón abre la factura.
+- La factura es un borrador normal que se puede cambiar hasta que se emite.
+- Las líneas mantienen los precios del presupuesto, aunque el precio de un producto haya cambiado desde entonces.
+- El impuesto sale de la Configuración, como en todas las facturas. Si el tipo ha cambiado desde el presupuesto, el borrador lo indica.
+- Las facturas de ejemplo que coinciden con un presupuesto aceptado están enlazadas a él.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
+
+## Fuera de este cambio
+
+- Facturar parte de un presupuesto, o un anticipo.
+- Una factura para varios presupuestos.
+
+## Criterios de éxito
+
+1. npm run check pasa.
+2. Las líneas, las cantidades y los precios de la factura coinciden exactamente con los del presupuesto.
+3. Una segunda factura del mismo presupuesto se rechaza, a través de la página o de la API.
+4. El presupuesto y la factura se enlazan entre sí.
+````
+
+### Revisa y fusiona
+
+Cada pull request se abre como borrador mientras trabaja la fábrica, y pasa a estar listo cuando están hechas las correcciones de la revisión. Entonces, como líder, lee el cambio y la revisión, y ejecuta las comprobaciones completas en tu ordenador antes de fusionarlo:
 
 ```
 git fetch fork
@@ -324,9 +324,9 @@ git checkout <the pull request's branch>
 npm run check
 ```
 
-The factory runs `npm run check:quick`, which skips the end-to-end tests. On my run, eight of the end-to-end tests the factory wrote failed on my computer, all mistakes in the tests, and I fixed them before merging. Then merge it on GitHub. After each merge the merging agent brings the others up to date with `main`, resolving any conflicts and running the checks again, so merge the next one when it has finished.
+La fábrica ejecuta `npm run check:quick`, que omite las pruebas end-to-end. En mi ejecución, ocho de las pruebas end-to-end que escribió la fábrica fallaron en mi ordenador, todas por errores en las pruebas, y las corregí antes de fusionar. Luego fusiónalo en GitHub. Después de cada fusión el agente de fusión actualiza los demás con `main`, resolviendo cualquier conflicto y volviendo a ejecutar las comprobaciones, así que fusiona el siguiente cuando haya terminado.
 
-Then bring your local `main` up to date:
+Luego actualiza tu `main` local:
 
 ```
 git checkout main

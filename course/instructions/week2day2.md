@@ -1,26 +1,26 @@
-# Week 2 Day 2 instructions
+# Instrucciones de la semana 2, día 2
 
-Today a team builds two features at the same time. The lead prepares `main` first, then two developers each build one feature with their own coding agent, in their own worktree, and the person who merges brings both together. I recommend that rather than running the exact same Coding Agent runs as me, you simply follow along with my checkpoints. At the end I've laid out every interim step if you'd rather build it yourself.
+Hoy un equipo construye dos funcionalidades al mismo tiempo. El líder prepara `main` primero, luego dos desarrolladores construyen cada uno una funcionalidad con su propio agente de programación, en su propio worktree, y la persona que fusiona junta ambas. En lugar de repetir exactamente las mismas ejecuciones del agente de programación que yo, te recomiendo que simplemente sigas mis puntos de control. Al final he detallado cada paso intermedio por si prefieres construirlo tú mismo.
 
-## Follow along with my checkpoints
+## Sigue mis puntos de control
 
-My checkpoints are branches, like my versions of the Week 1 days. In the `accountable` folder:
+Mis puntos de control son ramas, como mis versiones de los días de la semana 1. En la carpeta `accountable`:
 
-### The two intents
+### Las dos intenciones
 
 ```
 git checkout week2day2-intents
 ```
 
-Read the two intents the developers agreed with their agents: `docs/changes/products/intent.md` and `docs/changes/company-settings/intent.md`. To see what the lead prepared before they started, list the lead's Prepare main commits:
+Lee las dos intenciones que los desarrolladores acordaron con sus agentes: `docs/changes/products/intent.md` y `docs/changes/company-settings/intent.md`. Para ver lo que preparó el líder antes de que empezaran, lista los commits de Prepare main del líder:
 
 ```
 git log --oneline --grep "^Prepare:"
 ```
 
-`git show --stat` followed by a commit's id shows the files it changed.
+`git show --stat` seguido del id de un commit muestra los archivos que cambió.
 
-### The results
+### Los resultados
 
 ```
 git checkout week2day2-end
@@ -28,21 +28,21 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` installs anything new the app needs, brings your local database up to date and puts the sample data back, with today's sample products and the sample company. It asks first, because it replaces what's in your local copy: type `yes`.
+`npm run seed` instala lo que necesite de nuevo la aplicación, actualiza tu base de datos local y vuelve a poner los datos de ejemplo, con los productos de ejemplo de hoy y la empresa de ejemplo. Pide confirmación primero, porque reemplaza lo que hay en tu copia local: escribe `yes`.
 
-Open the app, then look at Products in the top bar and Company settings in the menu under your initials. Then see how each feature got there, in `docs/changes/products/` and `docs/changes/company-settings/`: the intent, the plan and the independent review. `docs/STATUS.md` tells the story of each stage. Stop the app with Ctrl+C when you're done.
+Abre la aplicación, y luego mira Products en la barra superior y Company settings en el menú bajo tus iniciales. Luego mira cómo llegó ahí cada funcionalidad, en `docs/changes/products/` y `docs/changes/company-settings/`: la intención, el plan y la revisión independiente. `docs/STATUS.md` cuenta la historia de cada etapa. Detén la aplicación con Ctrl+C cuando termines.
 
-## Optional extra: AWS AI-DLC
+## Extra opcional: AWS AI-DLC
 
-In the optional last lecture of the day, I use Claude Code and AWS's AI-DLC v2 to build Accountable Status, a status page for Accountable. It has its own repo: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status). Every step and prompt is in its [course/instructions.md](https://github.com/ed-donner/accountable-status/blob/main/course/instructions.md).
+En la última clase opcional del día, uso Claude Code y el AI-DLC v2 de AWS para construir Accountable Status, una página de estado para Accountable. Tiene su propio repositorio: [ed-donner/accountable-status](https://github.com/ed-donner/accountable-status). Todos los pasos y prompts están en su [course/instructions.md](https://github.com/ed-donner/accountable-status/blob/main/course/instructions.md).
 
-## If you'd rather build it yourself
+## Si prefieres construirlo tú mismo
 
-These are the steps and prompts behind my checkpoints. They take several hours of agent time: my run of these two features took about seven.
+Estos son los pasos y los prompts detrás de mis puntos de control. Llevan varias horas de tiempo de agente: mi ejecución de estas dos funcionalidades llevó unas siete.
 
-### Start from main
+### Empieza desde main
 
-Build on your own `main` from Day 5, or on my Day 5 version. To use mine, this keeps your own work on a branch called `my-day5` and moves your `main` onto my branch:
+Construye sobre tu propio `main` del día 5, o sobre mi versión del día 5. Para usar la mía, esto guarda tu propio trabajo en una rama llamada `my-day5` y mueve tu `main` a mi rama:
 
 ```
 git checkout main
@@ -50,18 +50,18 @@ git branch my-day5
 git checkout --no-track -B main origin/week1day5-end
 ```
 
-### Prepare main for two developers
+### Prepara main para dos desarrolladores
 
-Two changes that every feature from today on needs, made first, on their own branch, so the two developers don't each make them their own way:
+Dos cambios que necesita cada funcionalidad de hoy en adelante, hechos primero, en su propia rama, para que los dos desarrolladores no los hagan cada uno a su manera:
 
 ```
 git checkout -b prepare
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-The features from today on add business areas beside the CRM, such as products, settings and invoices. Each needs code that lives in crm/ today, such as who added and last changed a record, the checks on what's sent, and showing a save's errors beside its fields. Move the code that any area would need out of crm/ to the top level of the backend and the frontend, so that a new area never imports crm/. Don't change what the app does. Update the spec and the layout tests to match, and run npm run check. Leave the commits to me.
+Las funcionalidades de hoy en adelante añaden áreas de negocio junto al CRM, como productos, configuración y facturas. Cada una necesita código que hoy vive en crm/, como quién añadió y cambió por última vez un registro, las comprobaciones de lo que se envía y mostrar los errores de un guardado junto a sus campos. Mueve el código que necesitaría cualquier área fuera de crm/ al nivel superior del backend y del frontend, para que un área nueva nunca importe crm/. No cambies lo que hace la aplicación. Actualiza la especificación y las pruebas de estructura para que coincidan, y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -69,10 +69,10 @@ git add .
 git commit -m "Prepare: shared code out of crm"
 ```
 
-Start a fresh session, then:
+Inicia una sesión nueva, y luego:
 
 ```
-Each agent runs npm run check when it finishes a piece of work, and the end-to-end tests use the same ports in every worktree, so two worktrees running it at the same time fail each other. Change the test setup so that each worktree's tests use ports no other worktree is using, with nothing to set by hand, and two worktrees on this computer can run npm run check at the same time and both pass. They share its cores and memory, so keep the speed tests reliable when that happens. Prove it by running npm run check in two worktrees at once. Leave the commits to me.
+Cada agente ejecuta npm run check cuando termina una parte del trabajo, y las pruebas end-to-end usan los mismos puertos en todos los worktrees, así que dos worktrees ejecutándolo a la vez se hacen fallar mutuamente. Cambia la configuración de las pruebas para que las pruebas de cada worktree usen puertos que ningún otro worktree esté usando, sin nada que configurar a mano, y dos worktrees en este ordenador puedan ejecutar npm run check a la vez y ambos pasen. Comparten sus núcleos y su memoria, así que mantén fiables las pruebas de velocidad cuando eso ocurra. Demuéstralo ejecutando npm run check en dos worktrees a la vez. Déjame los commits a mí.
 ```
 
 ```
@@ -83,73 +83,73 @@ git merge prepare
 git branch -d prepare
 ```
 
-### Two developers, two worktrees
+### Dos desarrolladores, dos worktrees
 
-Today you play two developers, each building one feature in their own folder with their own coding agent, and then the person who merges both.
+Hoy haces el papel de dos desarrolladores, cada uno construyendo una funcionalidad en su propia carpeta con su propio agente de programación, y luego el de la persona que fusiona ambas.
 
-From the `accountable` folder, on `main`:
+Desde la carpeta `accountable`, en `main`:
 
 ```
 git worktree add ../accountable-products -b products
 git worktree add ../accountable-company-settings -b company-settings
 ```
 
-Open each new folder in its own VS Code window (File > New Window, then File > Open Folder). A new worktree has every file git tracks, but nothing git ignores, so in each window's terminal, install what the app needs:
+Abre cada carpeta nueva en su propia ventana de VS Code (File > New Window, luego File > Open Folder). Un worktree nuevo tiene todos los archivos que sigue git, pero nada de lo que git ignora, así que en la terminal de cada ventana instala lo que necesita la aplicación:
 
 ```
 npm install
 uv sync
 ```
 
-Your `.env` stays in `accountable`. The worktrees don't need it, because `npm run dev` and the tests use the local copy.
+Tu `.env` se queda en `accountable`. Los worktrees no lo necesitan, porque `npm run dev` y las pruebas usan la copia local.
 
-Start Claude Code in each window (`claude`). Claude Code treats a worktree as part of the same project, so it keeps your choices from Week 1: it doesn't ask again whether you trust the folder, and the Playwright MCP server and the frontend-design plugin are already on.
+Arranca Claude Code en cada ventana (`claude`). Claude Code trata un worktree como parte del mismo proyecto, así que mantiene tus elecciones de la semana 1: no vuelve a preguntar si confías en la carpeta, y el servidor MCP de Playwright y el plugin frontend-design ya están activos.
 
-**Both agents can run the tests at the same time,** after the change above. `npm run dev` still uses fixed ports, so in a second folder it stops with "Port 5173 is in use"; `ACCOUNTABLE_WEB_PORT` and `ACCOUNTABLE_API_PORT` move it.
+**Ambos agentes pueden ejecutar las pruebas a la vez,** después del cambio de arriba. `npm run dev` sigue usando puertos fijos, así que en una segunda carpeta se detiene con "Port 5173 is in use"; `ACCOUNTABLE_WEB_PORT` y `ACCOUNTABLE_API_PORT` lo cambian.
 
-### Products
+### Productos
 
-In the `accountable-products` window.
+En la ventana `accountable-products`.
 
 #### Plan
 
 ````
-Create docs/changes/products/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/products/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: products
+# Intención: productos
 
-## Problem
+## Problema
 
-Accountable knows our deals but not what we sell. Prices live in people's heads and old emails, so the same thing gets quoted at different prices.
+Accountable conoce nuestros acuerdos pero no lo que vendemos. Los precios viven en la cabeza de la gente y en emails antiguos, así que lo mismo se presupuesta a precios distintos.
 
-## Proposed outcome
+## Resultado propuesto
 
-A Products section lists what the business sells. Each product has a name, a description, a unit price and whether it's active. Anyone on the team can add, edit, search for and archive products. This is the price list that quotes and invoices will use later.
+Una sección de Productos lista lo que vende el negocio. Cada producto tiene un nombre, una descripción, un precio unitario y si está activo. Cualquiera del equipo puede añadir, editar, buscar y archivar productos. Esta es la lista de precios que usarán más adelante los presupuestos y las facturas.
 
-## Constraints
+## Restricciones
 
-- Prices are in US dollars and cents, such as $49.50, and are stored as whole cents, never as decimals.
-- A product's name is required and unique, ignoring case.
-- Products are archived rather than deleted. Archived products are hidden unless you choose to see them, and archiving can be undone.
-- Each product records who added it and who last changed it, like every other record.
-- The sample data includes about a dozen products with realistic prices that fit the sample deals, such as licenses, support plans and training days, with one or two archived, so the section looks full from the first visit.
-- The search box in the top bar finds products too.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Los precios están en dólares estadounidenses y centavos, como 49,50 $, y se guardan como centavos enteros, nunca como decimales.
+- El nombre de un producto es obligatorio y único, sin distinguir mayúsculas y minúsculas.
+- Los productos se archivan en lugar de eliminarse. Los productos archivados se ocultan a menos que elijas verlos, y el archivado se puede deshacer.
+- Cada producto registra quién lo añadió y quién lo cambió por última vez, como cualquier otro registro.
+- Los datos de ejemplo incluyen alrededor de una docena de productos con precios realistas que encajan con los acuerdos de ejemplo, como licencias, planes de soporte y días de formación, con uno o dos archivados, para que la sección se vea llena desde la primera visita.
+- El cuadro de búsqueda de la barra superior también encuentra productos.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Using products on deals, quotes or invoices.
-- Stock levels, categories, units of measure or variants.
-- Price lists per customer, or discounts.
+- Usar productos en acuerdos, presupuestos o facturas.
+- Niveles de stock, categorías, unidades de medida o variantes.
+- Listas de precios por cliente, o descuentos.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. A product can be added, edited, found with the search box, archived and restored.
-3. Prices show in dollars and cents everywhere they appear.
-4. Two products can't share a name, whatever the case, through the page or the API.
-5. The sample data has products, and npm run empty clears them.
+1. npm run check pasa.
+2. Un producto se puede añadir, editar, encontrar con el cuadro de búsqueda, archivar y restaurar.
+3. Los precios se muestran en dólares y centavos en todos los lugares donde aparecen.
+4. Dos productos no pueden compartir nombre, sea cual sea el uso de mayúsculas, ni a través de la página ni de la API.
+5. Los datos de ejemplo tienen productos, y npm run empty los borra.
 ````
 
 ```
@@ -160,10 +160,10 @@ git commit -m "Plan: intent.md agreed"
 #### Design
 
 ```
-Read the intent for this branch, in docs/changes/, and update docs/spec.md and the area files in docs/specs/ so they describe the product with this change, as it will be once it's merged. Add an area file if the change needs one. Use the brand skill. List any concerns at the top of your reply.
+Lee la intención de esta rama, en docs/changes/, y actualiza docs/spec.md y los archivos de área de docs/specs/ para que describan el producto con este cambio, tal como será una vez fusionado. Añade un archivo de área si el cambio lo necesita. Usa la skill brand. Enumera cualquier duda al principio de tu respuesta.
 ```
 
-Resolve the concerns, then read the changes in VS Code's Source Control view. That diff is your design.
+Resuelve las dudas, y luego lee los cambios en la vista Source Control de VS Code. Ese diff es tu diseño.
 
 ```
 git add .
@@ -173,7 +173,7 @@ git commit -m "Design: the spec"
 #### Build
 
 ```
-Read the intent for this branch, in docs/changes/, with docs/spec.md, and write plan.md beside the intent with four sections: Files that change, Order of work, Risks and Proof. Proof lists the unit and end-to-end tests. The plan ends with the build, since ui-check, the review and docs/IMPROVE.md come later. Don't write any code yet.
+Lee la intención de esta rama, en docs/changes/, junto con docs/spec.md, y escribe plan.md junto a la intención con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Pruebas enumera las pruebas unitarias y end-to-end. El plan termina con la construcción, ya que ui-check, la revisión y docs/IMPROVE.md vienen después. No escribas código todavía.
 ```
 
 ```
@@ -181,10 +181,10 @@ git add .
 git commit -m "Build: plan.md"
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Implement the plan.md for this branch, in docs/changes/, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me.
+Implementa el plan.md de esta rama, en docs/changes/, siguiendo su orden de trabajo. Escribe las pruebas de su sección de Pruebas y ejecútalas sobre la marcha. Déjame los commits a mí.
 ```
 
 ```
@@ -195,36 +195,36 @@ git commit -m "Build: products"
 #### Test
 
 ```
-Run npm run check and fix failures until it passes. Then use the ui-check subagent to check the pages this change adds or changes, signed in, and show me its report and the screenshots.
+Ejecuta npm run check y corrige los fallos hasta que pase. Luego usa el subagente ui-check para revisar las páginas que añade o cambia este cambio, con sesión iniciada, y muéstrame su informe y las capturas.
 ```
 
-If ui-check found problems that this change caused, have your agent fix them:
+Si ui-check encontró problemas causados por este cambio, haz que tu agente los corrija:
 
 ```
-Fix the problems ui-check found that this change caused, then run npm run check.
+Corrige los problemas que encontró ui-check causados por este cambio, y luego ejecuta npm run check.
 ```
 
-Run `npm run check` yourself, then `npm run dev`, and go through the success criteria in the intent. Press Ctrl+C to stop it.
+Ejecuta `npm run check` tú mismo, luego `npm run dev`, y repasa los criterios de éxito de la intención. Pulsa Ctrl+C para detenerla.
 
 ```
 git add .
 git commit -m "Test: checks and ui-check"
 ```
 
-If git says there's nothing to commit, carry on.
+Si git dice que no hay nada de lo que hacer commit, continúa.
 
 #### Deploy
 
-Start a fresh session, then:
+Inicia una sesión nueva, y luego:
 
 ```
-Use the reviewer subagent to review this branch against main. Report only, skip style.
+Usa el subagente reviewer para revisar esta rama contra main. Solo informa, omite el estilo.
 ```
 
-Then, in the same session:
+Luego, en la misma sesión:
 
 ```
-Fix the Important findings from the review. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes de la revisión. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -232,10 +232,10 @@ git add .
 git commit -m "Deploy: review fixes"
 ```
 
-In the same session:
+En la misma sesión:
 
 ```
-Follow docs/IMPROVE.md for this change. Leave the commits to me.
+Sigue docs/IMPROVE.md para este cambio. Déjame los commits a mí.
 ```
 
 ```
@@ -243,16 +243,16 @@ git add .
 git commit -m "Deploy: harness improved"
 ```
 
-If you have Codex as well, open a second terminal in the same folder, run `codex` and give it this prompt, at a time when nothing else is running the tests:
+Si también tienes Codex, abre una segunda terminal en la misma carpeta, ejecuta `codex` y dale este prompt, en un momento en que nada más esté ejecutando las pruebas:
 
 ```
-Review this branch against main with docs/REVIEW.md. Write your findings to independent-review.md in this branch's folder in docs/changes/, and don't change anything else. Skip style.
+Revisa esta rama contra main con docs/REVIEW.md. Escribe tus hallazgos en independent-review.md en la carpeta de esta rama en docs/changes/, y no cambies nada más. Omite el estilo.
 ```
 
-Then, back in your coding agent's session:
+Luego, de vuelta en la sesión de tu agente de programación:
 
 ```
-Fix the Important findings in this branch's independent-review.md, in docs/changes/. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes del independent-review.md de esta rama, en docs/changes/. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -260,50 +260,50 @@ git add .
 git commit -m "Deploy: independent review"
 ```
 
-### Company settings
+### Configuración de la empresa
 
-In the `accountable-company-settings` window, at the same time as products.
+En la ventana `accountable-company-settings`, al mismo tiempo que productos.
 
 #### Plan
 
 ````
-Create docs/changes/company-settings/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/company-settings/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: company settings
+# Intención: configuración de la empresa
 
-## Problem
+## Problema
 
-Quotes and invoices will need the business's own details: its name and address, its sales tax, how long customers have to pay and how documents are numbered. Accountable has nowhere to keep them.
+Los presupuestos y las facturas necesitarán los datos propios del negocio: su nombre y dirección, su impuesto sobre las ventas, cuánto tiempo tienen los clientes para pagar y cómo se numeran los documentos. Accountable no tiene dónde guardarlos.
 
-## Proposed outcome
+## Resultado propuesto
 
-A Settings page, opened from the menu under your initials, holds the company's details for its documents: the company name, address, email and phone, a tax label and rate, the payment terms in days, and the prefixes for quote and invoice numbers. Anyone on the team can change them, and the page shows who changed them last and when.
+Una página de Configuración, que se abre desde el menú bajo tus iniciales, contiene los datos de la empresa para sus documentos: el nombre de la empresa, la dirección, el email y el teléfono, una etiqueta y un tipo de impuesto, las condiciones de pago en días, y los prefijos de los números de presupuesto y de factura. Cualquiera del equipo puede cambiarlos, y la página muestra quién los cambió por última vez y cuándo.
 
-## Constraints
+## Restricciones
 
-- There's one set of settings for the whole team, kept in the database, not in .env.
-- The tax rate is a percentage with up to three decimal places, such as 8.875%, and can be zero. The tax label is free text, such as Sales tax or VAT.
-- Payment terms are a whole number of days from 0 to 365.
-- Number prefixes are short, such as QT- and INV-, and use only letters, digits and hyphens.
-- The company name is required. The other details can be blank.
-- A new database starts with settings filled in for a made-up company that fits the sample deals.
-- The backend checks every value, as well as the page.
-- Every unit test, old and new, runs in under a second on this computer, because CI runs on a much slower machine.
-- No new dependencies unless the plan makes the case for one.
+- Hay un único conjunto de ajustes para todo el equipo, guardado en la base de datos, no en .env.
+- El tipo de impuesto es un porcentaje con hasta tres decimales, como 8,875%, y puede ser cero. La etiqueta del impuesto es texto libre, como Sales tax o VAT.
+- Las condiciones de pago son un número entero de días de 0 a 365.
+- Los prefijos de numeración son cortos, como QT- e INV-, y solo usan letras, dígitos y guiones.
+- El nombre de la empresa es obligatorio. Los demás datos pueden estar en blanco.
+- Una base de datos nueva empieza con los ajustes rellenados para una empresa inventada que encaja con los acuerdos de ejemplo.
+- El backend comprueba cada valor, además de la página.
+- Cada prueba unitaria, antigua y nueva, se ejecuta en menos de un segundo en este ordenador, porque CI se ejecuta en una máquina mucho más lenta.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Using the settings on documents. Quotes and invoices come later.
-- Currencies other than US dollars, or more than one tax rate.
-- A logo.
-- Personal preferences. The theme stays where it is.
+- Usar los ajustes en documentos. Los presupuestos y las facturas vienen después.
+- Monedas distintas del dólar estadounidense, o más de un tipo de impuesto.
+- Un logotipo.
+- Preferencias personales. El tema se queda donde está.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. The settings can be changed and saved, and everyone who signs in sees the same ones.
-3. Values out of range, such as a tax rate of 150% or payment terms of 400 days, are refused with a clear message, through the page or the API.
-4. The page shows who last changed the settings and when.
+1. npm run check pasa.
+2. Los ajustes se pueden cambiar y guardar, y todos los que inician sesión ven los mismos.
+3. Los valores fuera de rango, como un tipo de impuesto del 150% o unas condiciones de pago de 400 días, se rechazan con un mensaje claro, a través de la página o de la API.
+4. La página muestra quién cambió los ajustes por última vez y cuándo.
 ````
 
 ```
@@ -311,58 +311,58 @@ git add .
 git commit -m "Plan: intent.md agreed"
 ```
 
-#### Design, Build, Test and Deploy
+#### Design, Build, Test y Deploy
 
-The same prompts and commits as for products, in this window. The one difference is the build's commit:
+Los mismos prompts y commits que para productos, en esta ventana. La única diferencia es el commit de la construcción:
 
 ```
 git add .
 git commit -m "Build: company settings"
 ```
 
-### Merge both
+### Fusiona ambas
 
-You're now the person who merges. Products goes first.
+Ahora eres la persona que fusiona. Productos va primero.
 
-#### Merge products
+#### Fusiona productos
 
-In the `accountable` window:
+En la ventana `accountable`:
 
 ```
 git merge --no-ff products
 ```
 
-#### Bring company settings up to date
+#### Actualiza configuración de la empresa
 
-Company settings was built before products was merged, so bring it up to date first. In the `accountable-company-settings` window:
+Configuración de la empresa se construyó antes de que se fusionara productos, así que actualízala primero. En la ventana `accountable-company-settings`:
 
 ```
 git merge main
 ```
 
-Git stops and lists the files where both branches changed the same lines. Start a fresh session (`/clear`), then have your agent resolve them:
+Git se detiene y lista los archivos en los que ambas ramas cambiaron las mismas líneas. Inicia una sesión nueva (`/clear`), y luego haz que tu agente los resuelva:
 
 ```
-Merging main into this branch stopped with conflicts. Resolve each one so that both changes keep working, keeping what each side added. Leave the commits to me.
+La fusión de main en esta rama se detuvo con conflictos. Resuelve cada uno de forma que ambos cambios sigan funcionando, conservando lo que añadió cada lado. Déjame los commits a mí.
 ```
 
-Read what it changed, then finish the merge:
+Lee lo que cambió, y luego termina la fusión:
 
 ```
 git add .
 git commit --no-edit
 ```
 
-Git found every conflict in the text. Now check that the merged code works:
+Git encontró todos los conflictos en el texto. Ahora comprueba que el código fusionado funciona:
 
 ```
 npm run check:quick
 ```
 
-If it fails, have your agent fix it:
+Si falla, haz que tu agente lo corrija:
 
 ```
-npm run check:quick failed after merging main with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me.
+npm run check:quick falló después de fusionar main con este error: [pega el error]. Encuentra la causa raíz, corrígela y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -370,15 +370,15 @@ git add .
 git commit -m "Merge: fix after merging main"
 ```
 
-Run `npm run check`, then merge it, in the `accountable` window:
+Ejecuta `npm run check`, y luego fusiónala, en la ventana `accountable`:
 
 ```
 git merge --no-ff company-settings
 ```
 
-#### Clean up
+#### Limpia
 
-In the `accountable` window, once both are merged. Close the two worktree windows first.
+En la ventana `accountable`, una vez fusionadas ambas. Cierra primero las dos ventanas de los worktrees.
 
 ```
 git worktree remove ../accountable-products
@@ -387,4 +387,4 @@ git branch -d products
 git branch -d company-settings
 ```
 
-Then run `npm run check` once more on `main`.
+Luego ejecuta `npm run check` una vez más en `main`.

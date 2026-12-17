@@ -1,1 +1,1 @@
-The project has not yet started.
+El proyecto aún no ha comenzado.

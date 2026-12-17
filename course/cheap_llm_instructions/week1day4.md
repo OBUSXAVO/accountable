@@ -1,34 +1,34 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week1day4.md](../instructions/week1day4.md). They're more suitable if you're working with cheap or free models. You build the same harness and add dark mode through the same six stages, with smaller steps and fewer checks.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week1day4.md](../instructions/week1day4.md). Son más adecuadas si trabajas con modelos baratos o gratuitos. Construyes el mismo harness y añades el modo oscuro pasando por las mismas seis etapas, con pasos más pequeños y menos comprobaciones.
 
-**What's different from the main instructions:**
+**Qué es diferente respecto a las instrucciones principales:**
 
-- The checks leave out test coverage, the complexity limit and ty, and you add them in two steps.
-- CI leaves out the end-to-end tests from the start, so each run takes a few minutes.
-- The git hook stays, and the hook for your coding agent is optional, since not every agent has hooks.
-- Dark mode has a shorter intent, and your agent builds it one phase at a time.
-- No screenshots.
-- You carry on from your own Day 3 build. My branches hold my full build, so stay on your own.
+- Las comprobaciones dejan fuera la cobertura de pruebas, el límite de complejidad y ty, y las añades en dos pasos.
+- CI deja fuera las pruebas end-to-end desde el principio, así que cada ejecución tarda unos pocos minutos.
+- El hook de git se mantiene, y el hook para tu agente de programación es opcional, ya que no todos los agentes tienen hooks.
+- El modo oscuro tiene una intención más corta, y tu agente lo construye una fase cada vez.
+- Sin capturas de pantalla.
+- Continúas desde tu propia construcción del día 3. Mis ramas contienen mi construcción completa, así que quédate en la tuya.
 
-The tips in [week1day3.md](week1day3.md) still apply.
+Los consejos de [week1day3.md](week1day3.md) siguen siendo válidos.
 
-# Week 1 Day 4 instructions
+# Instrucciones de la semana 1, día 4
 
-All the prompts to build your harness and implement today's feature.
+Todos los prompts para construir tu harness e implementar la funcionalidad de hoy.
 
-## Part 1: The harness
+## Parte 1: el harness
 
-### Start the branch
+### Crea la rama
 
-From your own `main`:
+Desde tu propio `main`:
 
 ```
 git checkout main
 git checkout -b harness
 ```
 
-Install gitleaks once.
+Instala gitleaks una vez.
 
 Mac:
 
@@ -42,10 +42,10 @@ Windows:
 winget install -e --id Gitleaks.Gitleaks
 ```
 
-### The repo as memory: reorganize the docs
+### El repositorio como memoria: reorganiza la documentación
 
 ```
-Please reorganize the docs, ready for future changes. Move docs/intent.md and docs/plan.md into docs/changes/mvp/. Rewrite docs/spec.md so it describes the whole product as it stands today, bringing in the problem statement from the intent and removing anything that makes the intent the authority. Update AGENTS.md: spec.md is the first thing to read, each change has a folder docs/changes/<branch name>/ with its intent.md and plan.md, and only the current change's folder gets read. Add a line to docs/REVIEW.md to flag code that spec.md doesn't describe. Don't change any code.
+Reorganiza la documentación, preparada para cambios futuros. Mueve docs/intent.md y docs/plan.md a docs/changes/mvp/. Reescribe docs/spec.md para que describa todo el producto tal como está hoy, incorporando la descripción del problema de la intención y quitando cualquier cosa que haga de la intención la autoridad. Actualiza AGENTS.md: spec.md es lo primero que hay que leer, cada cambio tiene una carpeta docs/changes/<nombre de la rama>/ con su intent.md y su plan.md, y solo se lee la carpeta del cambio actual. Añade una línea a docs/REVIEW.md para señalar el código que spec.md no describe. No cambies ningún código.
 ```
 
 ```
@@ -53,14 +53,14 @@ git add .
 git commit -m "Harness: reorganize the docs"
 ```
 
-### Enforced standards: write your standards
+### Estándares aplicados: escribe tus estándares
 
-Write `docs/STANDARDS.md` yourself. Say how you want code written in this repo: what you like, what you won't accept and what good looks like to you. A short file in your own words is fine.
+Escribe `docs/STANDARDS.md` tú mismo. Di cómo quieres que se escriba el código en este repositorio: qué te gusta, qué no aceptarás y qué es para ti un buen código. Un archivo corto con tus propias palabras está bien.
 
-Then:
+Luego:
 
 ```
-Point to docs/STANDARDS.md from AGENTS.md, and add a line to docs/REVIEW.md to check changes against it. Don't change docs/STANDARDS.md.
+Apunta a docs/STANDARDS.md desde AGENTS.md, y añade una línea a docs/REVIEW.md para revisar los cambios contra él. No cambies docs/STANDARDS.md.
 ```
 
 ```
@@ -68,22 +68,22 @@ git add .
 git commit -m "Harness: coding standards"
 ```
 
-### Enforced standards: add the checks
+### Estándares aplicados: añade las comprobaciones
 
-First the formatting, lint and types:
-
-```
-Add npm run check, which runs all of these and fails if any of them fails:
-- Prettier and ESLint for the frontend, with ESLint's recommended rules for TypeScript and React Hooks
-- ruff format and ruff check for the backend
-- tsc for the frontend
-Add npm run format to fix the formatting. Fix what the checks find, without weakening any rule. Run npm run check and show me the output.
-```
-
-Then the secret scan and the tests:
+Primero el formato, el lint y los tipos:
 
 ```
-Add two more steps to the end of npm run check: gitleaks across the repo, allowing the git-ignored .env, and then npm test. Add npm run check:quick, which runs the same checks without the end-to-end tests. Add npm run check to AGENTS.md, run it and show me the output.
+Añade npm run check, que ejecuta todo esto y falla si cualquiera de ellos falla:
+- Prettier y ESLint para el frontend, con las reglas recomendadas de ESLint para TypeScript y React Hooks
+- ruff format y ruff check para el backend
+- tsc para el frontend
+Añade npm run format para corregir el formato. Corrige lo que encuentren las comprobaciones, sin debilitar ninguna regla. Ejecuta npm run check y muéstrame la salida.
+```
+
+Luego el escaneo de secretos y las pruebas:
+
+```
+Añade dos pasos más al final de npm run check: gitleaks en todo el repositorio, permitiendo el .env ignorado por git, y luego npm test. Añade npm run check:quick, que ejecuta las mismas comprobaciones sin las pruebas end-to-end. Añade npm run check a AGENTS.md, ejecútalo y muéstrame la salida.
 ```
 
 ```
@@ -91,16 +91,16 @@ git add .
 git commit -m "Harness: npm run check"
 ```
 
-### Feedback in the loop: add the hooks
+### Feedback en el bucle: añade los hooks
 
 ```
-Add a lefthook pre-commit hook that formats the staged files, then runs lint, types and gitleaks. Skip the tests, so that it stays quick. Test it and tell me how you tested it.
+Añade un hook pre-commit de lefthook que formatee los archivos preparados (staged), y luego ejecute lint, tipos y gitleaks. Omite las pruebas, para que siga siendo rápido. Pruébalo y dime cómo lo probaste.
 ```
 
-Optional, if your coding agent has hooks:
+Opcional, si tu agente de programación tiene hooks:
 
 ```
-Add a hook for this coding agent that blocks any edit to .env. Test it and tell me how you tested it. If this coding agent doesn't support hooks, tell me.
+Añade un hook para este agente de programación que bloquee cualquier edición de .env. Pruébalo y dime cómo lo probaste. Si este agente de programación no soporta hooks, dímelo.
 ```
 
 ```
@@ -108,12 +108,12 @@ git add .
 git commit -m "Harness: hooks"
 ```
 
-### Feedback in the loop: add CI
+### Feedback en el bucle: añade CI
 
-Open your fork on GitHub and click the **Actions** tab. If GitHub asks, enable workflows. Then:
+Abre tu fork en GitHub y haz clic en la pestaña **Actions**. Si GitHub te lo pide, habilita los workflows. Luego:
 
 ```
-Add .github/workflows/ci.yml with one job named check that runs on every push to any branch. It installs gitleaks and runs it across the repo first, so a leaked secret fails the run straight away. Then it installs Node and uv, and runs npm run check:quick. Add no secrets. astral-sh/setup-uv has no major version tags like v10, so use the full version number of its latest release, and let it install the latest uv.
+Añade .github/workflows/ci.yml con un job llamado check que se ejecute en cada push a cualquier rama. Primero instala gitleaks y lo ejecuta en todo el repositorio, para que un secreto filtrado haga fallar la ejecución de inmediato. Luego instala Node y uv, y ejecuta npm run check:quick. No añadas secretos. astral-sh/setup-uv no tiene etiquetas de versión mayor como v10, así que usa el número de versión completo de su última release, y deja que instale el uv más reciente.
 ```
 
 ```
@@ -122,39 +122,39 @@ git commit -m "Harness: CI"
 git push fork harness
 ```
 
-After each push to your fork, GitHub offers to open a pull request, with a **Compare & pull request** button on your fork's page and a link in git's output. You can ignore both: the merges happen on your own machine, and a pull request would go into my repo.
+Después de cada push a tu fork, GitHub ofrece abrir un pull request, con un botón **Compare & pull request** en la página de tu fork y un enlace en la salida de git. Puedes ignorar ambos: las fusiones se hacen en tu propia máquina, y un pull request iría a mi repositorio.
 
-Watch the run in the **Actions** tab until it passes. If it fails, open the run, copy the error and ask your agent to find the root cause and fix it. Then commit and push again.
+Observa la ejecución en la pestaña **Actions** hasta que pase. Si falla, abre la ejecución, copia el error y pide a tu agente que encuentre la causa raíz y la corrija. Luego haz commit y push de nuevo.
 
-### Security: make it fail
+### Seguridad: hazlo fallar
 
-Start a branch you'll throw away:
+Crea una rama que vas a desechar:
 
 ```
 git checkout -b make-it-fail
 ```
 
-Add this line at the top of `frontend/src/main.tsx`, replacing the angle brackets with 32 random letters and digits that you make up:
+Añade esta línea al principio de `frontend/src/main.tsx`, sustituyendo los ángulos por 32 letras y dígitos aleatorios que te inventes:
 
 ```
 // const apiKey = "<32 random letters and digits>";
 ```
 
-Try to commit it. The pre-commit hook should stop you:
+Intenta hacer commit. El hook pre-commit debería detenerte:
 
 ```
 git add .
 git commit -m "Fake key"
 ```
 
-Now skip the hook, which anyone can do, and push:
+Ahora sáltate el hook, cosa que cualquiera puede hacer, y haz push:
 
 ```
 git commit --no-verify -m "Fake key"
 git push fork make-it-fail
 ```
 
-The **Actions** tab shows the run failing within a minute, at the secret scan. Clean up:
+La pestaña **Actions** muestra la ejecución fallando en menos de un minuto, en el escaneo de secretos. Limpia:
 
 ```
 git checkout harness
@@ -162,19 +162,19 @@ git branch -D make-it-fail
 git push fork --delete make-it-fail
 ```
 
-### Harness discipline: add the improvement step
+### Disciplina del harness: añade el paso de mejora
 
 ````
-Create docs/IMPROVE.md with exactly this text, and add a line to AGENTS.md to follow it at Deploy, after the review fixes and before the merge.
+Crea docs/IMPROVE.md con exactamente este texto, y añade una línea a AGENTS.md para seguirlo en Deploy, después de las correcciones de la revisión y antes de la fusión.
 
-# Improve the harness
+# Mejorar el harness
 
-Run this at Deploy, after the review fixes and before the merge.
+Ejecuta esto en Deploy, después de las correcciones de la revisión y antes de la fusión.
 
-1. Look at what went wrong on this change: the review's findings, what the person corrected and what the checks caught.
-2. For a mistake that has happened twice, add the correction to AGENTS.md or docs/REVIEW.md, or suggest a change to docs/STANDARDS.md for the person to make. If a tool can catch it, add it to the checks instead.
-3. Remove anything out of date.
-4. Improve this file, so that the next round makes a better change. Keep this as the last step.
+1. Mira qué salió mal en este cambio: los hallazgos de la revisión, lo que corrigió la persona y lo que detectaron las comprobaciones.
+2. Para un error que ha ocurrido dos veces, añade la corrección a AGENTS.md o a docs/REVIEW.md, o sugiere un cambio en docs/STANDARDS.md para que lo haga la persona. Si una herramienta puede detectarlo, añádela a las comprobaciones en su lugar.
+3. Elimina cualquier cosa desactualizada.
+4. Mejora este archivo, para que la siguiente ronda produzca un cambio mejor. Mantén esto como último paso.
 ````
 
 ```
@@ -182,7 +182,7 @@ git add .
 git commit -m "Harness: improve"
 ```
 
-Merge the harness into `main`:
+Fusiona el harness en `main`:
 
 ```
 git checkout main
@@ -190,7 +190,7 @@ git merge harness
 git branch -d harness
 ```
 
-## Part 2: Dark mode
+## Parte 2: modo oscuro
 
 ```
 git checkout -b dark-mode
@@ -198,39 +198,39 @@ git checkout -b dark-mode
 
 ### Plan
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ````
-Create docs/changes/dark-mode/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/dark-mode/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: dark mode
+# Intención: modo oscuro
 
-## Problem
+## Problema
 
-Accountable only has a light mode, and some people prefer a dark screen.
+Accountable solo tiene modo claro, y algunas personas prefieren una pantalla oscura.
 
-## Proposed outcome
+## Resultado propuesto
 
-A toggle in the top bar switches every page between light and dark mode.
+Un interruptor en la barra superior cambia todas las páginas entre modo claro y oscuro.
 
-## Constraints
+## Restricciones
 
-- Light mode stays the default, and the app remembers the choice after a reload.
-- Light mode looks exactly as it does today, apart from the toggle.
-- Colors stay in one place, as tokens, with no scattered overrides.
-- The charts follow the mode too.
-- No new dependencies.
+- El modo claro sigue siendo el predeterminado, y la aplicación recuerda la elección después de recargar.
+- El modo claro se ve exactamente como hoy, aparte del interruptor.
+- Los colores siguen en un solo lugar, como tokens, sin anulaciones dispersas.
+- Los gráficos también siguen el modo.
+- Sin dependencias nuevas.
 
-## Not in this change
+## Fuera de este cambio
 
-- Following the device's own dark mode setting.
+- Seguir el ajuste de modo oscuro propio del dispositivo.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes.
-2. The toggle works on every page, and the choice is remembered after a reload.
-3. A test checks that the choice is remembered.
-4. Text is easy to read in both modes.
+1. npm run check pasa.
+2. El interruptor funciona en todas las páginas, y la elección se recuerda después de recargar.
+3. Una prueba comprueba que la elección se recuerda.
+4. El texto es fácil de leer en ambos modos.
 ````
 
 ```
@@ -241,10 +241,10 @@ git commit -m "Plan: intent.md agreed"
 ### Design
 
 ```
-Read docs/changes/dark-mode/intent.md and update docs/spec.md so it describes the product with dark mode, as it will be once this change is merged. Use the brand skill. List any concerns at the top of your reply.
+Lee docs/changes/dark-mode/intent.md y actualiza docs/spec.md para que describa el producto con modo oscuro, tal como será una vez fusionado este cambio. Usa la skill brand. Enumera cualquier duda al principio de tu respuesta.
 ```
 
-Resolve the concerns, then read the changes to `docs/spec.md` in VS Code's Source Control view. That diff is your design.
+Resuelve las dudas, y luego lee los cambios en `docs/spec.md` en la vista Source Control de VS Code. Ese diff es tu diseño.
 
 ```
 git add .
@@ -254,7 +254,7 @@ git commit -m "Design: spec.md"
 ### Build
 
 ```
-Read docs/changes/dark-mode/intent.md and docs/spec.md and write docs/changes/dark-mode/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases, each small enough to build in one session. Proof lists the tests. Don't write any code yet.
+Lee docs/changes/dark-mode/intent.md y docs/spec.md y escribe docs/changes/dark-mode/plan.md con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Ordena el trabajo en fases, cada una lo bastante pequeña para construirla en una sesión. Pruebas enumera las pruebas. No escribas código todavía.
 ```
 
 ```
@@ -262,10 +262,10 @@ git add .
 git commit -m "Build: plan.md"
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Read docs/changes/dark-mode/plan.md and implement the first phase that isn't marked done, and only that phase. Write its tests and run them. Then mark the phase done in the plan. Leave the commits to me.
+Lee docs/changes/dark-mode/plan.md e implementa la primera fase que no esté marcada como hecha, y solo esa fase. Escribe sus pruebas y ejecútalas. Luego marca la fase como hecha en el plan. Déjame los commits a mí.
 ```
 
 ```
@@ -273,35 +273,35 @@ git add .
 git commit -m "Build: phase 1"
 ```
 
-Repeat for each phase, in a fresh session each time, with the phase's number in the commit message.
+Repite para cada fase, en una sesión nueva cada vez, con el número de la fase en el mensaje del commit.
 
 ### Test
 
 ```
-Run npm run check and fix failures until it passes. Show me the output.
+Ejecuta npm run check y corrige los fallos hasta que pase. Muéstrame la salida.
 ```
 
-Run `npm run check` yourself, open the app and go through the success criteria in the intent, on every page in both modes.
+Ejecuta `npm run check` tú mismo, abre la aplicación y repasa los criterios de éxito de la intención, en todas las páginas y en ambos modos.
 
 ```
 git add .
 git commit -m "Test: checks"
 ```
 
-If git says there's nothing to commit, carry on.
+Si git dice que no hay nada de lo que hacer commit, continúa.
 
 ### Deploy
 
-Start a fresh session, then:
+Inicia una sesión nueva, y luego:
 
 ```
-Review this branch against main with docs/REVIEW.md. Report only, skip style.
+Revisa esta rama contra main con docs/REVIEW.md. Solo informa, omite el estilo.
 ```
 
-Fix the Important findings:
+Corrige los hallazgos importantes:
 
 ```
-Fix the Important findings from the review. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes de la revisión. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
 ```
@@ -309,10 +309,10 @@ git add .
 git commit -m "Deploy: review fixes"
 ```
 
-In the same session:
+En la misma sesión:
 
 ```
-Follow docs/IMPROVE.md for this change. Leave the commits to me.
+Sigue docs/IMPROVE.md para este cambio. Déjame los commits a mí.
 ```
 
 ```
@@ -321,10 +321,10 @@ git commit -m "Deploy: harness improved"
 git push fork dark-mode
 ```
 
-Wait for the **Actions** tab. If the run fails, open it and copy the error:
+Espera a la pestaña **Actions**. Si la ejecución falla, ábrela y copia el error:
 
 ```
-The CI run failed with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me.
+La ejecución de CI falló con este error: [pega el error]. Encuentra la causa raíz, corrígela y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -333,7 +333,7 @@ git commit -m "Deploy: CI fix"
 git push fork dark-mode
 ```
 
-When the run passes, read the slide "Would you merge it?", and if you would:
+Cuando la ejecución pase, lee la diapositiva "Would you merge it?", y si lo harías:
 
 ```
 git checkout main
@@ -343,10 +343,10 @@ git branch -d dark-mode
 
 ### Maintain
 
-Start the app and try it in both modes. Then:
+Arranca la aplicación y pruébala en ambos modos. Luego:
 
 ```
-Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each.
+Esto es lo que noté usando la aplicación: [tus notas]. Añádelo a docs/STATUS.md en Ideas para más adelante, una línea cada una.
 ```
 
 ```

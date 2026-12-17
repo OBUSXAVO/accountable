@@ -1,31 +1,31 @@
-# Week 1 Day 2 with Pi
+# Semana 1, día 2 con Pi
 
-Pi is a small, open source coding agent that you extend yourself. It works with many model providers, including free models on OpenRouter, which makes it one of the free routes for the course. In the lesson I use Claude Code; this guide covers the same day in Pi, run in the VS Code terminal.
+Pi es un agente de programación pequeño y de código abierto que amplías tú mismo. Funciona con muchos proveedores de modelos, incluidos modelos gratuitos en OpenRouter, lo que lo convierte en una de las vías gratuitas para el curso. En la lección uso Claude Code; esta guía cubre el mismo día en Pi, ejecutado en la terminal de VS Code.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- `/thinking` sets the thinking level, and Shift+Tab cycles through the levels. (In Claude Code, Shift+Tab switches permission modes.)
-- Pi shows context use and cost in the footer, and `/session` shows the session's token use.
-- Pi has no `/skills` or `/plugin` command. It lists your skills when it starts, typing `/skill:` shows them in the command menu, `/skill:name` runs one, and `pi install` adds a package from the terminal.
+- `/thinking` fija el nivel de razonamiento, y Shift+Tab recorre los niveles. (En Claude Code, Shift+Tab cambia los modos de permisos.)
+- Pi muestra el uso del contexto y el coste en el pie, y `/session` muestra el uso de tokens de la sesión.
+- Pi no tiene comandos `/skills` ni `/plugin`. Lista tus skills al arrancar, escribir `/skill:` las muestra en el menú de comandos, `/skill:name` ejecuta una, y `pi install` añade un paquete desde la terminal.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-Pi is free. You pay only for the models you use, and the free route below costs nothing.
+Pi es gratuito. Solo pagas por los modelos que usas, y la vía gratuita de abajo no cuesta nada.
 
 Mac:
 
@@ -39,35 +39,35 @@ Windows:
 powershell -c "irm https://pi.dev/install.ps1 | iex"
 ```
 
-You can also install with npm (Node 22.19 or later): `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`. The old package name, `@mariozechner/pi-coding-agent`, is deprecated.
+También puedes instalarlo con npm (Node 22.19 o posterior): `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`. El nombre de paquete antiguo, `@mariozechner/pi-coding-agent`, está obsoleto.
 
-On Windows, Pi runs its shell commands in Git Bash, which came with Git when you followed [../SETUP.md](../SETUP.md).
+En Windows, Pi ejecuta sus comandos de shell en Git Bash, que vino con Git cuando seguiste [../SETUP.md](../SETUP.md).
 
-Once you've cloned the repo ([../SETUP.md](../SETUP.md)), start Pi in your `accountable` folder:
+Una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca Pi en tu carpeta `accountable`:
 
 ```bash
 pi
 ```
 
-**The free route: OpenRouter.**
+**La vía gratuita: OpenRouter.**
 
-1. Create an account at [openrouter.ai](https://openrouter.ai) and create an API key.
-2. In Pi, run `/login openrouter` and paste the key. (Setting `OPENROUTER_API_KEY` also works.)
-3. Run `/model` and choose a model whose ID ends in `:free`.
+1. Crea una cuenta en [openrouter.ai](https://openrouter.ai) y crea una clave de API.
+2. En Pi, ejecuta `/login openrouter` y pega la clave. (Fijar `OPENROUTER_API_KEY` también funciona.)
+3. Ejecuta `/model` y elige un modelo cuyo ID termine en `:free`.
 
-OpenRouter allows 20 requests a minute on free models and 50 a day on an account that has never bought credit, with a higher daily limit once you have. Free models may use your prompts for training. They are also slower and less capable than paid ones, so expect to need patience.
+OpenRouter permite 20 peticiones por minuto en los modelos gratuitos y 50 al día en una cuenta que nunca ha comprado crédito, con un límite diario mayor una vez que lo has hecho. Los modelos gratuitos pueden usar tus prompts para entrenamiento. También son más lentos y menos capaces que los de pago, así que ten en cuenta que necesitarás paciencia.
 
-**Paid options:** `/login` lists the other providers Pi supports, by subscription or API key.
+**Opciones de pago:** `/login` lista los demás proveedores que soporta Pi, por suscripción o clave de API.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what Pi reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que Pi lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Pi reads `AGENTS.md` (or `CLAUDE.md`) in the folder you started in and in each folder above it, along with your own file from step 3. These files load whether or not you trust the project.
+Pi lee `AGENTS.md` (o `CLAUDE.md`) en la carpeta en la que arrancaste y en cada carpeta por encima, junto con tu propio archivo del paso 3. Estos archivos se cargan tanto si confías en el proyecto como si no.
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.pi/agent/AGENTS.md`.
+Tus instrucciones personales para todos los proyectos van en `~/.pi/agent/AGENTS.md`.
 
 Mac:
 
@@ -81,109 +81,109 @@ Windows:
 code $HOME\.pi\agent\AGENTS.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-Run `/reload` in Pi to pick it up.
+Ejecuta `/reload` en Pi para que lo cargue.
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.pi/` folder, which loads only after you trust the project. Pi asks when it finds one, and also when it finds skills in `.agents/skills/` (step 9). You can also run `/trust`.
+**En el proyecto:** la carpeta `.pi/`, que solo se carga después de que confíes en el proyecto. Pi pregunta cuando encuentra una, y también cuando encuentra skills en `.agents/skills/` (paso 9). También puedes ejecutar `/trust`.
 
-- `settings.json`: project settings and Pi packages
-- `mcp.json`: the project's MCP servers
-- `skills/`, `extensions/` and `prompts/`
-- `SYSTEM.md` replaces Pi's system prompt; `APPEND_SYSTEM.md` adds to it
+- `settings.json`: ajustes del proyecto y paquetes de Pi
+- `mcp.json`: los servidores MCP del proyecto
+- `skills/`, `extensions/` y `prompts/`
+- `SYSTEM.md` reemplaza el prompt de sistema de Pi; `APPEND_SYSTEM.md` añade a él
 
-**In your home folder:** `~/.pi/agent/` holds your `settings.json`, `mcp.json`, `AGENTS.md`, your sign-ins (`auth.json`), and your own skills, extensions and prompts.
+**En tu carpeta de inicio:** `~/.pi/agent/` contiene tu `settings.json`, `mcp.json`, `AGENTS.md`, tus inicios de sesión (`auth.json`), y tus propias skills, extensiones y prompts.
 
-**The scopes:** project settings override your user settings, and lists of resources from both are combined. Run `/settings` to change common preferences, and `/reload` after editing any of these files by hand.
+**Los ámbitos:** los ajustes del proyecto anulan tus ajustes de usuario, y las listas de recursos de ambos se combinan. Ejecuta `/settings` para cambiar las preferencias comunes, y `/reload` después de editar a mano cualquiera de estos archivos.
 
-## 5. Settings
+## 5. Ajustes
 
-Pi's settings live in `.pi/settings.json` for the project and `~/.pi/agent/settings.json` for you in every project, and `/settings` changes the common ones. There's nothing to set today.
+Los ajustes de Pi viven en `.pi/settings.json` para el proyecto y en `~/.pi/agent/settings.json` para ti en todos los proyectos, y `/settings` cambia los comunes. Hoy no hay nada que configurar.
 
-## 6. Permissions
+## 6. Permisos
 
-Pi has no permission rules and no permission modes. It doesn't ask for approval before running a tool, and it has no sandbox: commands run with your user account's access. Pi's docs recommend running it in a container if you want it isolated.
+Pi no tiene reglas de permisos ni modos de permisos. No pide aprobación antes de ejecutar una herramienta, y no tiene sandbox: los comandos se ejecutan con los accesos de tu cuenta de usuario. La documentación de Pi recomienda ejecutarlo en un contenedor si lo quieres aislado.
 
-So there are no allow rules for `uv` and `npm` to add, and no deny rule for `.env`. What you can do:
+Así que no hay reglas allow para `uv` y `npm` que añadir, ni una regla deny para `.env`. Lo que puedes hacer:
 
-- **Limit its tools** for a session. The defaults are `read`, `bash`, `edit` and `write`; starting Pi with `--tools` sets which ones it gets, and `--exclude-tools` removes some.
-- **Add approval prompts with an extension.** Pi's repo has example extensions you can copy into `.pi/extensions/`: `permission-gate.ts` asks before commands such as `rm -rf` and `sudo`, and `protected-paths.ts` blocks edits to `.env`, `.git/` and `node_modules/`. Neither stops Pi reading `.env`.
+- **Limitar sus herramientas** para una sesión. Las predeterminadas son `read`, `bash`, `edit` y `write`; arrancar Pi con `--tools` fija cuáles recibe, y `--exclude-tools` quita algunas.
+- **Añadir solicitudes de aprobación con una extensión.** El repositorio de Pi tiene extensiones de ejemplo que puedes copiar en `.pi/extensions/`: `permission-gate.ts` pregunta antes de comandos como `rm -rf` y `sudo`, y `protected-paths.ts` bloquea las ediciones de `.env`, `.git/` y `node_modules/`. Ninguna impide que Pi lea `.env`.
 
-Pi's own advice is to ask Pi to build the extension you need.
+El propio consejo de Pi es pedirle a Pi que construya la extensión que necesites.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-Run:
+Ejecuta:
 
 ```bash
 pi mcp add -l playwright -- npx @playwright/mcp@latest
 pi mcp list
 ```
 
-`-l` (short for `--local`) writes the server to the project's `.pi/mcp.json`; without it, Pi adds the server for you in every project. Pi reads the project file only after you trust the project.
+`-l` (forma corta de `--local`) escribe el servidor en el `.pi/mcp.json` del proyecto; sin él, Pi añade el servidor para ti en todos los proyectos. Pi solo lee el archivo del proyecto después de que confíes en el proyecto.
 
-Inside Pi, `/mcp` shows the servers. Run `/reload` if Pi was already open.
+Dentro de Pi, `/mcp` muestra los servidores. Ejecuta `/reload` si Pi ya estaba abierto.
 
 ## 8. Code Mode
 
-Pi has Code Mode, as its `codemode` tool: the model writes a short JavaScript program that calls Pi's tools in a sandbox, and only the program's output comes back into the context. It switches on by itself when an MCP server connects, so after step 7 Pi reaches Playwright's tools this way. To stop that, set `"autoEnableCodemode": false` beside `mcpServers` in `.pi/mcp.json`.
+Pi tiene Code Mode, como su herramienta `codemode`: el modelo escribe un programa corto de JavaScript que llama a las herramientas de Pi en un sandbox, y solo la salida del programa vuelve al contexto. Se activa solo cuando se conecta un servidor MCP, así que después del paso 7 Pi accede a las herramientas de Playwright de esta forma. Para evitarlo, fija `"autoEnableCodemode": false` junto a `mcpServers` en `.pi/mcp.json`.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Pi reads project skills from `.pi/skills/` and `.agents/skills/`, but not from Claude Code's `.claude/skills/`. Use `.agents/skills/`, which the other agents in this course read too. Ask Pi:
+Pi lee las skills del proyecto desde `.pi/skills/` y `.agents/skills/`, pero no desde `.claude/skills/` de Claude Code. Usa `.agents/skills/`, que también leen los otros agentes de este curso. Pide a Pi:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/reload`. Pi tells the model the name and description of each skill and loads the full content only when the task calls for it. To load it yourself, type `/skill:brand`.
+Ejecuta `/reload`. Pi le dice al modelo el nombre y la descripción de cada skill y solo carga el contenido completo cuando la tarea lo requiere. Para cargarla tú mismo, escribe `/skill:brand`.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a pi
 ```
 
-You don't need to install one today.
+Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-Pi's version of plugins is packages: bundles of extensions, skills, prompts and themes, installed with `pi install` from npm or git (for example `pi install npm:<package>`) and listed at [pi.dev/packages](https://pi.dev/packages).
+La versión de Pi de los plugins son los paquetes: conjuntos de extensiones, skills, prompts y temas, que se instalan con `pi install` desde npm o git (por ejemplo `pi install npm:<package>`) y aparecen en [pi.dev/packages](https://pi.dev/packages).
 
-The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+El plugin que instalo en Claude Code, `frontend-design` de Anthropic, es un plugin de Claude Code con una sola skill dentro. Anthropic publica la misma skill en su repositorio de skills. Instálala con la herramienta de skills de Vercel:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a pi
 ```
 
-It installs into `.agents/skills/frontend-design/` and records the install in `skills-lock.json`. Commit both with the rest of today's setup.
+Se instala en `.agents/skills/frontend-design/` y registra la instalación en `skills-lock.json`. Haz commit de ambos junto con el resto de la configuración de hoy.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/skills/
-│   ├── brand/SKILL.md           added today
-│   └── frontend-design/         added today
+│   ├── brand/SKILL.md           añadido hoy
+│   └── frontend-design/         añadido hoy
 ├── .pi/
-│   └── mcp.json                 added today
+│   └── mcp.json                 añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -192,33 +192,33 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── AGENTS.md                    changed today
+├── AGENTS.md                    modificado hoy
 ├── README.md
-└── skills-lock.json             added today
+└── skills-lock.json             añadido hoy
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `/mcp` lists `playwright`
-- [ ] Typing `/skill:` shows `brand` and `frontend-design`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `/mcp` lista `playwright`
+- [ ] Escribir `/skill:` muestra `brand` y `frontend-design`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup, not yours. After switching:
+Mi rama tiene la configuración de Claude Code, no la tuya. Después de cambiar:
 
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents .pi skills-lock.json`.
-- If you didn't, redo steps 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.
+- Si hiciste los pasos de hoy y les hiciste commit, trae tus archivos desde `main` con `git checkout main -- .agents .pi skills-lock.json`.
+- Si no, repite los pasos 7 y 10 de esta guía. Para la skill de marca, copia mi carpeta `.claude/skills/brand/` a `.agents/skills/brand/`, ya que `docs/BRAND.md` no existe en mi rama.

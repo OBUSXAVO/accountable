@@ -1,31 +1,31 @@
-# Week 1 Day 2 with Codex
+# Semana 1, día 2 con Codex
 
-Codex is OpenAI's coding agent. In the lesson I use Claude Code; this guide covers the same day in the Codex CLI, run in the VS Code terminal, with the same steps in the same order.
+Codex es el agente de programación de OpenAI. En la lección uso Claude Code; esta guía cubre el mismo día en la CLI de Codex, ejecutada en la terminal de VS Code, con los mismos pasos en el mismo orden.
 
-Run the commands in the VS Code terminal, in your `accountable` folder. On Windows that terminal is PowerShell. `~` means your home folder; in PowerShell the same folder is `$HOME`.
+Ejecuta los comandos en la terminal de VS Code, en tu carpeta `accountable`. En Windows esa terminal es PowerShell. `~` significa tu carpeta de inicio; en PowerShell la misma carpeta es `$HOME`.
 
-## The commands in each agent
+## Los comandos de cada agente
 
-These are the Claude Code commands I use in the lessons, with the closest match in each of the other agents. Type them in the agent's prompt; `pi install` runs in the terminal.
+Estos son los comandos de Claude Code que uso en las lecciones, con el equivalente más cercano en cada uno de los otros agentes. Escríbelos en el prompt del agente; `pi install` se ejecuta en la terminal.
 
-| What it does | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
+| Qué hace | Claude Code | Codex | Copilot CLI | Cursor CLI | OpenCode | Pi | Antigravity |
 |---|---|---|---|---|---|---|---|
-| Pick the model | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
-| Set the reasoning effort | `/effort` | in `/model` | in `/model` | in `/model` | `/variants` | `/thinking` | `/effort` |
-| See your usage | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
-| See what fills the context window | `/context` | `/status` | `/context` | `/context` | the sidebar | the footer | `/context` |
-| Summarize the conversation to free up context | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
-| List your skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
-| Manage MCP servers | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
-| Manage plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
+| Elegir el modelo | `/model` | `/model` | `/model` | `/model` | `/models` | `/model` | `/model` |
+| Fijar el esfuerzo de razonamiento | `/effort` | en `/model` | en `/model` | en `/model` | `/variants` | `/thinking` | `/effort` |
+| Ver tu uso | `/usage` | `/usage` | `/usage` | `/usage` | `/usage` | `/session` | `/usage` |
+| Ver qué llena la ventana de contexto | `/context` | `/status` | `/context` | `/context` | la barra lateral | el pie | `/context` |
+| Resumir la conversación para liberar contexto | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` | `/compact` |
+| Listar tus skills | `/skills` | `/skills` | `/skills` | `/skills` | `/skills` | `/skill:` | `/skills` |
+| Gestionar servidores MCP | `/mcp` | `/mcp` | `/mcp` | `/mcp` | `/mcps` | `/mcp` | `/mcp` |
+| Gestionar plugins | `/plugin` | `/plugins` | `/plugin` | `/plugin` | `/plugins` | `pi install` | `/plugin` |
 
-- Codex has no `/effort` command: `/model` asks for the model and then the reasoning effort.
-- Codex has no `/context` command. After your first message, `/status` shows how much of the context window is left as one figure, below your settings and above your usage limits. To keep it in view, add `context-used` to the footer with `/statusline`.
-- `/plugins` is plural in Codex. To add a plugin from the terminal, use `codex plugin add`.
+- Codex no tiene un comando `/effort`: `/model` pregunta por el modelo y luego por el esfuerzo de razonamiento.
+- Codex no tiene un comando `/context`. Después de tu primer mensaje, `/status` muestra cuánto queda de la ventana de contexto como una cifra, debajo de tus ajustes y encima de tus límites de uso. Para tenerla siempre a la vista, añade `context-used` al pie con `/statusline`.
+- `/plugins` va en plural en Codex. Para añadir un plugin desde la terminal, usa `codex plugin add`.
 
-## 1. Install and sign in
+## 1. Instalar e iniciar sesión
 
-You need ChatGPT Plus or higher, or an OpenAI API key billed by use. OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing) lists the Codex CLI from Plus up; the Free and Go plans list Codex in the desktop app only.
+Necesitas ChatGPT Plus o superior, o una clave de API de OpenAI facturada por uso. La [página de precios](https://learn.chatgpt.com/docs/pricing) de OpenAI incluye la CLI de Codex a partir de Plus; los planes Free y Go incluyen Codex solo en la aplicación de escritorio.
 
 Mac:
 
@@ -33,31 +33,31 @@ Mac:
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 ```
 
-You can also use `brew install --cask codex` or `npm install -g @openai/codex`.
+También puedes usar `brew install --cask codex` o `npm install -g @openai/codex`.
 
-Windows (open a new PowerShell window):
+Windows (abre una ventana nueva de PowerShell):
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
 ```
 
-Once you've cloned the repo ([../SETUP.md](../SETUP.md)), start Codex in your `accountable` folder:
+Una vez que hayas clonado el repositorio ([../SETUP.md](../SETUP.md)), arranca Codex en tu carpeta `accountable`:
 
 ```bash
 codex
 ```
 
-Choose "Sign in with ChatGPT" and finish in the browser. When Codex asks whether you trust the folder, say yes. Codex loads the project's `.codex/` folder only for trusted projects, and later steps put config there.
+Elige "Sign in with ChatGPT" y termina en el navegador. Cuando Codex pregunte si confías en la carpeta, di que sí. Codex carga la carpeta `.codex/` del proyecto solo para proyectos de confianza, y los pasos posteriores ponen configuración allí.
 
-## 2. Markdown and AGENTS.md
+## 2. Markdown y AGENTS.md
 
-Open `AGENTS.md` and `docs/intent.md` in VS Code and read them. This is what Codex reads before it starts work. `AGENTS.md` is short and points to the files in `docs/`, which the agent opens when it needs them.
+Abre `AGENTS.md` y `docs/intent.md` en VS Code y léelos. Esto es lo que Codex lee antes de empezar a trabajar. `AGENTS.md` es corto y apunta a los archivos de `docs/`, que el agente abre cuando los necesita.
 
-Codex reads `AGENTS.md` natively. It starts with your own `~/.codex/AGENTS.md`, then reads `AGENTS.md` from the repo root down to the folder you started in. It ignores `CLAUDE.md` unless you add it to `project_doc_fallback_filenames` in the config. To check what it loaded, ask Codex what its instructions say about this project.
+Codex lee `AGENTS.md` de forma nativa. Empieza con tu propio `~/.codex/AGENTS.md`, y luego lee `AGENTS.md` desde la raíz del repositorio hasta la carpeta en la que arrancaste. Ignora `CLAUDE.md` a menos que lo añadas a `project_doc_fallback_filenames` en la configuración. Para comprobar qué cargó, pregunta a Codex qué dicen sus instrucciones sobre este proyecto.
 
-## 3. Your own instructions file
+## 3. Tu propio archivo de instrucciones
 
-Your personal instructions for every project go in `~/.codex/AGENTS.md`.
+Tus instrucciones personales para todos los proyectos van en `~/.codex/AGENTS.md`.
 
 Mac:
 
@@ -71,53 +71,53 @@ Windows:
 code $HOME\.codex\AGENTS.md
 ```
 
-Add one preference of your own, for example:
+Añade una preferencia tuya, por ejemplo:
 
 ```markdown
-- Use uv for Python: `uv run` and `uv add`, never `pip install`.
+- Usa uv para Python: `uv run` y `uv add`, nunca `pip install`.
 ```
 
-Start a new Codex session to load it.
+Inicia una nueva sesión de Codex para cargarlo.
 
-## 4. Config folders and scopes
+## 4. Carpetas de configuración y ámbitos
 
-**In the project:** the `.codex/` folder, which loads only when you trust the project.
+**En el proyecto:** la carpeta `.codex/`, que solo se carga cuando confías en el proyecto.
 
-- `config.toml`: project settings, including MCP servers
-- `rules/`: rules for commands that run outside the sandbox
-- `agents/`: custom agents, one TOML file each
+- `config.toml`: ajustes del proyecto, incluidos los servidores MCP
+- `rules/`: reglas para comandos que se ejecutan fuera del sandbox
+- `agents/`: agentes personalizados, un archivo TOML cada uno
 
-Project skills go in `.agents/skills/`, not in `.codex/`.
+Las skills del proyecto van en `.agents/skills/`, no en `.codex/`.
 
-**In your home folder:** `~/.codex/` holds your `config.toml`, your `AGENTS.md`, your sign-in, your own rules in `rules/default.rules`, custom agents and session history. Your own skills go in `~/.agents/skills/`.
+**En tu carpeta de inicio:** `~/.codex/` contiene tu `config.toml`, tu `AGENTS.md`, tu inicio de sesión, tus propias reglas en `rules/default.rules`, agentes personalizados y el historial de sesiones. Tus propias skills van en `~/.agents/skills/`.
 
-**The scopes,** highest first: options on the command line (including `-c key=value`), then the project's `.codex/config.toml`, then a profile you pick with `--profile`, then `~/.codex/config.toml`, then system-wide settings. An organization can also enforce settings. There's no personal file for one project, like Claude Code's `settings.local.json`; your own settings go in `~/.codex/config.toml`.
+**Los ámbitos,** de mayor a menor prioridad: opciones en la línea de comandos (incluido `-c key=value`), luego el `.codex/config.toml` del proyecto, luego un perfil que elijas con `--profile`, luego `~/.codex/config.toml`, y luego los ajustes de todo el sistema. Una organización también puede imponer ajustes. No hay un archivo personal para un proyecto, como el `settings.local.json` de Claude Code; tus propios ajustes van en `~/.codex/config.toml`.
 
-## 5. Settings
+## 5. Ajustes
 
-Codex's settings are TOML files rather than JSON: `.codex/config.toml` in the project, which everyone working in the repo shares, and `~/.codex/config.toml`, your own settings for every project. Steps 6 and 7 add the first project settings.
+Los ajustes de Codex son archivos TOML en lugar de JSON: `.codex/config.toml` en el proyecto, que comparten todos los que trabajan en el repositorio, y `~/.codex/config.toml`, tus propios ajustes para todos los proyectos. Los pasos 6 y 7 añaden los primeros ajustes del proyecto.
 
-## 6. Permissions
+## 6. Permisos
 
-Codex has two layers. The **sandbox** limits what commands can touch, and the **approval policy** decides when Codex asks you.
+Codex tiene dos capas. El **sandbox** limita lo que pueden tocar los comandos, y la **política de aprobación** decide cuándo te pregunta Codex.
 
-**Modes.** Run `/permissions` to switch between the two presets:
+**Modos.** Ejecuta `/permissions` para cambiar entre los dos preajustes:
 
-- **Auto:** the default in a git repo. Codex reads, edits and runs commands inside the project, and asks before it works outside the project or uses the network.
-- **Read Only:** for chatting and planning without changes.
+- **Auto:** el modo por defecto en un repositorio git. Codex lee, edita y ejecuta comandos dentro del proyecto, y pregunta antes de trabajar fuera del proyecto o usar la red.
+- **Read Only:** para chatear y planificar sin cambios.
 
-Starting Codex with `--approve-for-me` sends approval requests to a reviewer model instead of you. `--dangerously-bypass-approvals-and-sandbox` turns both layers off and is meant only for environments that are already isolated.
+Arrancar Codex con `--approve-for-me` envía las solicitudes de aprobación a un modelo revisor en lugar de a ti. `--dangerously-bypass-approvals-and-sandbox` desactiva ambas capas y está pensado solo para entornos que ya están aislados.
 
-**Allow uv and npm.** Commands such as `npm install` and `uv sync` need the network, so Codex asks before running them outside the sandbox. Rules let them through. Create `.codex/rules/default.rules`:
+**Permitir uv y npm.** Comandos como `npm install` y `uv sync` necesitan la red, así que Codex pregunta antes de ejecutarlos fuera del sandbox. Las reglas los dejan pasar. Crea `.codex/rules/default.rules`:
 
 ```python
 prefix_rule(pattern = ["uv"], decision = "allow")
 prefix_rule(pattern = ["npm"], decision = "allow")
 ```
 
-Rules are marked experimental in the Codex docs. Restart Codex after adding them.
+Las reglas están marcadas como experimentales en la documentación de Codex. Reinicia Codex después de añadirlas.
 
-**Deny reading `.env`.** Codex blocks file reads with a permission profile, a beta feature. Add this to `.codex/config.toml`:
+**Denegar la lectura de `.env`.** Codex bloquea la lectura de archivos con un perfil de permisos, una funcionalidad en beta. Añade esto a `.codex/config.toml`:
 
 ```toml
 default_permissions = "accountable"
@@ -132,15 +132,15 @@ glob_scan_max_depth = 3
 "**/*.env" = "deny"
 ```
 
-On Windows, WSL and Linux, Codex needs `glob_scan_max_depth` to apply a `**` pattern like this one.
+En Windows, WSL y Linux, Codex necesita `glob_scan_max_depth` para aplicar un patrón `**` como este.
 
-`:workspace` is the same boundary the Auto preset uses. Permission profiles replace the older `sandbox_mode` setting; if `sandbox_mode` is set in any config file, or you start Codex with `--sandbox`, Codex uses the older setting and ignores the profile.
+`:workspace` es el mismo límite que usa el preajuste Auto. Los perfiles de permisos reemplazan al antiguo ajuste `sandbox_mode`; si `sandbox_mode` está fijado en algún archivo de configuración, o arrancas Codex con `--sandbox`, Codex usa el ajuste antiguo e ignora el perfil.
 
-Codex's sandbox keeps `.codex/`, `.agents/` and `.git/` read-only once they exist, so Codex may ask for approval before writing there. You can also create these files yourself in VS Code.
+El sandbox de Codex mantiene `.codex/`, `.agents/` y `.git/` en solo lectura una vez que existen, así que Codex puede pedir aprobación antes de escribir allí. También puedes crear estos archivos tú mismo en VS Code.
 
-## 7. MCP: the Playwright server
+## 7. MCP: el servidor de Playwright
 
-`codex mcp add` has no scope option and always writes to your own `~/.codex/config.toml`. For the project, add the server to `.codex/config.toml` yourself:
+`codex mcp add` no tiene opción de ámbito y siempre escribe en tu propio `~/.codex/config.toml`. Para el proyecto, añade tú mismo el servidor a `.codex/config.toml`:
 
 ```toml
 [mcp_servers.playwright]
@@ -148,63 +148,63 @@ command = "npx"
 args = ["@playwright/mcp@latest"]
 ```
 
-Restart Codex and run `/mcp` to check that `playwright` is listed.
+Reinicia Codex y ejecuta `/mcp` para comprobar que aparece `playwright`.
 
 ## 8. Code Mode
 
-Codex has Code Mode, but it's still under development and off by default. `codex features list` shows `code_mode` as "under development" and `false`. Leave it off for this course.
+Codex tiene Code Mode, pero aún está en desarrollo y desactivado por defecto. `codex features list` muestra `code_mode` como "under development" y `false`. Déjalo desactivado para este curso.
 
-## 9. A skill: the brand skill
+## 9. Una skill: la skill de marca
 
-Codex reads project skills from `.agents/skills/`. Ask Codex:
+Codex lee las skills del proyecto desde `.agents/skills/`. Pide a Codex:
 
 ```text
-Please turn docs/BRAND.md into a project skill called brand in .agents/skills/brand/SKILL.md. Give it a name and a description that says to use it for any UI work, and move all the brand content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
+Convierte docs/BRAND.md en una skill de proyecto llamada brand en .agents/skills/brand/SKILL.md. Dale un nombre y una descripción que diga que se use para cualquier trabajo de UI, y mueve todo el contenido de marca a ella. Luego elimina docs/BRAND.md y quita su línea de AGENTS.md.
 ```
 
-The new file starts like this, with the brand guidelines below:
+El archivo nuevo empieza así, con las directrices de marca debajo:
 
 ```markdown
 ---
 name: brand
-description: Accountable's brand guidelines for fonts, colors, surfaces and tone. Use for any UI work.
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
 ---
 ```
 
-Run `/skills` to see it, or type `$` to mention a skill in a prompt. Until UI work comes up, only the name and description are in Codex's context.
+Ejecuta `/skills` para verla, o escribe `$` para mencionar una skill en un prompt. Hasta que surja trabajo de UI, solo el nombre y la descripción están en el contexto de Codex.
 
-To install a skill someone else has published, use Vercel's skills tool (Node 22.20 or later), for example:
+Para instalar una skill que ha publicado otra persona, usa la herramienta de skills de Vercel (Node 22.20 o posterior), por ejemplo:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex
 ```
 
-It installs into `.agents/skills/`. You don't need to install one today.
+Se instala en `.agents/skills/`. Hoy no necesitas instalar ninguna.
 
-## 10. A plugin
+## 10. Un plugin
 
-Codex's plugin directory, which it shares with ChatGPT, is separate from Claude Code's: run `/plugins` to browse it, and start a new session after installing one.
+El directorio de plugins de Codex, que comparte con ChatGPT, es independiente del de Claude Code: ejecuta `/plugins` para explorarlo, e inicia una sesión nueva después de instalar uno.
 
-The plugin I install in Claude Code, Anthropic's `frontend-design`, is a Claude Code plugin with a single skill inside. Anthropic publishes the same skill in its skills repo. Install it with Vercel's skills tool:
+El plugin que instalo en Claude Code, `frontend-design` de Anthropic, es un plugin de Claude Code con una sola skill dentro. Anthropic publica la misma skill en su repositorio de skills. Instálala con la herramienta de skills de Vercel:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a codex
 ```
 
-It installs into `.agents/skills/frontend-design/` and records the install in `skills-lock.json`. Commit both with the rest of today's setup.
+Se instala en `.agents/skills/frontend-design/` y registra la instalación en `skills-lock.json`. Haz commit de ambos junto con el resto de la configuración de hoy.
 
-## 11. Check and commit your setup
+## 11. Revisa y haz commit de tu configuración
 
-Your repo should now look like this:
+Tu repositorio debería tener ahora este aspecto:
 
 ```text
 accountable/
 ├── .agents/skills/
-│   ├── brand/SKILL.md           added today
-│   └── frontend-design/         added today
+│   ├── brand/SKILL.md           añadido hoy
+│   └── frontend-design/         añadido hoy
 ├── .codex/
-│   ├── rules/default.rules      added today
-│   └── config.toml              added today
+│   ├── rules/default.rules      añadido hoy
+│   └── config.toml              añadido hoy
 ├── assets/
 ├── community_contributions/
 ├── course/
@@ -213,34 +213,34 @@ accountable/
 │   ├── STATUS.md
 │   └── TECH_STACK.md
 ├── .gitignore
-├── AGENTS.md                    changed today
+├── AGENTS.md                    modificado hoy
 ├── README.md
-└── skills-lock.json             added today
+└── skills-lock.json             añadido hoy
 ```
 
-Check each piece:
+Revisa cada pieza:
 
-- [ ] `.codex/config.toml` has the `accountable` permission profile and the `playwright` server
-- [ ] `/mcp` lists `playwright`
-- [ ] `/skills` lists `brand` and `frontend-design`
-- [ ] `docs/BRAND.md` is gone, and `AGENTS.md` no longer lists it
+- [ ] `.codex/config.toml` tiene el perfil de permisos `accountable` y el servidor `playwright`
+- [ ] `/mcp` lista `playwright`
+- [ ] `/skills` lista `brand` y `frontend-design`
+- [ ] `docs/BRAND.md` ya no existe, y `AGENTS.md` ya no lo menciona
 
-Then commit today's changes:
+Luego haz commit de los cambios de hoy:
 
 ```bash
 git add .
 git commit -m "Day 2 setup"
 ```
 
-`.gitignore` keeps `.env` out of the commit.
+`.gitignore` deja `.env` fuera del commit.
 
-To jump to my ending point instead, commit or stash your own changes and run:
+Para saltar a mi punto final en su lugar, haz commit o stash de tus propios cambios y ejecuta:
 
 ```bash
 git checkout week1day2-end
 ```
 
-My branch has Claude Code's setup, not yours. After switching:
+Mi rama tiene la configuración de Claude Code, no la tuya. Después de cambiar:
 
-- If you did today's steps and committed them, bring your files across from `main` with `git checkout main -- .agents .codex skills-lock.json`.
-- If you didn't, redo steps 6, 7 and 10 of this guide. For the brand skill, copy my `.claude/skills/brand/` folder to `.agents/skills/brand/`, since `docs/BRAND.md` is gone on my branch.
+- Si hiciste los pasos de hoy y les hiciste commit, trae tus archivos desde `main` con `git checkout main -- .agents .codex skills-lock.json`.
+- Si no, repite los pasos 6, 7 y 10 de esta guía. Para la skill de marca, copia mi carpeta `.claude/skills/brand/` a `.agents/skills/brand/`, ya que `docs/BRAND.md` no existe en mi rama.

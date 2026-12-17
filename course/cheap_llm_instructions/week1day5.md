@@ -1,49 +1,49 @@
-# Alternative instructions for cheap or free LLMs
+# Instrucciones alternativas para LLM baratos o gratuitos
 
-These instructions are based on the main instructions in [course/instructions/week1day5.md](../instructions/week1day5.md). They're more suitable if you're working with cheap or free models. You add a reviewer subagent, then sign-in and a shared database on Supabase, and deploy the app to Render, through the same six stages.
+Estas instrucciones se basan en las instrucciones principales de [course/instructions/week1day5.md](../instructions/week1day5.md). Son más adecuadas si trabajas con modelos baratos o gratuitos. Añades un subagente reviewer, luego inicio de sesión y una base de datos compartida en Supabase, y despliegas la aplicación en Render, pasando por las mismas seis etapas.
 
-**What's different from the main instructions:**
+**Qué es diferente respecto a las instrucciones principales:**
 
-- One subagent, the reviewer. There's no ui-check, since it relies on screenshots that many free models can't read.
-- No Quicker CI step, because your CI already leaves out the end-to-end tests.
-- The change is sign-in and a shared database only. There's no search, user menu or record of who added each record.
-- The spec stays in one file.
-- You check the live database in Supabase's own dashboard, with no Supabase MCP server.
-- No second review with Codex.
-- Your agent builds one phase per session.
-- You carry on from your own Day 4 build. My branches hold my full build, so stay on your own.
+- Un subagente, el reviewer. No hay ui-check, ya que depende de capturas de pantalla que muchos modelos gratuitos no pueden leer.
+- Sin el paso de CI más rápido, porque tu CI ya deja fuera las pruebas end-to-end.
+- El cambio es solo inicio de sesión y una base de datos compartida. No hay búsqueda, menú de usuario ni registro de quién añadió cada registro.
+- La especificación se queda en un solo archivo.
+- Revisas la base de datos real en el propio dashboard de Supabase, sin servidor MCP de Supabase.
+- Sin segunda revisión con Codex.
+- Tu agente construye una fase por sesión.
+- Continúas desde tu propia construcción del día 4. Mis ramas contienen mi construcción completa, así que quédate en la tuya.
 
-The tips in [week1day3.md](week1day3.md) still apply.
+Los consejos de [week1day3.md](week1day3.md) siguen siendo válidos.
 
-# Week 1 Day 5 instructions
+# Instrucciones de la semana 1, día 5
 
-All the prompts to create your subagent and build today's change, then deploy it to Render.
+Todos los prompts para crear tu subagente y construir el cambio de hoy, y luego desplegarlo en Render.
 
-## Part 1: A subagent
+## Parte 1: un subagente
 
-If your coding agent has no subagents, skip Part 1. At Deploy, you then review the branch in a fresh session with docs/REVIEW.md, as on Day 4.
+Si tu agente de programación no tiene subagentes, sáltate la parte 1. En Deploy, revisas entonces la rama en una sesión nueva con docs/REVIEW.md, como el día 4.
 
-### Start the branch
+### Crea la rama
 
-From your own `main`:
+Desde tu propio `main`:
 
 ```
 git checkout main
 git checkout -b subagents
 ```
 
-### Create the reviewer
+### Crea el reviewer
 
 ```
-Create a project subagent for this coding agent called reviewer. It reviews the changes on a branch with docs/REVIEW.md and reports its findings by severity. It reads files and runs commands that only read, such as git diff, git log, git show and grep, and it never changes anything. If this coding agent has no subagents, tell me. Leave the commits to me.
+Crea un subagente de proyecto para este agente de programación llamado reviewer. Revisa los cambios de una rama con docs/REVIEW.md e informa de sus hallazgos por severidad. Lee archivos y ejecuta comandos que solo leen, como git diff, git log, git show y grep, y nunca cambia nada. Si este agente de programación no tiene subagentes, dímelo. Déjame los commits a mí.
 ```
 
-If your agent lets a subagent use a different model from your session's, choose another one for the reviewer. A second model can catch what the first missed.
+Si tu agente permite que un subagente use un modelo distinto al de tu sesión, elige otro para el reviewer. Un segundo modelo puede detectar lo que se le escapó al primero.
 
-Your coding agent loads new subagents when it starts, so restart it (in Claude Code, type `/exit`, then `claude`). Then try it:
+Tu agente de programación carga los subagentes nuevos al arrancar, así que reinícialo (en Claude Code, escribe `/exit` y luego `claude`). Luego pruébalo:
 
 ```
-Ask reviewer to review the commit "Deploy: harness improved".
+Pide a reviewer que revise el commit "Deploy: harness improved".
 ```
 
 ```
@@ -54,22 +54,22 @@ git merge subagents
 git branch -d subagents
 ```
 
-## Part 2: Sign-in and a shared database
+## Parte 2: inicio de sesión y una base de datos compartida
 
 ```
 git checkout -b multi-user
 ```
 
-### Set up Supabase
+### Configura Supabase
 
-Supabase holds the database and the sign-in. Its free plan is enough.
+Supabase contiene la base de datos y el inicio de sesión. Su plan gratuito es suficiente.
 
-1. Sign up at https://supabase.com and create a new project. Use only letters and numbers in the database password, since symbols such as `@` and `#` break the connection string. Save the password. Pick the region nearest you. I chose East US (North Virginia). Leave the **Security options** as they are.
-2. Click **Connect** at the top of the project, choose **Session pooler** and copy the connection string. Put your database password in place of `[YOUR-PASSWORD]`, square brackets included.
-3. In the same **Connect** dialog, choose your framework under **App Frameworks** to see the **Project URL** and the **publishable key**, starting `sb_publishable_`, and copy both. The key is also in **Settings**, under **API Keys**. Copy only the values. The names the dialog puts in front of them, such as `VITE_SUPABASE_URL`, aren't the ones `.env` uses.
-4. In **Authentication**, open **Users**, click **Add user** and then **Create new user**. Enter your email and a password, leave **Auto confirm user?** ticked and click **Create user**.
-5. Turn off sign-ups, so that nobody else can make an account: in **Authentication**, open **Sign In / Providers** and turn off **Allow new users to sign up**. Click **Save changes**.
-6. Create a file called `.env` in the `accountable` folder with these three lines, using your own values. You write this file yourself, and never paste its values into your agent's chat. Git ignores it.
+1. Regístrate en https://supabase.com y crea un proyecto nuevo. Usa solo letras y números en la contraseña de la base de datos, ya que símbolos como `@` y `#` rompen la cadena de conexión. Guarda la contraseña. Elige la región más cercana a ti. Yo elegí East US (North Virginia). Deja las **Security options** como están.
+2. Haz clic en **Connect** en la parte superior del proyecto, elige **Session pooler** y copia la cadena de conexión. Pon tu contraseña de la base de datos en lugar de `[YOUR-PASSWORD]`, corchetes incluidos.
+3. En el mismo diálogo **Connect**, elige tu framework en **App Frameworks** para ver la **Project URL** y la **publishable key**, que empieza por `sb_publishable_`, y copia ambas. La clave también está en **Settings**, en **API Keys**. Copia solo los valores. Los nombres que el diálogo pone delante, como `VITE_SUPABASE_URL`, no son los que usa `.env`.
+4. En **Authentication**, abre **Users**, haz clic en **Add user** y luego en **Create new user**. Introduce tu email y una contraseña, deja marcado **Auto confirm user?** y haz clic en **Create user**.
+5. Desactiva los registros, para que nadie más pueda crear una cuenta: en **Authentication**, abre **Sign In / Providers** y desactiva **Allow new users to sign up**. Haz clic en **Save changes**.
+6. Crea un archivo llamado `.env` en la carpeta `accountable` con estas tres líneas, usando tus propios valores. Este archivo lo escribes tú, y nunca pegues sus valores en el chat de tu agente. Git lo ignora.
 
 ```
 DATABASE_URL=postgresql://postgres.abcdefghijklmnopqrst:your-database-password@aws-1-us-east-1.pooler.supabase.com:5432/postgres
@@ -77,54 +77,54 @@ SUPABASE_URL=https://abcdefghijklmnopqrst.supabase.co
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
 ```
 
-7. Check your `.env` with this script. It tests the three settings, connects to the database and makes sure sign-ups are off. It doesn't print your password or key.
+7. Comprueba tu `.env` con este script. Prueba los tres ajustes, se conecta a la base de datos y se asegura de que los registros están desactivados. No imprime tu contraseña ni tu clave.
 
 ```
 uv run course/check_supabase.py
 ```
 
-It ends with "All good. Your .env is ready." or lists what to fix.
+Termina con "All good. Your .env is ready." o enumera lo que hay que corregir.
 
 ### Plan
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ````
-Create docs/changes/multi-user/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+Crea docs/changes/multi-user/intent.md con el texto de abajo. Luego léelo junto con docs/spec.md y pregúntame sobre cualquier cosa poco clara, como máximo tres preguntas. Actualiza la intención con mis respuestas.
 
-# Intent: sign-in and a shared database
+# Intención: inicio de sesión y una base de datos compartida
 
-## Problem
+## Problema
 
-Accountable runs on one computer for one person. A team can't share it, and nobody signs in.
+Accountable se ejecuta en un ordenador para una persona. Un equipo no puede compartirlo, y nadie inicia sesión.
 
-## Proposed outcome
+## Resultado propuesto
 
-A small team shares one Accountable on the web. Everyone signs in with an email and password and works on the same organizations, contacts and deals. A Sign out button sits in the top bar.
+Un equipo pequeño comparte un mismo Accountable en la web. Todos inician sesión con email y contraseña y trabajan sobre las mismas organizaciones, contactos y acuerdos. Un botón Cerrar sesión está en la barra superior.
 
-## Constraints
+## Restricciones
 
-- The data lives in Postgres on Supabase, still through SQLAlchemy Core.
-- Sign-in uses Supabase Auth with an email and password. The browser holds only the publishable key. The backend checks the token on every request.
-- There's no sign-up page. People are added in Supabase's dashboard.
-- The settings live in .env as DATABASE_URL, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.
-- Row-level security is on for every table.
-- npm run dev and the tests keep running on this computer with SQLite and a made-up signed-in user, and never touch Supabase. The made-up user works only on this computer, never on Render. CI needs no secrets.
-- npm start builds the frontend and runs the app the way Render does, against Supabase.
-- The app deploys to Render's free plan as one web service: FastAPI serves the built frontend and the API, the tables are set up when it starts, and it answers at its onrender.com address. A render.yaml describes it, with the Supabase settings entered in Render, not written in the file. It sets PYTHON_VERSION to a 3.12 release, and Render deploys only once CI passes.
-- No new dependencies unless the plan makes the case for one.
+- Los datos viven en Postgres en Supabase, todavía a través de SQLAlchemy Core.
+- El inicio de sesión usa Supabase Auth con email y contraseña. El navegador solo tiene la clave publicable. El backend comprueba el token en cada petición.
+- No hay página de registro. Las personas se añaden en el dashboard de Supabase.
+- Los ajustes viven en .env como DATABASE_URL, SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY.
+- La seguridad a nivel de fila está activada en todas las tablas.
+- npm run dev y las pruebas siguen ejecutándose en este ordenador con SQLite y un usuario inventado con sesión iniciada, y nunca tocan Supabase. El usuario inventado solo funciona en este ordenador, nunca en Render. CI no necesita secretos.
+- npm start construye el frontend y ejecuta la aplicación como lo hace Render, contra Supabase.
+- La aplicación se despliega en el plan gratuito de Render como un único servicio web: FastAPI sirve el frontend construido y la API, las tablas se crean al arrancar, y responde en su dirección onrender.com. Un render.yaml la describe, con los ajustes de Supabase introducidos en Render, no escritos en el archivo. Fija PYTHON_VERSION a una versión 3.12, y Render solo despliega una vez que pasa CI.
+- Sin dependencias nuevas a menos que el plan justifique alguna.
 
-## Not in this change
+## Fuera de este cambio
 
-- Roles and permissions: everyone can do everything.
-- Moving the data in the local SQLite file to Supabase. Supabase starts with the sample data.
-- Signing in with Google, magic links or a password reset.
+- Roles y permisos: todos pueden hacer de todo.
+- Mover los datos del archivo SQLite local a Supabase. Supabase empieza con los datos de ejemplo.
+- Iniciar sesión con Google, enlaces mágicos o restablecimiento de contraseña.
 
-## Success criteria
+## Criterios de éxito
 
-1. npm run check passes and never touches Supabase.
-2. Signed out, every page shows the sign-in screen and every API route refuses. Signed in, everything works as before.
-3. npm start runs the app on this computer the way Render runs it, signed in against Supabase.
+1. npm run check pasa y nunca toca Supabase.
+2. Sin sesión iniciada, todas las páginas muestran la pantalla de inicio de sesión y todas las rutas de la API rechazan. Con sesión iniciada, todo funciona como antes.
+3. npm start ejecuta la aplicación en este ordenador como la ejecuta Render, con sesión iniciada contra Supabase.
 ````
 
 ```
@@ -135,10 +135,10 @@ git commit -m "Plan: intent.md agreed"
 ### Design
 
 ```
-Read docs/changes/multi-user/intent.md and update docs/spec.md so it describes the product with this change, as it will be once it's merged. Use the brand skill. List any concerns at the top of your reply.
+Lee docs/changes/multi-user/intent.md y actualiza docs/spec.md para que describa el producto con este cambio, tal como será una vez fusionado. Usa la skill brand. Enumera cualquier duda al principio de tu respuesta.
 ```
 
-Resolve the concerns, then read the changes in VS Code's Source Control view. That diff is your design.
+Resuelve las dudas, y luego lee los cambios en la vista Source Control de VS Code. Ese diff es tu diseño.
 
 ```
 git add .
@@ -148,7 +148,7 @@ git commit -m "Design: the spec"
 ### Build
 
 ```
-Read docs/changes/multi-user/intent.md and docs/spec.md and write docs/changes/multi-user/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases, each small enough to build in one session: the database first, then sign-in, then the deploy to Render. Proof lists the tests. Don't write any code yet.
+Lee docs/changes/multi-user/intent.md y docs/spec.md y escribe docs/changes/multi-user/plan.md con cuatro secciones: Archivos que cambian, Orden del trabajo, Riesgos y Pruebas. Ordena el trabajo en fases, cada una lo bastante pequeña para construirla en una sesión: primero la base de datos, luego el inicio de sesión, luego el despliegue en Render. Pruebas enumera las pruebas. No escribas código todavía.
 ```
 
 ```
@@ -156,10 +156,10 @@ git add .
 git commit -m "Build: plan.md"
 ```
 
-Start a fresh session (`/clear` in Claude Code), then:
+Inicia una sesión nueva (`/clear` en Claude Code), y luego:
 
 ```
-Read docs/changes/multi-user/plan.md and implement the first phase that isn't marked done, and only that phase. Write its tests and run them. Then mark the phase done in the plan. Leave the commits to me.
+Lee docs/changes/multi-user/plan.md e implementa la primera fase que no esté marcada como hecha, y solo esa fase. Escribe sus pruebas y ejecútalas. Luego marca la fase como hecha en el plan. Déjame los commits a mí.
 ```
 
 ```
@@ -167,23 +167,23 @@ git add .
 git commit -m "Build: phase 1"
 ```
 
-Repeat for each phase, in a fresh session each time, with the phase's number in the commit message.
+Repite para cada fase, en una sesión nueva cada vez, con el número de la fase en el mensaje del commit.
 
 ### Test
 
 ```
-Run npm run check and fix failures until it passes. Show me the output.
+Ejecuta npm run check y corrige los fallos hasta que pase. Muéstrame la salida.
 ```
 
-Run `npm run check` yourself. Then try the app two ways:
+Ejecuta `npm run check` tú mismo. Luego prueba la aplicación de dos formas:
 
-- `npm run dev` runs it on this computer with the sample data, signed in as the made-up user.
-- `npm start` runs it the way Render will, against your Supabase project. Sign in as the user you added and go through the success criteria in the intent. Press Ctrl+C to stop it.
+- `npm run dev` la ejecuta en este ordenador con los datos de ejemplo, con sesión iniciada como el usuario inventado.
+- `npm start` la ejecuta como lo hará Render, contra tu proyecto de Supabase. Inicia sesión como el usuario que añadiste y repasa los criterios de éxito de la intención. Pulsa Ctrl+C para detenerla.
 
-Once `npm start` has run, your tables are in Supabase. Check them in Supabase's dashboard: open **Advisors**, then **Security Advisor**, and check that it lists no table with row-level security turned off. If it lists a problem, copy it to your agent:
+Una vez que se ha ejecutado `npm start`, tus tablas están en Supabase. Revísalas en el dashboard de Supabase: abre **Advisors**, luego **Security Advisor**, y comprueba que no lista ninguna tabla con la seguridad a nivel de fila desactivada. Si lista un problema, cópialo a tu agente:
 
 ```
-Supabase's Security Advisor reports this: [paste the finding]. Find the root cause and fix it in the app, so that it's fixed every time the app starts. Run npm run check. Leave the commits to me.
+El Security Advisor de Supabase informa de esto: [pega el hallazgo]. Encuentra la causa raíz y corrígela en la aplicación, para que quede corregido cada vez que arranque la aplicación. Ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -191,35 +191,35 @@ git add .
 git commit -m "Test: checks"
 ```
 
-If git says there's nothing to commit, carry on.
+Si git dice que no hay nada de lo que hacer commit, continúa.
 
 ### Deploy
 
-Start a fresh session, then:
+Inicia una sesión nueva, y luego:
 
 ```
-Use the reviewer subagent to review this branch against main. Report only, skip style.
+Usa el subagente reviewer para revisar esta rama contra main. Solo informa, omite el estilo.
 ```
 
-If your agent has no subagents, use this prompt instead: "Review this branch against main with docs/REVIEW.md. Report only, skip style."
+Si tu agente no tiene subagentes, usa este prompt en su lugar: "Revisa esta rama contra main con docs/REVIEW.md. Solo informa, omite el estilo."
 
-Then, in the same session, have your agent fix the Important findings:
+Luego, en la misma sesión, haz que tu agente corrija los hallazgos importantes:
 
 ```
-Fix the Important findings from the review. Run npm run check when you're done. Leave the commits to me.
+Corrige los hallazgos importantes de la revisión. Ejecuta npm run check cuando termines. Déjame los commits a mí.
 ```
 
-Then open `render.yaml` and check that its `region` is the Render region nearest your Supabase project: `oregon`, `ohio`, `virginia`, `frankfurt` or `singapore`. Render can't change it later.
+Luego abre `render.yaml` y comprueba que su `region` es la región de Render más cercana a tu proyecto de Supabase: `oregon`, `ohio`, `virginia`, `frankfurt` o `singapore`. Render no puede cambiarla después.
 
 ```
 git add .
 git commit -m "Deploy: review fixes"
 ```
 
-In the same session:
+En la misma sesión:
 
 ```
-Follow docs/IMPROVE.md for this change. Leave the commits to me.
+Sigue docs/IMPROVE.md para este cambio. Déjame los commits a mí.
 ```
 
 ```
@@ -228,10 +228,10 @@ git commit -m "Deploy: harness improved"
 git push fork multi-user
 ```
 
-Wait for the **Actions** tab. If the run fails, open it and copy the error:
+Espera a la pestaña **Actions**. Si la ejecución falla, ábrela y copia el error:
 
 ```
-The CI run failed with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me.
+La ejecución de CI falló con este error: [pega el error]. Encuentra la causa raíz, corrígela y ejecuta npm run check. Déjame los commits a mí.
 ```
 
 ```
@@ -240,7 +240,7 @@ git commit -m "Deploy: CI fix"
 git push fork multi-user
 ```
 
-When the run passes, merge into `main` and push it to your fork. Render deploys your fork's `main`:
+Cuando la ejecución pase, fusiona en `main` y haz push a tu fork. Render despliega el `main` de tu fork:
 
 ```
 git checkout main
@@ -249,23 +249,23 @@ git branch -d multi-user
 git push fork main
 ```
 
-### Set up Render
+### Configura Render
 
-1. Sign up at https://render.com with your GitHub account. The free plan is enough.
-2. Click **New**, then **Blueprint**, and connect GitHub. When GitHub asks which repositories Render can see, choose **Only select repositories** and pick your fork of `accountable`.
-3. Click **Connect** beside your fork, give the Blueprint a name and choose the `main` branch. Render reads `render.yaml` and asks for the three Supabase values: paste the same ones as in your `.env`.
-4. Click **Deploy Blueprint**. Render builds the app and deploys it. From now on, each push to your fork's `main` deploys once CI passes.
+1. Regístrate en https://render.com con tu cuenta de GitHub. El plan gratuito es suficiente.
+2. Haz clic en **New**, luego en **Blueprint**, y conecta GitHub. Cuando GitHub pregunte qué repositorios puede ver Render, elige **Only select repositories** y selecciona tu fork de `accountable`.
+3. Haz clic en **Connect** junto a tu fork, ponle un nombre al Blueprint y elige la rama `main`. Render lee `render.yaml` y pide los tres valores de Supabase: pega los mismos que en tu `.env`.
+4. Haz clic en **Deploy Blueprint**. Render construye la aplicación y la despliega. A partir de ahora, cada push al `main` de tu fork despliega una vez que pasa CI.
 
-### Live on Render
+### En producción en Render
 
-Open the address Render shows, ending in `onrender.com`, and sign in as your Supabase user. On the free plan the app goes to sleep after 15 minutes without visits, and the next visit takes about a minute to wake it.
+Abre la dirección que muestra Render, terminada en `onrender.com`, e inicia sesión como tu usuario de Supabase. En el plan gratuito la aplicación se duerme tras 15 minutos sin visitas, y la siguiente visita tarda alrededor de un minuto en despertarla.
 
 ### Maintain
 
-Use the live app for a while. Then:
+Usa la aplicación en producción durante un tiempo. Luego:
 
 ```
-Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each.
+Esto es lo que noté usando la aplicación: [tus notas]. Añádelo a docs/STATUS.md en Ideas para más adelante, una línea cada una.
 ```
 
 ```
