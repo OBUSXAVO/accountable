@@ -54,7 +54,7 @@ export const useDeleteImpact = (kind: RecordKind, id: number | null) =>
 /** Any change can touch every screen (counts, timelines, dashboard), so refetch everything. */
 function useRefreshAll() {
   const client = useQueryClient()
-  return () => client.invalidateQueries()
+  return () => client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'delete-impact' })
 }
 
 function useSave<TInput, TResult>(path: string) {
@@ -75,9 +75,13 @@ export function useDeleteRecord(kind: RecordKind) {
   return useMutation({
     mutationFn: (id: number) => api<void>(`/${kind}/${id}`, { method: 'DELETE' }),
     onSuccess: (_data, id) => {
-      // Drop the deleted record's own query so nothing refetches a 404.
+      // Never refetch the deleted record or its delete impact: both would be a 404.
       client.removeQueries({ queryKey: [kind, id] })
-      return client.invalidateQueries()
+      client.removeQueries({ queryKey: ['delete-impact', kind, id] })
+      return client.invalidateQueries({
+        predicate: (query) =>
+          query.queryKey[0] !== 'delete-impact' && !(query.queryKey[0] === kind && query.queryKey[1] === id),
+      })
     },
   })
 }
@@ -125,7 +129,7 @@ export function useMoveDeal() {
     },
     onSettled: () => {
       pendingMoves -= 1
-      if (pendingMoves === 0) return client.invalidateQueries()
+      if (pendingMoves === 0) return client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'delete-impact' })
     },
   })
 }

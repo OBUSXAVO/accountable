@@ -1,1 +1,44 @@
-El proyecto aún no ha comenzado.
+# Estado
+
+El MVP de `docs/intent.md` está construido según `docs/plan.md`: las cinco secciones, los datos de ejemplo, Docker y las pruebas.
+
+## Usar Accountable (solo hace falta Docker)
+
+| Acción | Mac y Linux | Windows |
+|---|---|---|
+| Arrancar | `scripts/start.sh` | `scripts\start.cmd` |
+| Detener | `scripts/stop.sh` | `scripts\stop.cmd` |
+| Volver a los datos de ejemplo | `scripts/reset.sh` | `scripts\reset.cmd` |
+
+La aplicación queda en http://localhost:8000. La primera vez construye la imagen, y para eso necesita internet. Los datos se guardan en el volumen `accountable-data` y siguen ahí después de detener y arrancar. Una base nueva se llena sola con los datos de ejemplo.
+
+La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `TZ=Europe/Madrid scripts/start.sh`.
+
+## Desarrollo (Node 24 o posterior y uv)
+
+- `npm install` instala el frontend y las herramientas.
+- `npm run dev` arranca la API en el puerto 8000 y Vite en http://localhost:5173. Usa `data/accountable.db`.
+- `npm run seed` vuelve a los datos de ejemplo.
+- `npm test` ejecuta todas las pruebas y falla si alguna falla. No necesita nada en marcha y nunca toca `data/`.
+  - `npm run test:unit`: pytest (74 pruebas) y Vitest (31 pruebas).
+  - `npm run test:e2e`: construye el frontend y ejecuta 13 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
+
+## Hecho
+
+- Backend FastAPI en `backend/`, con SQLAlchemy Core sobre SQLite y todas las reglas de la especificación:
+  - probabilidad por etapa;
+  - registro de los cambios de etapa;
+  - fecha de cierre al ganar o perder;
+  - posición en el pipeline;
+  - cascadas con sus recuentos;
+  - seguimientos;
+  - cifras del dashboard.
+- Frontend React en `frontend/`, con el aspecto del mockup B: Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline, con sus páginas de detalle, formularios, líneas de tiempo y arrastre con ratón y teclado.
+- Un único contenedor (`Dockerfile` y `docker-compose.yml`) que sirve la API y el frontend construido.
+- Probado a mano en Docker: construye, arranca, conserva los datos al detener y arrancar, y `reset` restablece los datos de ejemplo.
+
+## A tener en cuenta
+
+- Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato del idioma del navegador. En un Chrome en español sale `dd/mm/aaaa`, y en uno en inglés, `mm/dd/yyyy`. El resto de fechas de la aplicación siempre van en `dd/mm/aaaa`.
+- Además de las rutas de la especificación, la API tiene `GET /api/today`, que da la fecha del servidor, para que el frontend no use el reloj del navegador.
+- Los scripts `.cmd` de Windows no se han podido probar en esta máquina (Linux).

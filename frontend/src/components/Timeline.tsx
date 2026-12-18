@@ -21,17 +21,23 @@ export function FollowUpBadge({ activity }: { activity: Activity }) {
 export function DoneBox({ activity, label = 'Hecho' }: { activity: Activity; label?: string }) {
   const update = useUpdateActivity()
   const toast = useToast()
+  // Ticks at once; goes back if the server says no.
+  const [checked, setChecked] = useState(activity.done)
+  useEffect(() => setChecked(activity.done), [activity.done])
   return (
     <label className="done-box">
       <input
         type="checkbox"
-        checked={activity.done}
-        disabled={update.isPending}
+        checked={checked}
+        aria-label={label ? undefined : `Marcar como hecho: ${activity.description}`}
         onChange={async (event) => {
+          const done = event.target.checked
+          setChecked(done)
           try {
-            await update.mutateAsync({ id: activity.id, data: { done: event.target.checked } })
-            toast(event.target.checked ? 'Seguimiento hecho' : 'Seguimiento pendiente')
+            await update.mutateAsync({ id: activity.id, data: { done } })
+            toast(done ? 'Seguimiento hecho' : 'Seguimiento pendiente')
           } catch {
+            setChecked(!done)
             toast('No se pudo actualizar el seguimiento', 'error')
           }
         }}

@@ -43,6 +43,7 @@ organizations = Table(
     Column("industry", String(50)),
     Column("notes", Text),
     *_timestamps(),
+    sqlite_autoincrement=True,
 )
 
 contacts = Table(
@@ -62,6 +63,7 @@ contacts = Table(
     ),
     Column("status", String(20), nullable=False, default="lead"),
     *_timestamps(),
+    sqlite_autoincrement=True,
 )
 
 deals = Table(
@@ -89,6 +91,7 @@ deals = Table(
     Column("close_date", Date, nullable=False),
     Column("position", Float, nullable=False),
     *_timestamps(),
+    sqlite_autoincrement=True,
 )
 
 activities = Table(
@@ -115,6 +118,7 @@ activities = Table(
     Column("from_stage", String(20)),
     Column("to_stage", String(20)),
     *_timestamps(),
+    sqlite_autoincrement=True,
 )
 
 _engines: dict[Path, Engine] = {}

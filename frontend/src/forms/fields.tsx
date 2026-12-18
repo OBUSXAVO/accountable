@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { cloneElement, isValidElement, useId, type ReactElement } from 'react'
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form'
 import { ApiError } from '../api/client'
 
@@ -13,19 +13,28 @@ export function Field({
   error?: string
   hint?: string
   wide?: boolean
-  children: ReactNode
+  children: ReactElement<{ id?: string; 'aria-describedby'?: string }>
 }) {
+  const id = useId()
+  const messageId = `${id}-message`
+  const control = isValidElement(children)
+    ? cloneElement(children, { id, 'aria-describedby': error || hint ? messageId : undefined })
+    : children
   return (
-    <label className={wide ? 'field wide' : 'field'}>
-      {label}
-      {children}
-      {hint && !error && <span className="field-hint">{hint}</span>}
+    <div className={wide ? 'field wide' : 'field'}>
+      <label htmlFor={id}>{label}</label>
+      {control}
+      {hint && !error && (
+        <span className="field-hint" id={messageId}>
+          {hint}
+        </span>
+      )}
       {error && (
-        <span className="field-error" role="alert">
+        <span className="field-error" role="alert" id={messageId}>
           {error}
         </span>
       )}
-    </label>
+    </div>
   )
 }
 

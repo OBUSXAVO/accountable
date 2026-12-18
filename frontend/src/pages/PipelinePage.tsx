@@ -11,6 +11,7 @@ import {
   type DragEndEvent,
   type DragOverEvent,
   type DragStartEvent,
+  type KeyboardCoordinateGetter,
   type UniqueIdentifier,
 } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
@@ -90,6 +91,10 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
   const [items, setItems] = useState(() => columnIds(pipeline))
   const [activeId, setActiveId] = useState<number | null>(null)
   const start = useRef<{ stage: Stage; index: number } | null>(null)
+  const movedRecently = useRef(false)
+  // The keyboard sensor keeps the options it started with, so it reads the columns through a ref.
+  const itemsRef = useRef(items)
+  itemsRef.current = items
 
   // Follow the server (or the optimistic cache) whenever no card is in the air.
   useEffect(() => {
@@ -106,11 +111,25 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
+      coordinateGetter: columnKeyboardCoordinates,
       // Space picks a card up; Enter on a resting card opens it.
       keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter'] },
     }),
   )
+
+  // Left and right jump to the next column; up and down move within the column.
+  function columnKeyboardCoordinates(...[event, args]: Parameters<KeyboardCoordinateGetter>): ReturnType<KeyboardCoordinateGetter> {
+    if (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight') return sortableKeyboardCoordinates(event, args)
+    event.preventDefault()
+    const { active, droppableRects } = args.context
+    if (!active) return undefined
+    const stage = containerOf(active.id, itemsRef.current)
+    const index = STAGES.findIndex((s) => s.id === stage) + (event.code === 'ArrowRight' ? 1 : -1)
+    const next = STAGES[index]
+    const rect = next && droppableRects.get(COLUMN_PREFIX + next.id)
+    if (!rect) return undefined
+    return { x: rect.left, y: rect.top }
+  }
 
   function containerOf(id: UniqueIdentifier, current = items): Stage | undefined {
     if (typeof id === 'string' && id.startsWith(COLUMN_PREFIX)) return id.slice(COLUMN_PREFIX.length) as Stage
@@ -142,18 +161,25 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
   }
 
   function onDragOver({ active, over }: DragOverEvent) {
-    if (!over) return
-    const from = containerOf(active.id)
-    const to = containerOf(over.id)
-    if (!from || !to || from === to) return
+    if (!over || movedRecently.current) return
     setItems((current) => {
+      // Work from the latest state: several drag-over events can arrive before a render.
+      const from = containerOf(active.id, current)
+      const to = containerOf(over.id, current)
+      if (!from || !to || from === to) return current
       const fromIds = current[from].filter((id) => id !== active.id)
-      const toIds = [...current[to]]
+      const toIds = current[to].filter((id) => id !== active.id)
       const overIndex = toIds.indexOf(over.id as number)
       const translated = active.rect.current.translated
       const below = translated && translated.top > over.rect.top + over.rect.height / 2
       const index = overIndex >= 0 ? overIndex + (below ? 1 : 0) : toIds.length
       toIds.splice(index, 0, active.id as number)
+      // The layout shifts after a move; ignore collisions until the next frame so
+      // the card does not bounce back and forth between two columns.
+      movedRecently.current = true
+      requestAnimationFrame(() => {
+        movedRecently.current = false
+      })
       return { ...current, [from]: fromIds, [to]: toIds }
     })
   }
@@ -327,7 +353,8 @@ function SortableCard({ deal, compact }: { deal: Deal; compact: boolean }) {
         if (!(event.target as HTMLElement).closest('a')) navigate(`/acuerdos/${deal.id}`)
       }}
       onKeyDown={(event) => {
-        if (event.key === 'Enter' && !active) navigate(`/acuerdos/${deal.id}`)
+        if (active) return // the keyboard sensor handles keys while a card is in the air
+        if (event.key === 'Enter') navigate(`/acuerdos/${deal.id}`)
         else listeners?.onKeyDown?.(event)
       }}
     >

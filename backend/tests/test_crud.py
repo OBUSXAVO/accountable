@@ -95,3 +95,9 @@ def test_main_contact_must_belong_to_the_deal_organization(client, make):
     assert response.json()["detail"] == [
         {"field": "contact_id", "message": "El contacto debe pertenecer a la organización del acuerdo"}
     ]
+
+
+def test_ids_of_deleted_records_are_not_reused(client, make):
+    first = make.org("Uno")
+    client.delete(f"/api/organizations/{first['id']}")
+    assert make.org("Dos")["id"] > first["id"]
