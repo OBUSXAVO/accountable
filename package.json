@@ -1,0 +1,19 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,green \"uv run uvicorn backend.main:app --reload --port 8000\" \"npm run dev -w frontend\"",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "uv run pytest -q && npm run test -w frontend",
+    "test:e2e": "npm run build -w frontend && playwright test -c e2e/playwright.config.ts",
+    "seed": "uv run python -m backend.seed",
+    "build": "npm run build -w frontend"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0"
+  }
+}

@@ -45,6 +45,7 @@ coverage/
 community_contributions
 
 # Local databases
+data/
 *.db
 *.sqlite
 *.sqlite3
