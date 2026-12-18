@@ -33,6 +33,12 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@api.get("/today")
+def today() -> dict:
+    """The server's date: the frontend never reads its own clock."""
+    return {"today": config.today()}
+
+
 for module in (organizations, contacts, deals, activities, pipeline, dashboard):
     api.include_router(module.router)
 app.include_router(api)

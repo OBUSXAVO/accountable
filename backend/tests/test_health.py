@@ -6,3 +6,7 @@ def test_health(client):
 
 def test_unknown_api_route_is_404(client):
     assert client.get("/api/nothing").status_code == 404
+
+
+def test_today_comes_from_the_server(client):
+    assert client.get("/api/today").json() == {"today": "2026-12-18"}
