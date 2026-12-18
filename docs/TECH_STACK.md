@@ -2,6 +2,17 @@ Este proyecto usará el siguiente stack técnico de alto nivel:
 
 1. Node.js 26, la LTS actual (sirve la 24 o posterior) / TypeScript para el frontend, con React y Vite, en `frontend/`
 2. Python 3.12 para el backend con uv, con FastAPI, en `backend/`, con `pyproject.toml` y `uv.lock` en la raíz del repositorio
+3. Se debe ejecutar la solución en Docker de forma local creando un docker-compose para administrar las instancias Crear Dockerfile en la raíz para el contenedor del backend y frontend
+
+   Configurar backend/ con FastAPI y un archivo principal (`app.py` o `main.py`)
+
+   Añadir una ruta de prueba: /api/health o /api/ping
+
+   Servir HTML estático al acceder a /
+
+   Añadir scripts de inicio/parada en scripts/
+
+   Verificar que el contenedor se construye y responde en local
 
 El frontend obtiene sus datos de la API JSON del backend. El backend guarda los datos en un archivo de base de datos SQLite local, usando SQLAlchemy Core sin SQL en crudo, y la llena con los datos de ejemplo cuando la base de datos es nueva.
 
