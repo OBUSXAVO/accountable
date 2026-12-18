@@ -1,3 +1,8 @@
+---
+name: brand
+description: Las directrices de marca de Accountable para tipografías, colores, superficies y tono. Úsala para cualquier trabajo de UI.
+---
+
 # Marca
 
 ## Tipografías
