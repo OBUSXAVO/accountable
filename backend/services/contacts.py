@@ -1,0 +1,78 @@
+"""Contacts: list, detail, create, update, delete and delete impact."""
+
+from typing import Any
+
+from sqlalchemy import Connection, delete, func, insert, select, update
+
+from backend.db import contacts, deals, organizations
+from backend.errors import FieldError
+from backend.schemas import ContactIn
+from backend.services import activities as activity_service
+from backend.services import deals as deal_service
+from backend.services.common import exists, full_name, get_row, stamps
+
+NOT_FOUND = "Contacto no encontrado"
+
+
+def _with_names(row: dict[str, Any]) -> dict[str, Any]:
+    row["name"] = full_name(row["first_name"], row["last_name"])
+    return row
+
+
+def list_all(conn: Connection, organization_id: int | None = None) -> list[dict[str, Any]]:
+    deal_count = select(func.count()).where(deals.c.contact_id == contacts.c.id).scalar_subquery()
+    query = (
+        select(contacts, organizations.c.name.label("organization_name"), deal_count.label("deal_count"))
+        .select_from(contacts.outerjoin(organizations, contacts.c.organization_id == organizations.c.id))
+        .order_by(contacts.c.first_name, contacts.c.last_name)
+    )
+    if organization_id is not None:
+        query = query.where(contacts.c.organization_id == organization_id)
+    return [_with_names(dict(r)) for r in conn.execute(query).mappings()]
+
+
+def get(conn: Connection, contact_id: int) -> dict[str, Any]:
+    contact = _with_names(get_row(conn, contacts, contact_id, NOT_FOUND))
+    org = None
+    if contact["organization_id"] is not None:
+        org = conn.execute(
+            select(organizations.c.id, organizations.c.name).where(organizations.c.id == contact["organization_id"])
+        ).mappings().first()
+    contact["organization"] = dict(org) if org else None
+    contact["organization_name"] = org["name"] if org else None
+    contact["deals"] = deal_service.list_all(conn, contact_id=contact_id)
+    contact["timeline"] = activity_service.timeline(conn, contact_id=contact_id)
+    return contact
+
+
+def _check(conn: Connection, data: ContactIn) -> None:
+    if data.organization_id is not None and not exists(conn, organizations, data.organization_id):
+        raise FieldError("organization_id", "La organización no existe")
+
+
+def create(conn: Connection, data: ContactIn) -> dict[str, Any]:
+    _check(conn, data)
+    new_id = conn.execute(insert(contacts).values(**data.model_dump(), **stamps())).inserted_primary_key[0]
+    return get(conn, new_id)
+
+
+def update_one(conn: Connection, contact_id: int, data: ContactIn) -> dict[str, Any]:
+    get_row(conn, contacts, contact_id, NOT_FOUND)
+    _check(conn, data)
+    conn.execute(update(contacts).where(contacts.c.id == contact_id).values(**data.model_dump(), **stamps(False)))
+    return get(conn, contact_id)
+
+
+def delete_impact(conn: Connection, contact_id: int) -> dict[str, int]:
+    get_row(conn, contacts, contact_id, NOT_FOUND)
+    deal_ids = list(conn.execute(select(deals.c.id).where(deals.c.contact_id == contact_id)).scalars())
+    return {
+        "contacts": 0,
+        "deals": len(deal_ids),
+        "activities": activity_service.count_linked(conn, [contact_id], deal_ids),
+    }
+
+
+def delete_one(conn: Connection, contact_id: int) -> None:
+    get_row(conn, contacts, contact_id, NOT_FOUND)
+    conn.execute(delete(contacts).where(contacts.c.id == contact_id))
