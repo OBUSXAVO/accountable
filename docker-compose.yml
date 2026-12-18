@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: accountable
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: ${TZ:-America/Mexico_City}
+    volumes:
+      - accountable-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  accountable-data:
