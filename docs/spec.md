@@ -1,0 +1,336 @@
+# Especificación: el MVP de Accountable
+
+Requisitos y diseño del MVP descrito en `docs/intent.md`. La tecnología sale de `docs/TECH_STACK.md` y el aspecto de la skill brand (`.claude/skills/brand/SKILL.md`).
+
+## Dudas
+
+Cada duda lleva una propuesta. Si no se indica otra cosa, el resto de este documento sigue la propuesta.
+
+1. **Skill brand.** **Resuelta:** las directrices de marca se movieron de `docs/BRAND.md` a la skill `.claude/skills/brand/SKILL.md`, que se usa para cualquier trabajo de UI.
+2. **Idioma: la marca dice "inglés de negocios sencillo" y la intención dice interfaz en español.** *Propuesta:* la interfaz va en español, y la regla de tono de la marca se aplica en español: etiquetas cortas, sin jerga y sin signos de exclamación.
+3. **Formato del dinero.** La marca pide mostrar siempre la moneda. *Propuesta:* formato `es-ES` con la moneda delante para que no se confunda con euros: `US$ 12.500` en tablas y tarjetas, y `US$ 1,2 M` / `US$ 85 k` en las cifras grandes del dashboard. Sin céntimos.
+4. **Docker frente a los scripts de npm.** `TECH_STACK.md` define `npm run dev`, `npm test` y `npm run seed` (requieren Node y uv en la máquina), y la intención pide un único comando con Docker como único requisito. *Propuesta:* dos caminos.
+   - **Usuario:** `docker compose up` (envuelto en `scripts/start.sh` y `scripts/start.cmd`) construye y arranca la aplicación. El restablecimiento es `scripts/reset.sh` / `scripts/reset.cmd`.
+   - **Desarrollo:** los scripts de npm de `TECH_STACK.md`, sin Docker. `npm test` no usa Docker.
+5. **"Servir HTML estático en /".** *Propuesta:* en Docker, el backend FastAPI sirve el build de React (`frontend/dist`) en `/` y la API en `/api`. Un solo contenedor, construido con un `Dockerfile` multietapa en la raíz.
+6. **Zona horaria para "hoy".** Los vencimientos, los retrasos y los meses del dashboard dependen de la fecha de hoy. Un contenedor Docker usa UTC por defecto, así que cerca de medianoche "hoy" podría no coincidir con el del usuario. **Resuelta:** `docker-compose.yml` fija `TZ=America/Mexico_City` por defecto, y se puede cambiar con la variable de entorno `TZ` al arrancar. Para las pruebas, la fecha de hoy se fija en el código y no depende de la zona.
+7. **Seis etapas y cinco colores de marca.** *Propuesta:* las cuatro etapas abiertas usan Sea Green, Marigold, Coral y Cerulean, en ese orden. Ganado usa Midnight y Perdido un gris neutro. Raspberry queda reservado para lo retrasado y lo vencido, para que destaque.
+8. **Fecha de cierre real.** La intención habla de "fecha de cierre prevista o real", pero no dice cuándo se fija la real. *Propuesta:* al pasar a Ganado o Perdido, la fecha de cierre se pone automáticamente en hoy, y el usuario puede editarla. Al volver a una etapa abierta, la fecha se conserva tal cual.
+9. **Contacto de un acuerdo de otra organización.** *Propuesta:* el contacto principal de un acuerdo debe pertenecer a la organización del acuerdo. El formulario solo ofrece los contactos de la organización elegida.
+10. **Actividad de un acuerdo cuando cambia su contacto principal.** *Propuesta:* la actividad queda vinculada al contacto que era principal cuando se registró. Si el contacto principal cambia después, las actividades anteriores no se mueven.
+11. **Organización obligatoria.** *Propuesta:* un contacto puede no tener organización (es habitual en los leads). Un acuerdo siempre la tiene.
+12. **Embudo de ventas.** "Cuánto valor llega a cada etapa" necesita saber por qué etapas pasó un acuerdo. *Propuesta:* un acuerdo "llega" a una etapa abierta si está en ella o en una posterior, o si su historial de cambios de etapa muestra que pasó por ella. Un acuerdo perdido cuenta hasta la etapa más avanzada que alcanzó. El embudo cubre los acuerdos creados en los últimos 12 meses.
+
+## 1. Alcance
+
+Lo que describe `docs/intent.md`: cinco secciones (Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline), cuatro tipos de registro (organización, contacto, acuerdo y actividad), datos de ejemplo, un solo usuario y modo claro en escritorio. Lo que queda fuera es la lista "Fuera del MVP" de la intención.
+
+## 2. Arquitectura
+
+```
+navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLite (data/accountable.db)
+```
+
+- **Frontend** (`frontend/`): React, TypeScript y Vite.
+  - React Router para las rutas.
+  - TanStack Query para leer y escribir en la API.
+  - TanStack Table para las tablas (búsqueda, orden).
+  - Recharts para los gráficos.
+  - dnd-kit para el pipeline.
+  - React Hook Form con Zod para los formularios.
+- **Backend** (`backend/`): FastAPI con Pydantic, SQLAlchemy Core sin SQL en crudo y SQLite. `backend/main.py` es la entrada.
+  - Al arrancar crea el esquema y, si la base de datos es nueva, la llena con los datos de ejemplo.
+  - `GET /api/health` devuelve `{"status": "ok"}`.
+- **Volumen de datos:** con hasta unos 500 contactos y 200 acuerdos, las listas se cargan completas y la búsqueda y el orden se hacen en el navegador, sin paginación.
+- **Docker:**
+  - El `Dockerfile` multietapa de la raíz construye el frontend con Node 26 y luego crea una imagen Python 3.12 con uv que sirve la API y el frontend construido.
+  - `docker-compose.yml` define un único servicio `app`. Publica el puerto 8000, guarda la base de datos en un volumen con nombre `accountable-data`, montado en `/app/data`, y fija `TZ=${TZ:-America/Mexico_City}`. El backend calcula "hoy" con esa zona.
+  - La aplicación queda en `http://localhost:8000`.
+- **Scripts** (`scripts/`): versión `.sh` y `.cmd` de cada uno.
+  - `start` hace `docker compose up -d --build` y muestra la URL.
+  - `stop` hace `docker compose down`.
+  - `reset` ejecuta el seed dentro del contenedor, con `docker compose run --rm app uv run python -m backend.seed`.
+- **Desarrollo:** el `package.json` de la raíz tiene `frontend/` como workspace.
+  - `npm run dev` arranca uvicorn con recarga y Vite, que hace de proxy de `/api` hacia el backend.
+  - `npm run seed` restablece los datos.
+  - `npm test` ejecuta todas las pruebas.
+
+## 3. Modelo de datos
+
+Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla tiene `created_at` y `updated_at`.
+
+**organizations**
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| name | texto | obligatorio, máx. 200 |
+| website | texto | opcional, URL válida |
+| industry | texto | opcional, lista fija de sectores (ver Datos de ejemplo) |
+| notes | texto | opcional |
+
+**contacts**
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| first_name, last_name | texto | nombre obligatorio, apellido opcional |
+| email | texto | opcional, email válido |
+| phone | texto | opcional |
+| job_title | texto | opcional |
+| organization_id | FK organizations | opcional, `ON DELETE CASCADE` |
+| status | enum | `lead`, `qualified`, `customer`; por defecto `lead` |
+
+**deals**
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| name | texto | obligatorio |
+| organization_id | FK organizations | obligatorio, `ON DELETE CASCADE` |
+| contact_id | FK contacts | obligatorio, de la misma organización, `ON DELETE CASCADE` |
+| stage | enum | `new`, `qualified`, `proposal`, `negotiation`, `won`, `lost` |
+| value | entero | dólares sin céntimos, ≥ 0 |
+| probability | entero | 0–100 |
+| close_date | fecha | obligatoria; prevista si está abierto, real si está cerrado |
+| position | real | orden dentro de la columna del pipeline |
+
+**activities**
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| type | enum | `note`, `call`, `email`, `stage_change` |
+| contact_id | FK contacts | opcional, `ON DELETE CASCADE` |
+| deal_id | FK deals | opcional, `ON DELETE CASCADE` |
+| description | texto | obligatorio |
+| occurred_at | marca de tiempo | por defecto ahora |
+| follow_up_date | fecha | opcional |
+| done | booleano | por defecto falso; solo tiene sentido con `follow_up_date` |
+| from_stage, to_stage | enum | solo en `stage_change` |
+
+Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA foreign_keys = ON` para que funcione la cascada.
+
+## 4. Reglas de negocio
+
+- **Probabilidad por etapa:** Nuevo 10, Cualificado 25, Propuesta 50, Negociación 75, Ganado 100 y Perdido 0. Un acuerdo nuevo toma la de su etapa.
+  - Cada cambio de etapa, por arrastre o en el formulario, pone la probabilidad de la nueva etapa.
+  - Una probabilidad editada a mano sin cambiar la etapa se guarda tal cual: entero de 0 a 100. Un valor con decimales o fuera de rango se rechaza con el mensaje "La probabilidad debe ser un número entero entre 0 y 100".
+  - Si en un mismo guardado cambian la etapa y la probabilidad, se respeta la probabilidad escrita.
+- **Ingresos esperados** de un acuerdo: `value × probability / 100`.
+- **Acuerdo abierto:** su etapa no es Ganado ni Perdido.
+- **Acuerdo retrasado:** está abierto y su `close_date` es anterior a hoy.
+- **Cambio de etapa:** crea en la misma transacción una actividad `stage_change` vinculada al acuerdo y a su contacto principal, con la descripción "Movido de Propuesta a Negociación". Al pasar a Ganado o Perdido, `close_date` pasa a ser hoy.
+- **Posición en el pipeline:**
+  - Al soltar una tarjeta, el frontend envía la etapa de destino y los IDs de las tarjetas vecinas. El backend calcula `position` como el punto medio entre ellas.
+  - Si el hueco se vuelve demasiado pequeño, renumera la columna.
+  - Un acuerdo nuevo va al final de su columna.
+- **Actividad registrada en un acuerdo:** guarda también `contact_id` = contacto principal del acuerdo en ese momento. Una actividad registrada en un contacto solo tiene `contact_id`.
+- **Seguimientos:** una actividad con `follow_up_date` y `done = false` es una tarea.
+  - Vencida si la fecha es anterior a hoy.
+  - Próxima si cae entre hoy y dentro de 7 días.
+  - Al marcarla como hecha desaparece del dashboard.
+- **Eliminar:**
+  - Una organización elimina sus contactos, sus acuerdos y las actividades de todos ellos.
+  - Un contacto elimina los acuerdos de los que es contacto principal y las actividades del contacto y de esos acuerdos.
+  - Un acuerdo elimina sus actividades.
+  - Antes de confirmar, `GET /api/<tipo>/<id>/delete-impact` devuelve los recuentos que muestra el aviso.
+- **Líneas de tiempo:** las actividades del registro, de la más reciente a la más antigua por `occurred_at`. La de un contacto incluye las de los acuerdos registradas con ese contacto.
+
+## 5. API
+
+Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaje en español por campo. Un registro inexistente devuelve 404.
+
+| Método y ruta | Uso |
+|---|---|
+| `GET /api/health` | comprobación |
+| `GET/POST /api/organizations` | listar con recuentos de contactos y acuerdos / crear |
+| `GET/PUT/DELETE /api/organizations/{id}` | detalle con contactos y acuerdos / editar / eliminar |
+| `GET/POST /api/contacts` | listar con nombre de la organización / crear |
+| `GET/PUT/DELETE /api/contacts/{id}` | detalle con organización, acuerdos y línea de tiempo |
+| `GET/POST /api/deals` | listar con organización, contacto, ingresos esperados y si está retrasado / crear |
+| `GET/PUT/DELETE /api/deals/{id}` | detalle con línea de tiempo |
+| `POST /api/deals/{id}/move` | `{stage, before_id, after_id}`: cambia etapa y posición |
+| `GET /api/pipeline` | acuerdos abiertos y los cerrados en los últimos 30 días, por columna y en orden |
+| `POST /api/activities`, `PUT/DELETE /api/activities/{id}` | registrar, editar (incluido marcar como hecha) y eliminar |
+| `GET /api/{organizations,contacts,deals}/{id}/delete-impact` | recuentos para el aviso de eliminación |
+| `GET /api/dashboard` | todas las cifras del dashboard en una llamada |
+
+Los totales del tablero y de cada columna se calculan en el frontend a partir de `/api/pipeline`, para que cambien en cuanto se suelta una tarjeta. La llamada a `move` se hace con actualización optimista: si falla, la tarjeta vuelve a su sitio y aparece un aviso.
+
+## 6. Pantallas
+
+### Mockup elegido
+
+Se eligió el **mockup B, Lienzo abierto** (`docs/mockups/mockup-b-lienzo.html` y su captura `.png`). Los mockups A (Panel clásico) y C (Control denso) se descartan. La aplicación debe parecerse al mockup B. Las secciones de abajo describen cómo hacerlo.
+
+Rasgos del mockup B que hay que conservar:
+
+- Sin barra lateral. La navegación va en una barra superior blanca y redondeada que flota sobre el fondo de página.
+- El dashboard empieza con un panel grande: a la izquierda los ingresos esperados en grande, una frase de resumen en Instrument Serif y cuatro cifras pequeñas; a la derecha el gráfico de ingresos ganados por mes, a lo ancho.
+- El embudo ocupa todo el ancho, con un bloque de color por etapa cuya altura depende del valor.
+- Las columnas del pipeline van teñidas con el color de su etapa, y las tarjetas son blancas.
+
+El cuadro "Buscar acuerdos, contactos…" de la barra superior del mockup no entra en el MVP, porque la intención solo pide búsqueda dentro de cada tabla. Su sitio queda libre para una búsqueda global más adelante.
+
+### Estructura común
+
+- **Barra superior** blanca, con esquinas redondeadas y sin contorno, separada de los bordes de la página:
+  - A la izquierda, el logotipo con la palabra "Accountable".
+  - Pestañas de texto: Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline. La pestaña activa es una pastilla Midnight con texto blanco.
+- **Contenido** sobre el fondo de página `#F0F4F5`, debajo de la barra, con el título de la página y la acción principal a la derecha (por ejemplo "Nuevo acuerdo", botón Sea Green con texto Midnight).
+- **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id` y `/pipeline`. Recargar en cualquier ruta funciona.
+- **Ancho:** pensado para pantallas de 1280 px o más. Funciona desde 1024 px.
+
+### Dashboard (`/`)
+
+De arriba abajo:
+
+- **Panel principal**, a todo el ancho:
+  - **Izquierda:** "Ingresos esperados del pipeline" en grande y, debajo, "De US$ X en N acuerdos abiertos".
+  - Debajo, una frase de resumen en Instrument Serif, generada a partir de los datos (por ejemplo "Diciembre lleva US$ 37.000 ganados. Dos acuerdos en negociación cierran antes de fin de mes.").
+  - Debajo, cuatro cifras pequeñas: Ganado este mes, Tasa de éxito de 12 meses (ganados entre ganados más perdidos), Seguimientos vencidos y Acuerdos retrasados. Las dos últimas van en Raspberry cuando son mayores que cero.
+  - **Derecha:** gráfico de líneas "Ingresos ganados por mes", con el valor ganado por mes durante 12 meses, en Cerulean con área suave.
+- **Embudo de ventas**, a todo el ancho:
+  - Un bloque por etapa, de Nuevo a Ganado, en el color de la etapa y con altura proporcional al valor.
+  - Cada bloque muestra el nombre de la etapa, el valor y el número de acuerdos.
+  - Debajo de cada bloque va el porcentaje de paso desde la etapa anterior.
+- **Fila de tres paneles:**
+  - **Acuerdos cerrados por mes:** gráfico de barras con ganados (Sea Green) y perdidos (Coral) durante 12 meses.
+  - **Seguimientos:**
+    - Primero los vencidos, con "Vencido dd/mm" en Raspberry, y luego los próximos 7 días.
+    - Cada fila lleva una casilla para marcarla como hecha, la descripción, el contacto o acuerdo enlazado y la fecha.
+  - **Actividad reciente:** las últimas 10 actividades, incluidos los cambios de etapa, con icono por tipo y fecha relativa ("hace 2 días").
+- Las cifras del dashboard se vuelven a pedir después de cualquier cambio.
+
+### Tablas (Organizaciones, Contactos y Acuerdos)
+
+- Cada tabla va en un panel blanco con:
+  - Un cuadro de búsqueda que filtra por todas las columnas de texto.
+  - Encabezados que ordenan al hacer clic (ascendente, descendente), con una flecha que lo indica.
+  - Un botón "Nuevo …".
+  - En cada fila, iconos de editar y eliminar.
+- Al hacer clic en una fila se abre el detalle.
+- Los números van en JetBrains Mono, alineados a la derecha.
+- Si no hay resultados, la tabla dice "No hay resultados para «texto»".
+- **Columnas de Organizaciones:** nombre, sector, sitio web, contactos y acuerdos abiertos.
+- **Columnas de Contactos:** nombre, cargo, organización, email, teléfono y estado (chip).
+  - Encima de la tabla, un filtro segmentado: Todos · Leads · Cualificados · Clientes, con su recuento.
+- **Columnas de Acuerdos:** nombre, organización, contacto, etapa (chip del color de la etapa), valor, probabilidad, ingresos esperados y fecha de cierre.
+  - Un acuerdo retrasado muestra la fecha en Raspberry con la etiqueta "Retrasado".
+
+### Detalle
+
+Dos columnas.
+
+- **Izquierda:** los datos del registro en un panel, con botones Editar y Eliminar. Debajo, los registros vinculados:
+  - Organización: sus contactos y sus acuerdos.
+  - Contacto: su organización y sus acuerdos.
+  - Acuerdo: su organización y su contacto.
+- **Derecha:** en contactos y acuerdos, la línea de tiempo. Arriba de ella, un formulario corto "Registrar actividad" con:
+  - Tipo: nota, llamada o email.
+  - Descripción.
+  - Fecha, por defecto hoy.
+  - Fecha de seguimiento opcional.
+- **Entradas de la línea de tiempo:** cada una lleva icono, tipo, fecha y descripción. Si tiene seguimiento, muestra la fecha y una casilla "Hecho". Se puede editar y eliminar desde un menú de la entrada. Los cambios de etapa se muestran como entrada de sistema, sin editar.
+- **Detalle de acuerdo:** valor, ingresos esperados, probabilidad y etapa destacados arriba. Si está retrasado, la etiqueta "Retrasado".
+
+### Pipeline (`/pipeline`)
+
+- **Cabecera:** el título "Pipeline", el valor total abierto, los ingresos esperados abiertos, el número de acuerdos retrasados (en Raspberry) y, a la derecha, el botón "Nuevo acuerdo".
+- **Barra de proporción:** debajo de la cabecera, un segmento por etapa abierta en su color y con un ancho proporcional a su valor abierto. Cambia al mover tarjetas.
+- **Columnas:** seis. Las cuatro abiertas son más anchas que Ganado y Perdido.
+  - Cada columna tiene un fondo teñido con el color de su etapa (alrededor del 20 % de opacidad; 12 % en Ganado y Perdido).
+  - La cabecera de la columna muestra el nombre, el número de acuerdos, el valor total y los ingresos esperados.
+  - Ganado y Perdido indican "Últimos 30 días", con tarjetas más compactas y sin "Añadir acuerdo".
+- **Tarjeta:** blanca, con el nombre del acuerdo, la organización y el contacto, el valor y la fecha de cierre.
+  - Si está retrasado, la fecha se sustituye por un chip Raspberry "Retrasado dd/mm". No se usa un borde en un solo lado.
+  - Mientras se arrastra, la tarjeta se eleva con una sombra y un leve giro. El hueco donde caerá se muestra como un bloque blanco semitransparente.
+  - Al hacer clic se abre el detalle.
+- **Arrastre** con dnd-kit:
+  - Se puede soltar en cualquier punto de cualquier columna, con un hueco que indica dónde caerá.
+  - Funciona también con teclado (sensor de teclado de dnd-kit).
+  - Los totales se recalculan al soltar.
+- **"+ Añadir acuerdo"**, un botón blanco semitransparente al pie de cada columna abierta, abre el formulario de acuerdo con esa etapa ya fijada.
+
+### Formularios y confirmaciones
+
+- **Formularios:** se abren en un diálogo modal.
+  - Validan antes de enviar y muestran el error debajo del campo.
+  - El botón principal dice "Guardar" y el secundario "Cancelar".
+  - En el formulario de acuerdo, al elegir organización se filtran los contactos. La probabilidad se rellena al elegir la etapa.
+- **Eliminar:** abre un diálogo "¿Eliminar «nombre»?" con los recuentos de lo que se eliminará en cascada, por ejemplo "También se eliminarán 3 contactos, 2 acuerdos y 14 actividades". El botón "Eliminar" va en Raspberry.
+- **Avisos breves** (toast) abajo a la derecha tras guardar o eliminar, por ejemplo "Acuerdo guardado".
+
+## 7. Diseño visual
+
+- **Tipografía:**
+  - Instrument Sans para títulos y texto.
+  - Instrument Serif para un único acento: el saludo o eslogan del dashboard.
+  - JetBrains Mono para cifras, importes, fechas en tablas e IDs.
+  - Las fuentes se sirven desde el propio proyecto (paquetes `@fontsource`), no desde Google Fonts en tiempo de ejecución, para que funcione sin internet.
+- **Colores:** los de la marca.
+  - Midnight `#073B4C` para el texto.
+  - Sea Green `#06D6A0` como primario: botón principal con texto Midnight y estado activo.
+  - Marigold `#FFC145` y Coral `#F78C6B` como secundarios en gráficos y etapas.
+  - Cerulean `#118AB2` para información y enlaces.
+  - Raspberry `#EF476F` solo para retrasos, vencidos y eliminar.
+  - Sea Green y Marigold se oscurecen cuando se usan en texto pequeño sobre fondo claro.
+- **Superficies:**
+  - Fondo de página `#F0F4F5`.
+  - Paneles blancos con esquinas redondeadas de 18 px, y tarjetas del pipeline de 12 px. Sin contorno y sin sombra, salvo la tarjeta que se está arrastrando (como en el mockup B).
+  - Sin bordes en un solo lado, sin línea en la parte superior de la página y con degradados solo, como mucho, en el área bajo la línea del gráfico.
+- **Chips de estado del contacto:** Lead en Marigold, Cualificado en Cerulean y Cliente en Sea Green.
+- **Tono:** español de negocios sencillo. Etiquetas cortas, sin jerga y sin signos de exclamación.
+- **Formatos:** fechas `dd/mm/aaaa`. Dinero `US$ 12.500`, abreviado en el dashboard. Porcentajes `75 %`.
+- **Accesibilidad:** contraste AA para el texto, foco visible, y diálogos y arrastre usables con teclado.
+
+## 8. Datos de ejemplo
+
+`backend/seed.py` crea los datos con fechas relativas a hoy, para que siempre se vean actuales. Usa una semilla aleatoria fija, de modo que cada restablecimiento da lo mismo.
+
+- **12 organizaciones** de sectores variados: Software, Manufactura, Salud, Retail, Logística, Finanzas, Educación y Energía.
+- **40 contactos:** unos 15 leads, 12 cualificados y 13 clientes, varios sin organización entre los leads.
+- **35 acuerdos:**
+  - Todas las etapas abiertas con varias tarjetas.
+  - Unos 12 ganados y 6 perdidos repartidos en los últimos 12 meses, con al menos 2 de cada en los últimos 30 días.
+  - Varios con cierre previsto en los próximos 3 meses y 4 retrasados.
+  - Valores entre US$ 2.000 y US$ 120.000.
+- **Unas 90 actividades** de los tres tipos, con un historial de cambios de etapa coherente con la etapa actual de cada acuerdo, para que el embudo tenga sentido. Hay 5 seguimientos vencidos, 5 en los próximos 7 días y algunos ya hechos.
+
+## 9. Pruebas
+
+- **Backend (pytest):**
+  - Probabilidad por etapa y probabilidad manual.
+  - Validación 0–100.
+  - Entrada automática al cambiar de etapa.
+  - `close_date` al cerrar.
+  - Cálculo de posición.
+  - Cascadas y `delete-impact`.
+  - Cifras del dashboard sobre datos conocidos.
+  - Retrasado, vencido y próximo con una fecha de hoy fijada.
+  - El seed llena una base nueva.
+- **Frontend (Vitest):**
+  - Formato de dinero y fechas.
+  - Totales de columnas del pipeline.
+  - Validación de formularios.
+  - Búsqueda y orden en tablas.
+- **End-to-end (Playwright con Chrome):**
+  - Llegar al dashboard con datos.
+  - CRUD en las tres tablas, con persistencia tras recargar.
+  - Filtro de contactos.
+  - Arrastrar entre columnas y dentro de una columna, comprobando la posición tras recargar, los totales y la probabilidad en la tabla de acuerdos.
+  - Añadir un acuerdo desde una columna.
+  - Registrar actividad con seguimiento y verla en el dashboard, y marcarla como hecha.
+  - Eliminar con el aviso de cascada.
+  - Sin errores en la consola.
+- Las pruebas usan su propia base de datos en un directorio temporal, nunca `data/accountable.db`.
+
+## 10. Criterios de éxito
+
+| Criterio de `intent.md` | Dónde se cumple |
+|---|---|
+| 1. Arrancar con un comando y ver datos | §2 Docker y scripts, §8 |
+| 2. CRUD, búsqueda, orden, persistencia, restablecer | §3, §5, §6 Tablas, §2 `reset` |
+| 3. Filtro de contactos y vínculos en el detalle | §6 Tablas y Detalle |
+| 4. Pipeline: etapa, probabilidad, posición, totales, retrasos | §4, §6 Pipeline |
+| 5. Líneas de tiempo y seguimientos | §4, §6 Detalle y Dashboard |
+| 6. Cifras del dashboard correctas | §5 `/api/dashboard`, §9 |
+| 7. Pulido y fiel a la marca | §7 |
+| 8. Recorrido completo en un navegador real | §9 y una revisión manual antes de cerrar |
