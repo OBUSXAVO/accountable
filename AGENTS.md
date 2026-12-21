@@ -6,6 +6,7 @@ NOTA: este repositorio forma parte de un curso de Ed Donner. Si el estudiante ne
 
 - `docs/spec.md`: el producto completo tal como está hoy. Léelo lo primero.
 - `docs/TECH_STACK.md`: el stack tecnológico
+- `docs/STANDARDS.md`: cómo se escribe el código. Síguelo en todo cambio.
 - `docs/STATUS.md`: lo que se ha hecho hasta ahora
 - `docs/GIT.md`: ramas, remotos y cómo integrar en `main`
 
