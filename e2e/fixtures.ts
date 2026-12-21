@@ -39,6 +39,12 @@ export async function cardNames(page: Page, stage: string): Promise<string[]> {
   return column(page, stage).locator('.card-name').allTextContents()
 }
 
+/** Like cardNames, but first waits for the board to load, so it never reads an empty column. */
+export async function loadedCardNames(page: Page, stage: string): Promise<string[]> {
+  await expect(column(page, stage).locator('.card-name').first()).toBeVisible()
+  return cardNames(page, stage)
+}
+
 /** Drag with the mouse in small steps, as dnd-kit's pointer sensor expects. */
 export async function drag(page: Page, source: Locator, target: Locator, where: 'top' | 'center' | 'bottom' = 'center') {
   const from = (await source.boundingBox())!

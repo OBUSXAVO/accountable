@@ -1,0 +1,19 @@
+# Política de revisión
+
+Cada cambio se somete a una revisión conforme a esta política antes de su integración. El revisor comunica sus hallazgos, pero no modifica el código.
+
+## Aspectos a revisar
+
+Se debe realizar una revisión específica para cada uno de los siguientes puntos:
+
+- **Errores (Bugs):** el código cumple su función, incluso ante situaciones imprevistas o fallos.
+- **Seguridad:** no se exponen secretos ni datos personales, y se garantiza que nadie pueda realizar acciones no autorizadas.
+- **Conformidad con `spec.md` y `plan.md`:** el cambio se ajusta a lo estipulado en dichos documentos, sin omisiones ni elementos adicionales.
+
+## Hallazgos importantes
+
+Cualquier hallazgo clasificado como importante debe corregirse antes de integrar el cambio. Se considera importante si el cambio altera un comportamiento que debería funcionar correctamente, provoca una fuga de datos o infringe alguna regla establecida en `AGENTS.md`.
+
+## Observaciones menores (Nits)
+
+Una observación menor (nit) hace referencia a detalles de menor relevancia —como el estilo o la nomenclatura— que no impiden la integración del cambio. Se permite incluir un máximo de cinco observaciones de este tipo por revisión.

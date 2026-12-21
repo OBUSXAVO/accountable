@@ -71,17 +71,3 @@ def test_deleting_a_deal_removes_its_activities(client, make):
     before = counts()
     client.delete(f"/api/deals/{d1['id']}")
     assert before["activities"] - counts()["activities"] == 2
-
-
-def test_impact_counts_deals_of_a_contact_that_moved_organization(client, make):
-    acme = make.org("Acme")
-    other = make.org("Otra")
-    ana = make.contact("Ana", organization_id=acme["id"])
-    make.deal(org=acme, contact=ana)
-    client.put(f"/api/contacts/{ana['id']}", json={"first_name": "Ana", "organization_id": other["id"]})
-
-    impact = client.get(f"/api/organizations/{other['id']}/delete-impact").json()
-    before = counts()
-    client.delete(f"/api/organizations/{other['id']}")
-    after = counts()
-    assert impact["deals"] == before["deals"] - after["deals"] == 1

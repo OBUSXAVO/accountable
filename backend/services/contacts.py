@@ -57,8 +57,20 @@ def create(conn: Connection, data: ContactIn) -> dict[str, Any]:
 
 
 def update_one(conn: Connection, contact_id: int, data: ContactIn) -> dict[str, Any]:
-    get_row(conn, contacts, contact_id, NOT_FOUND)
+    old = get_row(conn, contacts, contact_id, NOT_FOUND)
     _check(conn, data)
+    if data.organization_id != old["organization_id"]:
+        # The main contact of a deal must belong to the deal's organization.
+        owned = conn.execute(
+            select(func.count()).select_from(deals).where(deals.c.contact_id == contact_id)
+        ).scalar()
+        if owned:
+            noun = "acuerdo" if owned == 1 else "acuerdos"
+            target = "ese acuerdo" if owned == 1 else "esos acuerdos"
+            raise FieldError(
+                "organization_id",
+                f"Es el contacto principal de {owned} {noun} de su organización. Cambia antes el contacto de {target}",
+            )
     conn.execute(update(contacts).where(contacts.c.id == contact_id).values(**data.model_dump(), **stamps(False)))
     return get(conn, contact_id)
 

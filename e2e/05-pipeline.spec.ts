@@ -1,4 +1,4 @@
-import { amount, card, cardNames, column, drag, expect, row, test } from './fixtures'
+import { amount, card, cardNames, column, loadedCardNames, drag, expect, row, test } from './fixtures'
 
 test('dragging a card to another column changes stage, probability and totals', async ({ page }) => {
   await page.goto('/pipeline')
@@ -31,7 +31,7 @@ test('dragging a card to another column changes stage, probability and totals', 
 
 test('dragging a card within its column keeps it where it was dropped', async ({ page }) => {
   await page.goto('/pipeline')
-  const before = await cardNames(page, 'qualified')
+  const before = await loadedCardNames(page, 'qualified')
   const last = before[before.length - 1]
   await drag(page, card(page, last), card(page, before[0]), 'top')
   await expect.poll(() => cardNames(page, 'qualified')).toEqual([last, ...before.slice(0, -1)])
@@ -76,7 +76,7 @@ test('winning a deal updates the dashboard', async ({ page }) => {
 
 test('a card can be moved with the keyboard only', async ({ page }) => {
   await page.goto('/pipeline')
-  const name = (await cardNames(page, 'new'))[0]
+  const name = (await loadedCardNames(page, 'new'))[0]
   await card(page, name).focus()
   await page.keyboard.press('Space')
   await page.waitForTimeout(200)

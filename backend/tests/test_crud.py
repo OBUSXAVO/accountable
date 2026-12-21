@@ -101,3 +101,21 @@ def test_ids_of_deleted_records_are_not_reused(client, make):
     first = make.org("Uno")
     client.delete(f"/api/organizations/{first['id']}")
     assert make.org("Dos")["id"] > first["id"]
+
+
+def test_main_contact_of_a_deal_cannot_leave_its_organization(client, make):
+    acme = make.org("Acme")
+    other = make.org("Otra")
+    ana = make.contact("Ana", organization_id=acme["id"])
+    make.deal(org=acme, contact=ana)
+    message = "Es el contacto principal de 1 acuerdo de su organización. Cambia antes el contacto de ese acuerdo"
+
+    for organization_id in (other["id"], None):
+        response = client.put(f"/api/contacts/{ana['id']}", json={"first_name": "Ana", "organization_id": organization_id})
+        assert response.status_code == 422
+        assert response.json()["detail"] == [{"field": "organization_id", "message": message}]
+    assert client.get(f"/api/contacts/{ana['id']}").json()["organization_id"] == acme["id"]
+
+    # Other edits that keep the organization still work.
+    body = {"first_name": "Ana", "organization_id": acme["id"], "status": "customer"}
+    assert client.put(f"/api/contacts/{ana['id']}", json=body).json()["status"] == "customer"
