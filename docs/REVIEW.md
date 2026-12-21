@@ -16,4 +16,4 @@ Cualquier hallazgo clasificado como importante debe corregirse antes de integrar
 
 ## Observaciones menores (Nits)
 
-Una observación menor (nit) hace referencia a detalles de menor relevancia —como el estilo o la nomenclatura— que no impiden la integración del cambio. Se permite incluir un máximo de cinco observaciones de este tipo por revisión.
+Una observación menor (nit) hace referencia a detalles de menor relevancia, como el estilo o la nomenclatura, que no impiden la integración del cambio. Se permite incluir un máximo de cinco observaciones de este tipo por revisión.
