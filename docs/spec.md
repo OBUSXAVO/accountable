@@ -10,23 +10,26 @@ Una pequeña empresa lleva el control de sus clientes y ventas en hojas de cálc
 
 ### Qué es
 
-Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá hasta convertirse en un Business OS completo, incluido un ERP. Hoy es un CRM de ventas para una sola persona, un comercial que lo usa a diario en su propio ordenador. No hay otros sistemas implicados.
+Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá hasta convertirse en un Business OS completo, incluido un ERP. Hoy es un CRM de ventas para un equipo pequeño, que comparte por la web las mismas organizaciones, contactos y acuerdos. Los datos y el inicio de sesión están en Supabase.
 
 - **Cinco secciones:** Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline.
 - **Cuatro tipos de registro:** organización, contacto, acuerdo y actividad.
+- **Inicio de sesión** con email y contraseña, y en cada registro y actividad, quién lo añadió.
+- **Búsqueda global** en la barra superior.
 - **Datos de ejemplo** realistas desde el primer arranque, para que todas las pantallas se vean vivas.
 - **Interfaz en español** (menús, botones, etiquetas y mensajes), en modo claro y pensada para portátil o escritorio.
 
 ### Restricciones
 
-- Se ejecuta en local con Docker como único requisito, con un único comando en Mac, Linux y Windows. La primera construcción necesita internet; después la aplicación funciona sin conexión.
-- Solo es accesible desde la máquina en la que se ejecuta, porque no tiene inicio de sesión.
+- Se usa por la web, desplegada en Render, o en local con Docker y un único comando en Mac, Linux y Windows. En los dos casos necesita internet para llegar a Supabase.
+- En local solo es accesible desde la máquina en la que se ejecuta.
 - Funciona con fluidez (búsqueda, orden y pipeline sin esperas) con hasta unos 500 contactos y 200 acuerdos, sin paginación.
-- Todos los cambios se conservan tras refrescar el navegador y tras reiniciar la aplicación. Un comando restablece los datos de ejemplo.
+- Todos los cambios se conservan tras refrescar el navegador y tras reiniciar la aplicación. Un comando restablece los datos de ejemplo, con confirmación, porque borra los de todo el equipo.
 
 ### Lo que no hace
 
-- Inicio de sesión, cuentas de usuario o varios usuarios, ni registro de quién hizo qué.
+- Página de registro, inicio de sesión con Google, enlaces mágicos o restablecer la contraseña. Los usuarios se crean en el panel de Supabase.
+- Roles y permisos: quien inicia sesión puede hacerlo todo.
 - Modo oscuro o diseño para móviles.
 - Funciones de IA.
 - Integraciones con email, calendario o teléfono.
@@ -35,12 +38,13 @@ Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá
 - Etiquetas o campos personalizados.
 - Cambiar las etapas del pipeline.
 - Importar o exportar datos.
-- Búsqueda global: la búsqueda es dentro de cada tabla.
 
 ## 2. Arquitectura
 
 ```
-navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLite (data/accountable.db)
+navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  Postgres (Supabase)
+     |                                    |
+     +-- iniciar sesión --> Supabase Auth <-- claves públicas para verificar el token
 ```
 
 - **Frontend** (`frontend/`): React, TypeScript y Vite.
@@ -50,27 +54,41 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLit
   - Recharts para los gráficos.
   - dnd-kit para el pipeline.
   - React Hook Form con Zod para los formularios.
-- **Backend** (`backend/`): FastAPI con Pydantic, SQLAlchemy Core sin SQL en crudo y SQLite. `backend/main.py` es la entrada.
-  - Al arrancar crea el esquema y, si la base de datos es nueva, la llena con los datos de ejemplo.
+  - supabase-js solo para la sesión. Los datos siempre se piden a la API propia.
+- **Backend** (`backend/`): FastAPI con Pydantic y SQLAlchemy Core sin SQL en crudo, sobre Postgres. Las pruebas usan SQLite. `backend/main.py` es la entrada.
+  - Al arrancar ejecuta las migraciones de Alembic (`backend/migrations/`) y, si la base de datos es nueva, la llena con los datos de ejemplo.
   - `GET /api/health` devuelve `{"status": "ok"}`.
 - **Volumen de datos:** con hasta unos 500 contactos y 200 acuerdos, las listas se cargan completas y la búsqueda y el orden se hacen en el navegador, sin paginación.
 - **Docker:**
   - El `Dockerfile` multietapa de la raíz construye el frontend con Node 26 y luego crea una imagen Python 3.12 con uv que sirve la API y el frontend construido.
-  - `docker-compose.yml` define un único servicio `app`. Publica el puerto 8000 solo en `127.0.0.1`, guarda la base de datos en un volumen con nombre `accountable-data`, montado en `/app/data`, y fija `TZ=${TZ:-America/Mexico_City}`. El backend calcula "hoy" con esa zona.
+  - `docker-compose.yml` define un único servicio `app`. Publica el puerto 8000 solo en `127.0.0.1`, lee la configuración de `.env` y fija `TZ=${TZ:-America/Mexico_City}`. El backend calcula "hoy" con esa zona.
   - La aplicación queda en `http://localhost:8000`. Docker es el camino del usuario; el de desarrollo son los scripts de npm, sin Docker.
 - **Scripts** (`scripts/`): versión `.sh` y `.cmd` de cada uno.
   - `start` hace `docker compose up -d --build` y muestra la URL.
   - `stop` hace `docker compose down`.
-  - `reset` ejecuta el seed dentro del contenedor, con `docker compose run --rm app uv run python -m backend.seed`.
+  - `reset` ejecuta el seed dentro del contenedor. Dice en qué base va a borrar los datos y exige escribir `si`. Sin terminal, exige `--yes`.
+- **Configuración:** `DATABASE_URL`, `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, en variables de entorno. En local salen de `.env` (ver `.env.example`), que solo cargan `npm run dev`, `npm run seed` y Docker. En Render se escriben en su panel.
+- **Render:** `render.yaml` define un único servicio web gratuito con la misma imagen de Docker. El plan gratuito se duerme tras 15 minutos sin uso y tarda alrededor de un minuto en despertar.
 - **Desarrollo:** el `package.json` de la raíz tiene `frontend/` como workspace.
   - `npm run dev` arranca uvicorn con recarga y Vite, que hace de proxy de `/api` hacia el backend.
-  - `npm run seed` restablece los datos.
+  - `npm run seed` restablece los datos, con la misma confirmación.
+  - `npm run dev:fake` sirve la aplicación construida en el puerto 8100 con SQLite y un inicio de sesión falso, para revisar la interfaz sin Supabase.
   - `npm test` ejecuta las tres suites de pruebas (ver §9), aunque falle una, y muestra un resumen.
   - `npm run check` ejecuta además Prettier, ESLint, ruff, la complejidad máxima de 15 por función, los tipos (tsc y ty) y gitleaks. `npm run check:quick` deja fuera las pruebas end-to-end y `npm run format` corrige el formato.
 
 ## 3. Modelo de datos
 
-Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla tiene `created_at` y `updated_at`.
+Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla de registros tiene `created_at`, `updated_at`, `created_by` y `updated_by`. Los dos últimos apuntan a `users` y están vacíos en los datos de ejemplo.
+
+**users**: quienes han añadido o cambiado algo. Se actualiza sola cada vez que alguien guarda.
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| id | texto | el id del usuario en Supabase Auth |
+| email | texto | obligatorio |
+| name | texto | el `full_name` de Supabase o, si no tiene, el email |
+
+En Postgres todas las tablas tienen RLS sin políticas, para que la clave pública no dé acceso a ellas por la API de Supabase.
 
 **organizations**
 
@@ -149,13 +167,20 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 - **Hoy:** el backend calcula la fecha de hoy con la zona horaria `TZ`. El frontend la pide a `GET /api/today` y nunca usa el reloj del navegador.
 - **Líneas de tiempo:** las actividades del registro, de la más reciente a la más antigua por `occurred_at`. La de un contacto incluye las de los acuerdos registradas con ese contacto.
 
+- **Sesión:** la API exige un token de Supabase Auth en todas las rutas salvo `/api/health` y `/api/config`. Comprueba la firma (ES256), el emisor, la audiencia y la caducidad, y saca de él quién es el usuario; nunca de otra parte de la petición. Sin un token válido responde 401, y si Supabase no contesta, 503.
+- **Autoría:** crear un registro guarda quién lo hizo en `created_by` y `updated_by`; editarlo o moverlo en el pipeline cambia solo `updated_by`. El cambio de etapa automático lleva el autor de quien movió el acuerdo.
+- **Búsqueda global:** encuentra organizaciones, contactos (por nombre completo) y acuerdos por una parte del nombre, sin distinguir mayúsculas ni acentos. Como mucho 5 de cada tipo, primero los que empiezan por el texto.
+
 ## 5. API
 
 Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaje en español por campo. Un registro inexistente devuelve 404.
 
 | Método y ruta | Uso |
 |---|---|
-| `GET /api/health` | comprobación |
+| `GET /api/health` | comprobación, sin sesión |
+| `GET /api/config` | URL y clave pública de Supabase para el navegador, sin sesión |
+| `GET /api/me` | id, email y nombre del usuario |
+| `GET /api/search?q=` | búsqueda global, agrupada por tipo |
 | `GET /api/today` | la fecha de hoy del servidor |
 | `GET/POST /api/organizations` | listar con recuentos de contactos y acuerdos / crear |
 | `GET/PUT/DELETE /api/organizations/{id}` | detalle con contactos y acuerdos / editar / eliminar |
@@ -184,16 +209,24 @@ Rasgos del mockup B que hay que conservar:
 - El embudo ocupa todo el ancho, con un bloque de color por etapa cuya altura depende del valor.
 - Las columnas del pipeline van teñidas con el color de su etapa, y las tarjetas son blancas.
 
-El cuadro "Buscar acuerdos, contactos…" de la barra superior del mockup no existe en la aplicación, porque la búsqueda es dentro de cada tabla. Su sitio queda libre para una búsqueda global.
+El cuadro de búsqueda de la barra superior del mockup es la búsqueda global.
 
 ### Estructura común
 
 - **Barra superior** blanca, con esquinas redondeadas y sin contorno, separada de los bordes de la página:
   - A la izquierda, el logotipo con la palabra "Accountable".
   - Pestañas de texto: Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline. La pestaña activa es una pastilla Midnight con texto blanco.
+  - A la derecha, el buscador "Buscar en todo". Los resultados salen debajo, agrupados por tipo, y se eligen con el ratón o con flechas y Enter; Escape los cierra.
+  - Al final, un círculo Sea Green con las iniciales del usuario. Abre un menú con su nombre, su email y "Cerrar sesión".
 - **Contenido** sobre el fondo de página `#F0F4F5`, debajo de la barra, con el título de la página y la acción principal a la derecha (por ejemplo "Nuevo acuerdo", botón Sea Green con texto Midnight).
 - **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id` y `/pipeline`. Recargar en cualquier ruta funciona.
 - **Ancho:** pensado para pantallas de 1280 px o más. Funciona desde 1024 px.
+
+### Inicio de sesión
+
+- Sin sesión, cualquier dirección muestra un panel centrado con el logotipo, "Inicia sesión", email, contraseña y el botón "Entrar". Al entrar se abre la página pedida.
+- Los errores se explican en español, por ejemplo "El email o la contraseña no son correctos.".
+- La sesión se conserva al recargar. Si caduca, vuelve esta pantalla con un aviso. Cerrar sesión solo afecta a este navegador.
 
 ### Dashboard (`/`)
 
@@ -240,12 +273,13 @@ Dos columnas.
   - Organización: sus contactos y sus acuerdos.
   - Contacto: su organización y sus acuerdos.
   - Acuerdo: su organización y su contacto.
+  - Los datos incluyen "Añadido por", con nombre y fecha, y "Último cambio" si alguien lo ha guardado. Los datos de ejemplo dicen "Datos de ejemplo".
 - **Derecha:** en contactos y acuerdos, la línea de tiempo. Arriba de ella, un formulario corto "Registrar actividad" con:
   - Tipo: nota, llamada o email.
   - Descripción.
   - Fecha, por defecto hoy.
   - Fecha de seguimiento opcional.
-- **Entradas de la línea de tiempo:** cada una lleva icono, tipo, fecha y descripción. Si tiene seguimiento, muestra la fecha y una casilla "Hecho". Se puede editar y eliminar desde un menú de la entrada. Los cambios de etapa se muestran como entrada de sistema, sin editar.
+- **Entradas de la línea de tiempo:** cada una lleva icono, tipo, fecha, quién la añadió y descripción. Si tiene seguimiento, muestra la fecha y una casilla "Hecho". Se puede editar y eliminar desde un menú de la entrada. Los cambios de etapa se muestran como entrada de sistema, sin editar.
 - **Detalle de acuerdo:** valor, ingresos esperados, probabilidad y etapa destacados arriba. Si está retrasado, la etiqueta "Retrasado".
 
 ### Pipeline (`/pipeline`)
@@ -282,7 +316,7 @@ Dos columnas.
   - Instrument Sans para títulos y texto.
   - Instrument Serif para un único acento: el saludo o eslogan del dashboard.
   - JetBrains Mono para cifras, importes, fechas en tablas e IDs.
-  - Las fuentes se sirven desde el propio proyecto (paquetes `@fontsource`), no desde Google Fonts en tiempo de ejecución, para que funcione sin internet.
+  - Las fuentes se sirven desde el propio proyecto (paquetes `@fontsource`), no desde Google Fonts en tiempo de ejecución, para no depender de otro servicio.
 - **Colores:** los de la marca.
   - Midnight `#073B4C` para el texto.
   - Sea Green `#06D6A0` como primario: botón principal con texto Midnight y estado activo.
@@ -325,12 +359,16 @@ Dos columnas.
   - Cascadas y `delete-impact`.
   - Cifras del dashboard sobre datos conocidos.
   - Retrasado, vencido y próximo con una fecha de hoy fijada.
-  - El seed llena una base nueva.
+  - El seed llena una base nueva, y el reset sin confirmar no borra nada.
+  - Las migraciones dan el mismo esquema que usa el código.
+  - Todas las rutas rechazan una petición sin token, y los tokens caducados, de otro proyecto o mal firmados.
+  - Autoría y búsqueda global.
 - **Frontend (Vitest):**
   - Formato de dinero y fechas.
   - Totales de columnas del pipeline.
   - Validación de formularios.
   - Búsqueda y orden en tablas.
+  - Inicio y cierre de sesión, sesión caducada y búsqueda global.
 - **End-to-end (Playwright con Chrome):**
   - Llegar al dashboard con datos.
   - CRUD en las tres tablas, con persistencia tras recargar.
@@ -339,6 +377,9 @@ Dos columnas.
   - Añadir un acuerdo desde una columna.
   - Registrar actividad con seguimiento y verla en el dashboard, y marcarla como hecha.
   - Eliminar con el aviso de cascada.
-  - Sin errores en la consola.
+  - Iniciar y cerrar sesión, y ver el autor de un registro con dos usuarios.
+  - Buscar desde la barra superior.
+  - Sin errores en la consola ni peticiones fuera de la máquina.
 - Las pruebas unitarias del backend y del frontend deben cubrir al menos el 80 % del código. Las del frontend renderizan las páginas con una API falsa (`frontend/src/test/fakeApi.ts`).
-- Las pruebas usan su propia base de datos en un directorio temporal, nunca `data/accountable.db`.
+- Cada prueba unitaria tarda menos de 1 segundo en este equipo; si no, falla. En CI no se aplica, porque su máquina es mucho más lenta.
+- Las pruebas usan SQLite en un directorio temporal y nunca Supabase. Las end-to-end inician sesión en un Auth falso (`e2e/auth.mjs`) que firma tokens de verdad.

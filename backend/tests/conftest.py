@@ -3,6 +3,7 @@ and a fixed "today" (2026-12-18).
 """
 
 import json
+import os
 import shutil
 import time
 
@@ -36,6 +37,16 @@ def sign(claims: dict, key=SIGNING_KEY, **changes) -> str:
 
 def bearer(claims: dict, **changes) -> dict[str, str]:
     return {"Authorization": f"Bearer {sign(claims, **changes)}"}
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Every unit test takes less than a second here; the CI machine is much slower."""
+    report = yield
+    if report.passed and call.duration >= 1 and not os.environ.get("CI"):
+        report.outcome = "failed"
+        report.longrepr = f"{item.nodeid} ({call.when}) tardó {call.duration:.2f} s; el límite es 1 s"
+    return report
 
 
 @pytest.fixture(autouse=True)

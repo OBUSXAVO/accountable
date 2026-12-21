@@ -1,6 +1,6 @@
 # Estado
 
-El MVP está construido: las cinco secciones, los datos de ejemplo, Docker y las pruebas. `docs/spec.md` describe el producto tal como está, y la intención y el plan del MVP están en `docs/changes/mvp/`.
+El MVP está construido y el cambio `multi-user` (inicio de sesión, autoría, búsqueda global y Render) está en su rama, pendiente de probarse con Supabase y Render de verdad. `docs/spec.md` describe el producto tal como está, y cada cambio tiene su intención y su plan en `docs/changes/`.
 
 ## Usar Accountable (solo hace falta Docker)
 
@@ -10,23 +10,34 @@ El MVP está construido: las cinco secciones, los datos de ejemplo, Docker y las
 | Detener | `scripts/stop.sh` | `scripts\stop.cmd` |
 | Volver a los datos de ejemplo | `scripts/reset.sh` | `scripts\reset.cmd` |
 
-La aplicación queda en http://localhost:8000, solo accesible desde esta máquina (no tiene inicio de sesión). La primera vez construye la imagen, y para eso necesita internet. Los datos se guardan en el volumen `accountable-data` y siguen ahí después de detener y arrancar. Una base nueva se llena sola con los datos de ejemplo.
+Antes, configura Supabase una vez:
+
+1. Copia `.env.example` a `.env` y rellena los tres valores. `DATABASE_URL` es la del Session pooler. `uv run course/check_supabase.py` los comprueba.
+2. En Supabase, desactiva el registro de usuarios nuevos. Si no, cualquiera con la clave pública podría crearse una cuenta.
+3. Crea los usuarios en Authentication > Users.
+
+La aplicación queda en http://localhost:8000, solo accesible desde esta máquina, y necesita internet. Los datos están en Supabase, compartidos con el equipo. Una base nueva se llena sola con los datos de ejemplo, y el reset pide confirmación porque borra los datos de todos. El volumen `accountable-data` de la versión anterior ya no se usa, pero no se ha borrado.
 
 La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `TZ=Europe/Madrid scripts/start.sh`.
+
+## Desplegar en Render
+
+Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABASE_URL`, `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Las migraciones se ejecutan al arrancar.
 
 ## Desarrollo (Node 24 o posterior y uv)
 
 - `npm install` instala el frontend y las herramientas.
-- `npm run dev` arranca la API en el puerto 8000 y Vite en http://localhost:5173. Usa `data/accountable.db`.
-- `npm run seed` vuelve a los datos de ejemplo.
+- `npm run dev` arranca la API en el puerto 8000 y Vite en http://localhost:5173. Usa el Supabase de `.env`.
+- `npm run dev:fake` sirve la aplicación en http://localhost:8100 con SQLite y un inicio de sesión falso: `luis@example.com` o `ana.ruiz@example.com`, contraseña `solo-para-pruebas`.
+- `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
-- `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca `data/`.
-  - `npm run test:unit`: pytest (77 pruebas, cobertura del 96 %) y Vitest (98 pruebas, cobertura del 87 %).
-  - `npm run test:e2e`: construye el frontend y ejecuta 13 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
+- `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
+  - `npm run test:unit`: pytest (140 pruebas, cobertura del 97 %) y Vitest (112 pruebas, cobertura del 89 %).
+  - `npm run test:e2e`: construye el frontend y ejecuta 17 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
 
-- Backend FastAPI en `backend/`, con SQLAlchemy Core sobre SQLite y todas las reglas de la especificación:
+- Backend FastAPI en `backend/`, con SQLAlchemy Core y todas las reglas de la especificación:
   - probabilidad por etapa;
   - registro de los cambios de etapa;
   - fecha de cierre al ganar o perder;
@@ -50,8 +61,16 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
 - El harness está integrado en `main` (pull request #4 de `harness`, merge el 21/12/2026). El CI pasó sobre `main` después del merge.
 
+- Cambio `multi-user`, probado con la imagen de Docker sobre un Postgres local y un Auth falso:
+  - Postgres con migraciones de Alembic, RLS en todas las tablas y reset con confirmación.
+  - Inicio de sesión con Supabase Auth, menú de las iniciales y autor en cada registro y actividad.
+  - Búsqueda global en la barra superior.
+  - `render.yaml` para desplegar en Render.
+  - Corregida la construcción de la imagen de Docker, que fallaba desde el harness porque `npm ci` ejecutaba `lefthook install` sin git.
+
 ## A tener en cuenta
 
+- `npm run check` no prueba Postgres ni la construcción de la imagen de Docker. Un cambio en el esquema, las dependencias o el `Dockerfile` hay que probarlo también con `docker build`.
 - Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato del idioma del navegador. En un Chrome en español sale `dd/mm/aaaa`, y en uno en inglés, `mm/dd/yyyy`. El resto de fechas de la aplicación siempre van en `dd/mm/aaaa`.
 - Además de las rutas de la especificación, la API tiene `GET /api/today`, que da la fecha del servidor, para que el frontend no use el reloj del navegador.
 - Las pruebas e2e comparten una base de datos y se ejecutan en orden, así que `--repeat-each` no sirve para buscar pruebas intermitentes: repite la suite completa.

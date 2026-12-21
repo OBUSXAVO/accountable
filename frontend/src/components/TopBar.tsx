@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { GlobalSearch } from './GlobalSearch'
 import { UserMenu } from './UserMenu'
 
 const TABS = [
@@ -23,6 +24,7 @@ export function TopBar() {
           </NavLink>
         ))}
       </nav>
+      <GlobalSearch />
       <UserMenu />
     </header>
   )

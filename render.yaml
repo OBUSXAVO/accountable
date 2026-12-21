@@ -1,0 +1,17 @@
+# The team's copy, on Render's free plan: one container with the API and the built frontend.
+services:
+  - type: web
+    name: accountable
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: TZ
+        value: America/Mexico_City
+      # Filled in on Render, never here.
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false

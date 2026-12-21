@@ -55,6 +55,11 @@ function read(path: string): { status: number; body: unknown } {
     '/config': { supabase_url: AUTH_URL, supabase_publishable_key: 'sb_publishable_test' },
   }
   if (path in simple) return { status: 200, body: simple[path] }
+  if (path.startsWith('/search')) {
+    const nothing = path.endsWith('=zzz')
+    const results = { organizations: [data.organizations[0]], contacts: [data.contacts[0]], deals: [data.deals[1]] }
+    return { status: 200, body: nothing ? { organizations: [], contacts: [], deals: [] } : results }
+  }
   if (path.endsWith('/delete-impact')) return { status: 200, body: { contacts: 1, deals: 2, activities: 3 } }
 
   const [, kind, raw] = path.split('/')

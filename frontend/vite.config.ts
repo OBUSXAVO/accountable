@@ -12,6 +12,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // Every unit test takes less than a second here; the CI machine is much slower.
+    testTimeout: process.env.CI ? 10_000 : 1000,
     // The fake API replaces fetch; put the real one back after each test.
     unstubGlobals: true,
     // On when npm test asks for it (--coverage), so a run while working stays quick.

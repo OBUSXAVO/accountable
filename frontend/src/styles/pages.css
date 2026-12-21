@@ -35,7 +35,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 20px;
   margin: 0;
 }
@@ -47,6 +47,7 @@
 
 .facts dd {
   margin: 2px 0 0;
+  overflow-wrap: anywhere;
   font-weight: 500;
 }
 

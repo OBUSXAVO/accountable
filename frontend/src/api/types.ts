@@ -137,6 +137,14 @@ export interface DeleteImpact {
   activities: number
 }
 
+export interface SearchResult {
+  id: number
+  name: string
+  organization_name?: string | null
+}
+
+export type SearchResults = Record<RecordKind, SearchResult[]>
+
 export type RecordKind = 'organizations' | 'contacts' | 'deals'
 
 export interface OrganizationInput {
