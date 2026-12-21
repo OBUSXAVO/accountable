@@ -36,6 +36,8 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - Frontend React en `frontend/`, con el aspecto del mockup B: Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline, con sus páginas de detalle, formularios, líneas de tiempo y arrastre con ratón y teclado.
 - Un único contenedor (`Dockerfile` y `docker-compose.yml`) que sirve la API y el frontend construido.
 - Probado a mano en Docker: construye, arranca, conserva los datos al detener y arrancar, y `reset` restablece los datos de ejemplo.
+- Revisión según `docs/REVIEW.md` y correcciones aplicadas.
+- El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
 
 ## A tener en cuenta
 
