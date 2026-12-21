@@ -1,0 +1,67 @@
+from fastapi.testclient import TestClient
+from sqlalchemy import delete, func, select
+
+from backend.db import activities, contacts, deals, get_engine, organizations
+from backend.seed import reset
+
+
+def counts():
+    with get_engine().connect() as conn:
+        return {
+            t.name: conn.execute(select(func.count()).select_from(t)).scalar()
+            for t in (organizations, contacts, deals, activities)
+        }
+
+
+def test_new_database_is_seeded_on_startup(seeded_client):
+    numbers = counts()
+    assert numbers["organizations"] == 12
+    assert numbers["contacts"] == 40
+    assert numbers["deals"] == 35
+    assert numbers["activities"] >= 90
+
+
+def test_existing_database_is_not_seeded_again(seeded_client):
+    with get_engine().begin() as conn:
+        conn.execute(delete(organizations))
+    from backend.main import app
+
+    with TestClient(app):
+        pass
+    assert counts()["organizations"] == 0
+
+
+def test_sample_data_covers_every_screen(seeded_client):
+    deals_list = seeded_client.get("/api/deals").json()
+    stages = {d["stage"] for d in deals_list}
+    assert stages == {"new", "qualified", "proposal", "negotiation", "won", "lost"}
+    assert sum(d["is_late"] for d in deals_list) == 4
+    statuses = {c["status"] for c in seeded_client.get("/api/contacts").json()}
+    assert statuses == {"lead", "qualified", "customer"}
+    dashboard = seeded_client.get("/api/dashboard").json()
+    assert dashboard["overdue_followups"] == 5
+    assert sum(f["follow_up_status"] == "upcoming" for f in dashboard["followups"]) == 5
+    pipeline = {c["stage"]: c["deals"] for c in seeded_client.get("/api/pipeline").json()["columns"]}
+    assert len(pipeline["won"]) >= 2 and len(pipeline["lost"]) >= 2
+
+
+def test_stage_history_matches_current_stage(seeded_client):
+    for deal in seeded_client.get("/api/deals").json():
+        timeline = seeded_client.get(f"/api/deals/{deal['id']}").json()["timeline"]
+        changes = [a for a in timeline if a["type"] == "stage_change"]
+        if deal["stage"] == "new":
+            assert changes == []
+        else:
+            assert changes[0]["to_stage"] == deal["stage"]
+
+
+def dump():
+    with get_engine().connect() as conn:
+        return {t.name: conn.execute(select(t).order_by(t.c.id)).all() for t in (organizations, contacts, deals, activities)}
+
+
+def test_reset_restores_the_same_data(seeded_client, make):
+    first = dump()
+    make.org("Nueva")
+    reset()
+    assert dump() == first

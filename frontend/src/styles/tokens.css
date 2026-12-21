@@ -1,0 +1,34 @@
+:root {
+  /* Brand */
+  --midnight: #073b4c;
+  --sea: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --sea-mist: #cdd8db;
+  --stone: #8a9ba1;
+
+  /* Darker versions for small text on light backgrounds */
+  --sea-ink: #04785a;
+  --marigold-ink: #8a5d00;
+  --raspberry-ink: #c8284f;
+  --cerulean-ink: #0e7395;
+
+  /* Surfaces and text */
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: var(--midnight);
+  --muted: #5b7883;
+  --line: #eef2f3;
+  --field: #f0f4f5;
+  --field-hover: #e3eaec;
+
+  --radius-panel: 18px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}

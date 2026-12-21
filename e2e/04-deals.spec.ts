@@ -1,0 +1,31 @@
+import { expect, row, test } from './fixtures'
+
+test('deals: create, set the probability by hand and reject an invalid one', async ({ page }) => {
+  await page.goto('/acuerdos')
+  await expect(row(page, 'Migración a la nube')).toContainText('Retrasado')
+  await expect(row(page, 'Portal de pacientes')).not.toContainText('Retrasado')
+
+  await page.getByRole('button', { name: 'Nuevo acuerdo' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Nombre').fill('Kioscos de autoservicio')
+  await dialog.getByLabel('Organización').selectOption({ label: 'Mercado Verde' })
+  await dialog.getByLabel('Contacto principal').selectOption({ index: 1 })
+  await dialog.getByLabel('Etapa').selectOption('Propuesta')
+  await expect(dialog.getByLabel('Probabilidad (%)')).toHaveValue('50')
+  await dialog.getByLabel('Valor (US$)').fill('42.000')
+  await dialog.getByLabel('Fecha de cierre').fill('2027-02-28')
+  await dialog.getByRole('button', { name: 'Guardar' }).click()
+  await expect(page.getByText('Acuerdo guardado')).toBeVisible()
+  await expect(row(page, 'Kioscos de autoservicio')).toContainText('US$ 42.000')
+  await expect(row(page, 'Kioscos de autoservicio')).toContainText('50 %')
+
+  await row(page, 'Kioscos de autoservicio').getByRole('button', { name: 'Editar' }).click()
+  await dialog.getByLabel('Probabilidad (%)').fill('101')
+  await dialog.getByRole('button', { name: 'Guardar' }).click()
+  await expect(dialog.getByText('La probabilidad debe ser un número entero entre 0 y 100')).toBeVisible()
+  await dialog.getByLabel('Probabilidad (%)').fill('62')
+  await dialog.getByRole('button', { name: 'Guardar' }).click()
+  await page.reload()
+  await expect(row(page, 'Kioscos de autoservicio')).toContainText('62 %')
+  await expect(row(page, 'Kioscos de autoservicio')).toContainText('US$ 26.040')
+})

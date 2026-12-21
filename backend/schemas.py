@@ -1,0 +1,163 @@
+"""Request bodies, validated by Pydantic. Messages are in Spanish (see errors.py)."""
+
+import re
+from datetime import date, datetime
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from backend.stages import INDUSTRIES
+
+PROBABILITY_MESSAGE = "La probabilidad debe ser un número entero entre 0 y 100"
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+URL_RE = re.compile(r"^(https?://)?([\w-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.IGNORECASE)
+
+Stage = Literal["new", "qualified", "proposal", "negotiation", "won", "lost"]
+ContactStatus = Literal["lead", "qualified", "customer"]
+ActivityType = Literal["note", "call", "email"]
+
+
+def _day_or_moment(value: Any) -> Any:
+    """Keep "2026-12-18" as a date, so the service can tell a day from a timestamp."""
+    value = _blank_to_none(value)
+    if isinstance(value, str) and len(value) == 10:
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            return value
+    return value
+
+
+def _blank_to_none(value: Any) -> Any:
+    if isinstance(value, str):
+        value = value.strip()
+        return value or None
+    return value
+
+
+class Body(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="ignore")
+
+
+class OrganizationIn(Body):
+    name: str = Field(min_length=1, max_length=200)
+    website: str | None = None
+    industry: str | None = None
+    notes: str | None = None
+
+    @field_validator("website", "industry", "notes", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("website")
+    @classmethod
+    def valid_url(cls, value: str | None) -> str | None:
+        if value is not None and not URL_RE.match(value):
+            raise ValueError("Escribe una dirección web válida, por ejemplo https://empresa.com")
+        return value
+
+    @field_validator("industry")
+    @classmethod
+    def known_industry(cls, value: str | None) -> str | None:
+        if value is not None and value not in INDUSTRIES:
+            raise ValueError("Elige un sector de la lista")
+        return value
+
+
+class ContactIn(Body):
+    first_name: str = Field(min_length=1, max_length=100)
+    last_name: str | None = Field(default=None, max_length=100)
+    email: str | None = None
+    phone: str | None = Field(default=None, max_length=50)
+    job_title: str | None = Field(default=None, max_length=150)
+    organization_id: int | None = None
+    status: ContactStatus = "lead"
+
+    @field_validator("last_name", "email", "phone", "job_title", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("email")
+    @classmethod
+    def valid_email(cls, value: str | None) -> str | None:
+        if value is not None and not EMAIL_RE.match(value):
+            raise ValueError("Escribe un email válido, por ejemplo ana@empresa.com")
+        return value
+
+
+def _probability(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool):
+        raise ValueError(PROBABILITY_MESSAGE)
+    if isinstance(value, str):
+        try:
+            value = float(value.replace(",", "."))
+        except ValueError:
+            raise ValueError(PROBABILITY_MESSAGE) from None
+    if not isinstance(value, (int, float)) or value != int(value) or not 0 <= value <= 100:
+        raise ValueError(PROBABILITY_MESSAGE)
+    return int(value)
+
+
+class DealIn(Body):
+    name: str = Field(min_length=1, max_length=200)
+    organization_id: int
+    contact_id: int
+    stage: Stage = "new"
+    value: int = Field(ge=0)
+    probability: int | None = None
+    close_date: date
+
+    @field_validator("probability", mode="before")
+    @classmethod
+    def valid_probability(cls, value: Any) -> int | None:
+        return _probability(value)
+
+
+class DealMove(Body):
+    stage: Stage
+    before_id: int | None = None
+    after_id: int | None = None
+
+
+class ActivityIn(Body):
+    type: ActivityType
+    description: str = Field(min_length=1)
+    contact_id: int | None = None
+    deal_id: int | None = None
+    occurred_at: datetime | date | None = None
+    follow_up_date: date | None = None
+    done: bool = False
+
+    @field_validator("follow_up_date", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("occurred_at", mode="before")
+    @classmethod
+    def day_or_moment(cls, value: Any) -> Any:
+        return _day_or_moment(value)
+
+
+class ActivityUpdate(Body):
+    """Partial update: only the fields that are sent change."""
+
+    type: ActivityType | None = None
+    description: str | None = Field(default=None, min_length=1)
+    occurred_at: datetime | date | None = None
+    follow_up_date: date | None = None
+    done: bool | None = None
+
+    @field_validator("follow_up_date", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("occurred_at", mode="before")
+    @classmethod
+    def day_or_moment(cls, value: Any) -> Any:
+        return _day_or_moment(value)

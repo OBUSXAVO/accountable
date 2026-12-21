@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: accountable
+    ports:
+      # Only this machine: the app has no sign-in and holds personal data.
+      - "127.0.0.1:8000:8000"
+    environment:
+      TZ: ${TZ:-America/Mexico_City}
+    volumes:
+      - accountable-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  accountable-data:
