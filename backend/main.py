@@ -7,17 +7,17 @@ from fastapi import APIRouter, FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 
 from backend import config, errors
-from backend.db import create_schema, get_engine
+from backend.db import get_engine
+from backend.migrate import upgrade
 from backend.routers import activities, contacts, dashboard, deals, organizations, pipeline
+from backend.seed import fill
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    engine = get_engine()
-    if create_schema(engine):
-        from backend.seed import fill
-
-        with engine.begin() as conn:
+    # One transaction, so a failure never leaves a new database half filled.
+    with get_engine().begin() as conn:
+        if upgrade(conn):
             fill(conn)
     yield
 

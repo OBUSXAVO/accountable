@@ -17,6 +17,5 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend backend
 COPY --from=web /app/frontend/dist frontend/dist
-ENV ACCOUNTABLE_DB_PATH=/app/data/accountable.db
 EXPOSE 8000
 CMD ["uv", "run", "--no-sync", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

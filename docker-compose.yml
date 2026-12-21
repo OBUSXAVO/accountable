@@ -3,13 +3,10 @@ services:
     build: .
     image: accountable
     ports:
-      # Only this machine: the app has no sign-in and holds personal data.
+      # Only this machine: the team uses the copy on Render.
       - '127.0.0.1:8000:8000'
+    # DATABASE_URL, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.
+    env_file: .env
     environment:
       TZ: ${TZ:-America/Mexico_City}
-    volumes:
-      - accountable-data:/app/data
     restart: unless-stopped
-
-volumes:
-  accountable-data:

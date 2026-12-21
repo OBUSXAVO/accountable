@@ -1,7 +1,6 @@
-"""SQLite schema (SQLAlchemy Core) and the engine."""
+"""The schema (SQLAlchemy Core) and the engine: Postgres on Supabase, SQLite in the tests."""
 
 from collections.abc import Iterator
-from pathlib import Path
 from typing import Any
 
 from sqlalchemy import (
@@ -21,7 +20,7 @@ from sqlalchemy import (
     create_engine,
     event,
     insert,
-    inspect,
+    make_url,
 )
 
 from backend import config
@@ -29,10 +28,23 @@ from backend import config
 metadata = MetaData()
 
 
-def _timestamps() -> list[Column]:
+# Everyone who has added or changed something. The id is the user's id in Supabase Auth.
+users = Table(
+    "users",
+    metadata,
+    Column("id", String(36), primary_key=True),
+    Column("email", String(320), nullable=False),
+    Column("name", String(320), nullable=False),
+)
+
+
+def _stamps() -> list[Column]:
+    """When and by whom. The sample data has no author."""
     return [
         Column("created_at", DateTime, nullable=False),
         Column("updated_at", DateTime, nullable=False),
+        Column("created_by", String(36), ForeignKey("users.id")),
+        Column("updated_by", String(36), ForeignKey("users.id")),
     ]
 
 
@@ -44,7 +56,7 @@ organizations = Table(
     Column("website", String(300)),
     Column("industry", String(50)),
     Column("notes", Text),
-    *_timestamps(),
+    *_stamps(),
     sqlite_autoincrement=True,
 )
 
@@ -64,7 +76,7 @@ contacts = Table(
         index=True,
     ),
     Column("status", String(20), nullable=False, default="lead"),
-    *_timestamps(),
+    *_stamps(),
     sqlite_autoincrement=True,
 )
 
@@ -92,7 +104,7 @@ deals = Table(
     Column("probability", Integer, nullable=False),
     Column("close_date", Date, nullable=False),
     Column("position", Float, nullable=False),
-    *_timestamps(),
+    *_stamps(),
     sqlite_autoincrement=True,
 )
 
@@ -119,11 +131,11 @@ activities = Table(
     Column("done", Boolean, nullable=False, default=False),
     Column("from_stage", String(20)),
     Column("to_stage", String(20)),
-    *_timestamps(),
+    *_stamps(),
     sqlite_autoincrement=True,
 )
 
-_engines: dict[Path, Engine] = {}
+_engines: dict[str, Engine] = {}
 
 
 def _enable_foreign_keys(dbapi_connection, _record) -> None:
@@ -134,28 +146,28 @@ def _enable_foreign_keys(dbapi_connection, _record) -> None:
     cursor.close()
 
 
-def get_engine() -> Engine:
-    path = config.db_path()
-    engine = _engines.get(path)
-    if engine is None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        engine = create_engine(f"sqlite:///{path}")
+def make_engine(address: str) -> Engine:
+    url = make_url(address)
+    if url.get_backend_name() == "sqlite":
+        engine = create_engine(url)
         event.listen(engine, "connect", _enable_foreign_keys)
-        _engines[path] = engine
-    return engine
+        return engine
+    # Supabase shows postgresql:// or postgres://, which SQLAlchemy would not open with psycopg 3.
+    # pre_ping replaces the connections that the pooler closes while the app is idle.
+    return create_engine(url.set(drivername="postgresql+psycopg"), pool_pre_ping=True, max_overflow=0)
+
+
+def get_engine() -> Engine:
+    address = config.database_url()
+    if address not in _engines:
+        _engines[address] = make_engine(address)
+    return _engines[address]
 
 
 def dispose_engines() -> None:
     for engine in _engines.values():
         engine.dispose()
     _engines.clear()
-
-
-def create_schema(engine: Engine) -> bool:
-    """Create missing tables. Returns True if the database was new."""
-    was_new = not inspect(engine).has_table("organizations")
-    metadata.create_all(engine)
-    return was_new
 
 
 def insert_id(conn: Connection, table: Table, **values: Any) -> int:

@@ -1,4 +1,4 @@
-"""Settings read from the environment: database path and the current date."""
+"""Settings read from the environment: the database and the current date."""
 
 import os
 from datetime import date, datetime
@@ -7,8 +7,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def db_path() -> Path:
-    return Path(os.environ.get("ACCOUNTABLE_DB_PATH", ROOT / "data" / "accountable.db"))
+def _required(name: str) -> str:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise RuntimeError(f"Falta la variable de entorno {name}.")
+    return value
+
+
+def database_url() -> str:
+    return _required("DATABASE_URL")
 
 
 def today() -> date:

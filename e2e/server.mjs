@@ -1,5 +1,5 @@
 // Start the backend for the end-to-end tests: a fresh temporary database,
-// a fixed "today", and the built frontend. Never touches data/accountable.db.
+// a fixed "today", and the built frontend. Never touches Supabase.
 import { spawn } from 'node:child_process'
 import { mkdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -15,7 +15,7 @@ const child = spawn('uv', ['run', 'uvicorn', 'backend.main:app', '--port', port]
   stdio: 'inherit',
   env: {
     ...process.env,
-    ACCOUNTABLE_DB_PATH: join(dir, 'e2e.db'),
+    DATABASE_URL: `sqlite:///${join(dir, 'e2e.db')}`,
     ACCOUNTABLE_TODAY: '2026-12-18',
   },
   shell: process.platform === 'win32',

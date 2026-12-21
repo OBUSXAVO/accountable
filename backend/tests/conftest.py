@@ -1,28 +1,46 @@
-"""Every test gets its own temporary database and a fixed "today" (2026-12-18)."""
+"""No test reaches Supabase: every test gets its own temporary SQLite database
+and a fixed "today" (2026-12-18).
+"""
+
+import shutil
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
 
-from backend.db import create_schema, dispose_engines, get_engine
+from backend.db import dispose_engines
+from backend.main import app
+from backend.migrate import upgrade
 
 TODAY = "2026-12-18"
 
 
 @pytest.fixture(autouse=True)
 def isolated_env(tmp_path, monkeypatch):
-    monkeypatch.setenv("ACCOUNTABLE_DB_PATH", str(tmp_path / "test.db"))
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'test.db'}")
     monkeypatch.setenv("ACCOUNTABLE_TODAY", TODAY)
     monkeypatch.setenv("ACCOUNTABLE_FRONTEND_DIST", str(tmp_path / "dist"))
     yield
     dispose_engines()
 
 
-@pytest.fixture
-def client():
-    """An empty database: the schema exists, so the app does not seed it."""
-    create_schema(get_engine())
-    from backend.main import app
+@pytest.fixture(scope="session")
+def empty_db(tmp_path_factory):
+    """A migrated database without data, made once and copied for each test."""
+    path = tmp_path_factory.mktemp("template") / "empty.db"
+    engine = create_engine(f"sqlite:///{path}")
+    with engine.begin() as conn:
+        upgrade(conn)
+    engine.dispose()
+    return path
 
+
+@pytest.fixture
+def client(empty_db, tmp_path):
+    """An empty database: it is already migrated, so the app does not seed it."""
+    path = tmp_path / "test.db"
+    if not path.exists():  # seeded_client may have made it already
+        shutil.copy(empty_db, path)
     with TestClient(app) as test_client:
         yield test_client
 
@@ -30,8 +48,6 @@ def client():
 @pytest.fixture
 def seeded_client():
     """A brand new database, which the app fills with the sample data on startup."""
-    from backend.main import app
-
     with TestClient(app) as test_client:
         yield test_client
 
