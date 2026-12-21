@@ -43,7 +43,10 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - Hooks:
   - git `pre-commit` con Lefthook (`lefthook.yml`, instalado por `npm install` con el script `prepare`): formatea los archivos del staging (Prettier y ruff) y los vuelve a añadir, y luego pasa ESLint y ruff sobre ellos, tipos (tsc y ty) y `gitleaks protect --staged`. Sin pruebas.
   - Claude Code (`.claude/settings.json`, scripts en `.claude/hooks/`): `Stop` ejecuta `npm run check:quick` y, si falla, hace seguir al agente una sola vez con los errores; no repite la comprobación si el árbol de trabajo no ha cambiado desde la última vez que pasó. `PreToolUse` impide modificar cualquier archivo `.env`, también desde Bash.
-- CI en GitHub Actions (`.github/workflows/ci.yml`, job `check`, en cada push a cualquier rama): gitleaks sobre todo el historial, luego Node, uv y `npm run check` con el Google Chrome del runner. Si falla, sube `playwright-report/` y `test-results/` como artefacto. Sin secretos.
+- CI en GitHub Actions (`.github/workflows/ci.yml`, job `check`, en cada push a cualquier rama): gitleaks sobre todo el historial, luego Node, uv y `npm run check:quick`. Las pruebas end-to-end no se ejecutan en CI: hay que pasarlas en local con `npm run check` antes de integrar. Sin secretos.
+- Subagentes de Claude Code (`.claude/agents/`, con Sonnet):
+  - `reviewer`: revisa los cambios de una rama según `docs/REVIEW.md` e informa por gravedad. Solo tiene Read, Grep, Glob y Bash, y un hook propio (`.claude/hooks/readonly-bash.mjs`) rechaza todo comando de Bash que no sea de solo lectura.
+  - `ui-check`: recorre la aplicación en marcha con el MCP de Playwright, guarda capturas en `.playwright-mcp/ui-check/` y las compara con la marca (skill `brand`) y `docs/spec.md`. No puede editar archivos ni ejecutar comandos, y la aplicación tiene que estar arrancada.
 - El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
 - El harness está integrado en `main` (pull request #4 de `harness`, merge el 21/12/2026). El CI pasó sobre `main` después del merge.
 

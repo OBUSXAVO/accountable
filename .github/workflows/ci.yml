@@ -1,5 +1,6 @@
 # On every push to any branch: gitleaks over the whole history first, so a leaked
-# secret fails the run straight away, then npm run check with the runner's Google Chrome.
+# secret fails the run straight away, then npm run check:quick (everything but the
+# end-to-end tests, which run locally with npm run check).
 name: CI
 
 on:
@@ -45,17 +46,5 @@ jobs:
           npm ci
           uv sync --locked
 
-      # The end-to-end tests use the Google Chrome that the runner already has.
-      - name: npm run check
-        run: npm run check
-
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 14
+      - name: npm run check:quick
+        run: npm run check:quick
