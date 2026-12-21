@@ -1,29 +1,41 @@
-# Especificación: el MVP de Accountable
+# Especificación de Accountable
 
-Requisitos y diseño del MVP descrito en `docs/intent.md`. La tecnología sale de `docs/TECH_STACK.md` y el aspecto de la skill brand (`.claude/skills/brand/SKILL.md`).
+Describe el producto completo tal como está hoy. La tecnología sale de `docs/TECH_STACK.md` y el aspecto de la skill brand (`.claude/skills/brand/SKILL.md`), que tiene prioridad sobre cualquier guía de diseño general.
 
-## Dudas
+## 1. Producto
 
-Cada duda lleva una propuesta. Si no se indica otra cosa, el resto de este documento sigue la propuesta.
+### Problema
 
-1. **Skill brand.** **Resuelta:** las directrices de marca se movieron de `docs/BRAND.md` a la skill `.claude/skills/brand/SKILL.md`, que se usa para cualquier trabajo de UI.
-2. **Idioma: la marca dice "inglés de negocios sencillo" y la intención dice interfaz en español.** *Propuesta:* la interfaz va en español, y la regla de tono de la marca se aplica en español: etiquetas cortas, sin jerga y sin signos de exclamación.
-3. **Formato del dinero.** La marca pide mostrar siempre la moneda. *Propuesta:* formato `es-ES` con la moneda delante para que no se confunda con euros: `US$ 12.500` en tablas y tarjetas, y `US$ 1,2 M` / `US$ 85 k` en las cifras grandes del dashboard. Sin céntimos.
-4. **Docker frente a los scripts de npm.** `TECH_STACK.md` define `npm run dev`, `npm test` y `npm run seed` (requieren Node y uv en la máquina), y la intención pide un único comando con Docker como único requisito. *Propuesta:* dos caminos.
-   - **Usuario:** `docker compose up` (envuelto en `scripts/start.sh` y `scripts/start.cmd`) construye y arranca la aplicación. El restablecimiento es `scripts/reset.sh` / `scripts/reset.cmd`.
-   - **Desarrollo:** los scripts de npm de `TECH_STACK.md`, sin Docker. `npm test` no usa Docker.
-5. **"Servir HTML estático en /".** *Propuesta:* en Docker, el backend FastAPI sirve el build de React (`frontend/dist`) en `/` y la API en `/api`. Un solo contenedor, construido con un `Dockerfile` multietapa en la raíz.
-6. **Zona horaria para "hoy".** Los vencimientos, los retrasos y los meses del dashboard dependen de la fecha de hoy. Un contenedor Docker usa UTC por defecto, así que cerca de medianoche "hoy" podría no coincidir con el del usuario. **Resuelta:** `docker-compose.yml` fija `TZ=America/Mexico_City` por defecto, y se puede cambiar con la variable de entorno `TZ` al arrancar. Para las pruebas, la fecha de hoy se fija en el código y no depende de la zona.
-7. **Seis etapas y cinco colores de marca.** *Propuesta:* las cuatro etapas abiertas usan Sea Green, Marigold, Coral y Cerulean, en ese orden. Ganado usa Midnight y Perdido un gris neutro. Raspberry queda reservado para lo retrasado y lo vencido, para que destaque.
-8. **Fecha de cierre real.** La intención habla de "fecha de cierre prevista o real", pero no dice cuándo se fija la real. *Propuesta:* al pasar a Ganado o Perdido, la fecha de cierre se pone automáticamente en hoy, y el usuario puede editarla. Al volver a una etapa abierta, la fecha se conserva tal cual.
-9. **Contacto de un acuerdo de otra organización.** *Propuesta:* el contacto principal de un acuerdo debe pertenecer a la organización del acuerdo. El formulario solo ofrece los contactos de la organización elegida.
-10. **Actividad de un acuerdo cuando cambia su contacto principal.** *Propuesta:* la actividad queda vinculada al contacto que era principal cuando se registró. Si el contacto principal cambia después, las actividades anteriores no se mueven.
-11. **Organización obligatoria.** *Propuesta:* un contacto puede no tener organización (es habitual en los leads). Un acuerdo siempre la tiene.
-12. **Embudo de ventas.** "Cuánto valor llega a cada etapa" necesita saber por qué etapas pasó un acuerdo. *Propuesta:* un acuerdo "llega" a una etapa abierta si está en ella o en una posterior, o si su historial de cambios de etapa muestra que pasó por ella. Un acuerdo perdido cuenta hasta la etapa más avanzada que alcanzó. El embudo cubre los acuerdos creados en los últimos 12 meses.
+Una pequeña empresa lleva el control de sus clientes y ventas en hojas de cálculo, bandejas de entrada y en la cabeza de la gente. Nadie puede ver de un vistazo con qué empresas tratamos, quiénes son nuestros contactos, qué hay en el pipeline de ventas, qué fue lo último que pasó con un cliente o qué hay que hacer a continuación.
 
-## 1. Alcance
+### Qué es
 
-Lo que describe `docs/intent.md`: cinco secciones (Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline), cuatro tipos de registro (organización, contacto, acuerdo y actividad), datos de ejemplo, un solo usuario y modo claro en escritorio. Lo que queda fuera es la lista "Fuera del MVP" de la intención.
+Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá hasta convertirse en un Business OS completo, incluido un ERP. Hoy es un CRM de ventas para una sola persona, un comercial que lo usa a diario en su propio ordenador. No hay otros sistemas implicados.
+
+- **Cinco secciones:** Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline.
+- **Cuatro tipos de registro:** organización, contacto, acuerdo y actividad.
+- **Datos de ejemplo** realistas desde el primer arranque, para que todas las pantallas se vean vivas.
+- **Interfaz en español** (menús, botones, etiquetas y mensajes), en modo claro y pensada para portátil o escritorio.
+
+### Restricciones
+
+- Se ejecuta en local con Docker como único requisito, con un único comando en Mac, Linux y Windows. La primera construcción necesita internet; después la aplicación funciona sin conexión.
+- Solo es accesible desde la máquina en la que se ejecuta, porque no tiene inicio de sesión.
+- Funciona con fluidez (búsqueda, orden y pipeline sin esperas) con hasta unos 500 contactos y 200 acuerdos, sin paginación.
+- Todos los cambios se conservan tras refrescar el navegador y tras reiniciar la aplicación. Un comando restablece los datos de ejemplo.
+
+### Lo que no hace
+
+- Inicio de sesión, cuentas de usuario o varios usuarios, ni registro de quién hizo qué.
+- Modo oscuro o diseño para móviles.
+- Funciones de IA.
+- Integraciones con email, calendario o teléfono.
+- Monedas distintas del dólar estadounidense.
+- Informes más allá del dashboard.
+- Etiquetas o campos personalizados.
+- Cambiar las etapas del pipeline.
+- Importar o exportar datos.
+- Búsqueda global: la búsqueda es dentro de cada tabla.
 
 ## 2. Arquitectura
 
@@ -44,8 +56,8 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLit
 - **Volumen de datos:** con hasta unos 500 contactos y 200 acuerdos, las listas se cargan completas y la búsqueda y el orden se hacen en el navegador, sin paginación.
 - **Docker:**
   - El `Dockerfile` multietapa de la raíz construye el frontend con Node 26 y luego crea una imagen Python 3.12 con uv que sirve la API y el frontend construido.
-  - `docker-compose.yml` define un único servicio `app`. Publica el puerto 8000, guarda la base de datos en un volumen con nombre `accountable-data`, montado en `/app/data`, y fija `TZ=${TZ:-America/Mexico_City}`. El backend calcula "hoy" con esa zona.
-  - La aplicación queda en `http://localhost:8000`.
+  - `docker-compose.yml` define un único servicio `app`. Publica el puerto 8000 solo en `127.0.0.1`, guarda la base de datos en un volumen con nombre `accountable-data`, montado en `/app/data`, y fija `TZ=${TZ:-America/Mexico_City}`. El backend calcula "hoy" con esa zona.
+  - La aplicación queda en `http://localhost:8000`. Docker es el camino del usuario; el de desarrollo son los scripts de npm, sin Docker.
 - **Scripts** (`scripts/`): versión `.sh` y `.cmd` de cada uno.
   - `start` hace `docker compose up -d --build` y muestra la URL.
   - `stop` hace `docker compose down`.
@@ -53,7 +65,7 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLit
 - **Desarrollo:** el `package.json` de la raíz tiene `frontend/` como workspace.
   - `npm run dev` arranca uvicorn con recarga y Vite, que hace de proxy de `/api` hacia el backend.
   - `npm run seed` restablece los datos.
-  - `npm test` ejecuta todas las pruebas.
+  - `npm test` ejecuta las tres suites de pruebas (ver §9), aunque falle una, y muestra un resumen.
 
 ## 3. Modelo de datos
 
@@ -76,7 +88,7 @@ Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como
 | email | texto | opcional, email válido |
 | phone | texto | opcional |
 | job_title | texto | opcional |
-| organization_id | FK organizations | opcional, `ON DELETE CASCADE` |
+| organization_id | FK organizations | opcional (habitual en los leads), `ON DELETE CASCADE` |
 | status | enum | `lead`, `qualified`, `customer`; por defecto `lead` |
 
 **deals**
@@ -116,12 +128,13 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 - **Ingresos esperados** de un acuerdo: `value × probability / 100`.
 - **Acuerdo abierto:** su etapa no es Ganado ni Perdido.
 - **Acuerdo retrasado:** está abierto y su `close_date` es anterior a hoy.
-- **Cambio de etapa:** crea en la misma transacción una actividad `stage_change` vinculada al acuerdo y a su contacto principal, con la descripción "Movido de Propuesta a Negociación". Al pasar a Ganado o Perdido, `close_date` pasa a ser hoy.
+- **Cambio de etapa:** crea en la misma transacción una actividad `stage_change` vinculada al acuerdo y a su contacto principal, con la descripción "Movido de Propuesta a Negociación". Al pasar a Ganado o Perdido, `close_date` pasa a ser hoy, salvo que en el mismo guardado se edite también la fecha. Se puede editar después. Al volver a una etapa abierta, la fecha se conserva tal cual.
 - **Posición en el pipeline:**
   - Al soltar una tarjeta, el frontend envía la etapa de destino y los IDs de las tarjetas vecinas. El backend calcula `position` como el punto medio entre ellas.
   - Si el hueco se vuelve demasiado pequeño, renumera la columna.
-  - Un acuerdo nuevo va al final de su columna.
-- **Actividad registrada en un acuerdo:** guarda también `contact_id` = contacto principal del acuerdo en ese momento. Una actividad registrada en un contacto solo tiene `contact_id`.
+  - Un acuerdo nuevo, o uno que cambia de etapa desde el formulario, va al final de su columna.
+- **Contacto principal de un acuerdo:** debe pertenecer a la organización del acuerdo. Un contacto que es contacto principal de algún acuerdo no puede cambiar de organización ni quedarse sin ella; el error dice "Es el contacto principal de N acuerdos de su organización. Cambia antes el contacto de esos acuerdos".
+- **Actividad registrada en un acuerdo:** guarda también `contact_id` = contacto principal del acuerdo en ese momento. Si el contacto principal cambia después, las actividades anteriores no se mueven. Una actividad registrada en un contacto solo tiene `contact_id`.
 - **Seguimientos:** una actividad con `follow_up_date` y `done = false` es una tarea.
   - Vencida si la fecha es anterior a hoy.
   - Próxima si cae entre hoy y dentro de 7 días.
@@ -131,6 +144,8 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
   - Un contacto elimina los acuerdos de los que es contacto principal y las actividades del contacto y de esos acuerdos.
   - Un acuerdo elimina sus actividades.
   - Antes de confirmar, `GET /api/<tipo>/<id>/delete-impact` devuelve los recuentos que muestra el aviso.
+- **Embudo de ventas:** cubre los acuerdos creados en los últimos 12 meses. Un acuerdo llega a una etapa abierta si está en ella o en una posterior, o si su historial de cambios de etapa muestra que pasó por ella. Un acuerdo perdido cuenta hasta la etapa más avanzada que alcanzó.
+- **Hoy:** el backend calcula la fecha de hoy con la zona horaria `TZ`. El frontend la pide a `GET /api/today` y nunca usa el reloj del navegador.
 - **Líneas de tiempo:** las actividades del registro, de la más reciente a la más antigua por `occurred_at`. La de un contacto incluye las de los acuerdos registradas con ese contacto.
 
 ## 5. API
@@ -140,6 +155,7 @@ Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaj
 | Método y ruta | Uso |
 |---|---|
 | `GET /api/health` | comprobación |
+| `GET /api/today` | la fecha de hoy del servidor |
 | `GET/POST /api/organizations` | listar con recuentos de contactos y acuerdos / crear |
 | `GET/PUT/DELETE /api/organizations/{id}` | detalle con contactos y acuerdos / editar / eliminar |
 | `GET/POST /api/contacts` | listar con nombre de la organización / crear |
@@ -167,7 +183,7 @@ Rasgos del mockup B que hay que conservar:
 - El embudo ocupa todo el ancho, con un bloque de color por etapa cuya altura depende del valor.
 - Las columnas del pipeline van teñidas con el color de su etapa, y las tarjetas son blancas.
 
-El cuadro "Buscar acuerdos, contactos…" de la barra superior del mockup no entra en el MVP, porque la intención solo pide búsqueda dentro de cada tabla. Su sitio queda libre para una búsqueda global más adelante.
+El cuadro "Buscar acuerdos, contactos…" de la barra superior del mockup no existe en la aplicación, porque la búsqueda es dentro de cada tabla. Su sitio queda libre para una búsqueda global.
 
 ### Estructura común
 
@@ -276,9 +292,11 @@ Dos columnas.
   - Fondo de página `#F0F4F5`.
   - Paneles blancos con esquinas redondeadas de 18 px, y tarjetas del pipeline de 12 px. Sin contorno y sin sombra, salvo la tarjeta que se está arrastrando (como en el mockup B).
   - Sin bordes en un solo lado, sin línea en la parte superior de la página y con degradados solo, como mucho, en el área bajo la línea del gráfico.
+- **Colores de etapa:** Nuevo Sea Green, Cualificado Marigold, Propuesta Coral, Negociación Cerulean, Ganado Midnight y Perdido un gris neutro. Raspberry queda reservado para lo retrasado y lo vencido.
 - **Chips de estado del contacto:** Lead en Marigold, Cualificado en Cerulean y Cliente en Sea Green.
-- **Tono:** español de negocios sencillo. Etiquetas cortas, sin jerga y sin signos de exclamación.
-- **Formatos:** fechas `dd/mm/aaaa`. Dinero `US$ 12.500`, abreviado en el dashboard. Porcentajes `75 %`.
+- **Tono:** español de negocios sencillo (la regla de tono de la marca aplicada en español). Etiquetas cortas, sin jerga y sin signos de exclamación.
+- **Formatos:** fechas `dd/mm/aaaa`. Dinero en formato `es-ES` con la moneda delante para no confundirlo con euros: `US$ 12.500` en tablas y tarjetas, y `US$ 1,2 M` / `US$ 85 k` en las cifras grandes del dashboard, sin céntimos. Porcentajes `75 %`.
+  - Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato de su idioma (`dd/mm/aaaa` en un Chrome en español).
 - **Accesibilidad:** contraste AA para el texto, foco visible, y diálogos y arrastre usables con teclado.
 
 ## 8. Datos de ejemplo
@@ -321,16 +339,3 @@ Dos columnas.
   - Eliminar con el aviso de cascada.
   - Sin errores en la consola.
 - Las pruebas usan su propia base de datos en un directorio temporal, nunca `data/accountable.db`.
-
-## 10. Criterios de éxito
-
-| Criterio de `intent.md` | Dónde se cumple |
-|---|---|
-| 1. Arrancar con un comando y ver datos | §2 Docker y scripts, §8 |
-| 2. CRUD, búsqueda, orden, persistencia, restablecer | §3, §5, §6 Tablas, §2 `reset` |
-| 3. Filtro de contactos y vínculos en el detalle | §6 Tablas y Detalle |
-| 4. Pipeline: etapa, probabilidad, posición, totales, retrasos | §4, §6 Pipeline |
-| 5. Líneas de tiempo y seguimientos | §4, §6 Detalle y Dashboard |
-| 6. Cifras del dashboard correctas | §5 `/api/dashboard`, §9 |
-| 7. Pulido y fiel a la marca | §7 |
-| 8. Recorrido completo en un navegador real | §9 y una revisión manual antes de cerrar |
