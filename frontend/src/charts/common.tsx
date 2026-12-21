@@ -1,7 +1,17 @@
 export const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 export const MONTH_NAMES = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
 ]
 
 /** "2026-03-01" -> "mar" */
@@ -17,7 +27,13 @@ export function monthLong(iso: string): string {
 export const AXIS_TICK = { fill: '#5B7883', fontSize: 12, fontFamily: 'JetBrains Mono, monospace' }
 export const GRID = '#E3EAEC'
 
-export function ChartTooltip({ title, rows }: { title: string; rows: { label: string; value: string; color: string }[] }) {
+export function ChartTooltip({
+  title,
+  rows,
+}: {
+  title: string
+  rows: { label: string; value: string; color: string }[]
+}) {
   return (
     <div className="chart-tooltip">
       <div className="chart-tooltip-title">{title}</div>

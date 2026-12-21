@@ -74,7 +74,13 @@ def test_deal_crud(client, make):
 def test_deal_value_must_be_positive_integer(client, make):
     org = make.org()
     contact = make.contact(organization_id=org["id"])
-    body = {"name": "X", "organization_id": org["id"], "contact_id": contact["id"], "value": -5, "close_date": "2027-01-01"}
+    body = {
+        "name": "X",
+        "organization_id": org["id"],
+        "contact_id": contact["id"],
+        "value": -5,
+        "close_date": "2027-01-01",
+    }
     errors = {e["field"]: e["message"] for e in client.post("/api/deals", json=body).json()["detail"]}
     assert errors == {"value": "Debe ser mayor o igual que 0"}
 
@@ -111,7 +117,9 @@ def test_main_contact_of_a_deal_cannot_leave_its_organization(client, make):
     message = "Es el contacto principal de 1 acuerdo de su organización. Cambia antes el contacto de ese acuerdo"
 
     for organization_id in (other["id"], None):
-        response = client.put(f"/api/contacts/{ana['id']}", json={"first_name": "Ana", "organization_id": organization_id})
+        response = client.put(
+            f"/api/contacts/{ana['id']}", json={"first_name": "Ana", "organization_id": organization_id}
+        )
         assert response.status_code == 422
         assert response.json()["detail"] == [{"field": "organization_id", "message": message}]
     assert client.get(f"/api/contacts/{ana['id']}").json()["organization_id"] == acme["id"]

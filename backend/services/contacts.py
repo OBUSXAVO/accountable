@@ -2,9 +2,9 @@
 
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
-from backend.db import contacts, deals, organizations
+from backend.db import contacts, deals, insert_id, organizations
 from backend.errors import FieldError
 from backend.schemas import ContactIn
 from backend.services import activities as activity_service
@@ -35,9 +35,13 @@ def get(conn: Connection, contact_id: int) -> dict[str, Any]:
     contact = _with_names(get_row(conn, contacts, contact_id, NOT_FOUND))
     org = None
     if contact["organization_id"] is not None:
-        org = conn.execute(
-            select(organizations.c.id, organizations.c.name).where(organizations.c.id == contact["organization_id"])
-        ).mappings().first()
+        org = (
+            conn.execute(
+                select(organizations.c.id, organizations.c.name).where(organizations.c.id == contact["organization_id"])
+            )
+            .mappings()
+            .first()
+        )
     contact["organization"] = dict(org) if org else None
     contact["organization_name"] = org["name"] if org else None
     contact["deals"] = deal_service.list_all(conn, contact_id=contact_id)
@@ -52,7 +56,7 @@ def _check(conn: Connection, data: ContactIn) -> None:
 
 def create(conn: Connection, data: ContactIn) -> dict[str, Any]:
     _check(conn, data)
-    new_id = conn.execute(insert(contacts).values(**data.model_dump(), **stamps())).inserted_primary_key[0]
+    new_id = insert_id(conn, contacts, **data.model_dump(), **stamps())
     return get(conn, new_id)
 
 
@@ -61,9 +65,7 @@ def update_one(conn: Connection, contact_id: int, data: ContactIn) -> dict[str, 
     _check(conn, data)
     if data.organization_id != old["organization_id"]:
         # The main contact of a deal must belong to the deal's organization.
-        owned = conn.execute(
-            select(func.count()).select_from(deals).where(deals.c.contact_id == contact_id)
-        ).scalar()
+        owned = conn.execute(select(func.count()).select_from(deals).where(deals.c.contact_id == contact_id)).scalar()
         if owned:
             noun = "acuerdo" if owned == 1 else "acuerdos"
             target = "ese acuerdo" if owned == 1 else "esos acuerdos"

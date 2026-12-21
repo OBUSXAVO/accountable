@@ -34,7 +34,11 @@ function board(): Pipeline {
     won: [deal('won', 50000, 100)],
     lost: [deal('lost', 9000, 0)],
   }
-  return { today: '2026-12-18', closed_since: '2026-11-18', columns: STAGES.map((s) => ({ stage: s.id, deals: byStage[s.id] })) }
+  return {
+    today: '2026-12-18',
+    closed_since: '2026-11-18',
+    columns: STAGES.map((s) => ({ stage: s.id, deals: byStage[s.id] })),
+  }
 }
 
 describe('boardTotals', () => {
@@ -74,7 +78,13 @@ describe('moveCard', () => {
     const late = start.columns[2].deals[1]
     const moved = moveCard(start, late.id, 'won', 0)
     const card = moved.columns[4].deals[0]
-    expect(card).toMatchObject({ stage: 'won', probability: 100, close_date: '2026-12-18', is_late: false, is_open: false })
+    expect(card).toMatchObject({
+      stage: 'won',
+      probability: 100,
+      close_date: '2026-12-18',
+      is_late: false,
+      is_open: false,
+    })
   })
 
   it('keeps the probability when the card stays in its column', () => {

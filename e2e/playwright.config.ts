@@ -7,7 +7,8 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   timeout: 30_000,
-  reporter: [['list']],
+  // On CI also an HTML report (playwright-report/), which the workflow uploads on failure.
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL: 'http://localhost:8100',
     channel: 'chrome',

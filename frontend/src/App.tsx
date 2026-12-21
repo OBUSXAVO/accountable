@@ -18,24 +18,31 @@ const queryClient = new QueryClient({
   },
 })
 
+/** Every screen, apart from the router, so the tests can render the same routes. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<DashboardPage />} />
+        <Route path="organizaciones" element={<OrganizationsPage />} />
+        <Route path="organizaciones/:id" element={<OrganizationDetailPage />} />
+        <Route path="contactos" element={<ContactsPage />} />
+        <Route path="contactos/:id" element={<ContactDetailPage />} />
+        <Route path="acuerdos" element={<DealsPage />} />
+        <Route path="acuerdos/:id" element={<DealDetailPage />} />
+        <Route path="pipeline" element={<PipelinePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<DashboardPage />} />
-              <Route path="organizaciones" element={<OrganizationsPage />} />
-              <Route path="organizaciones/:id" element={<OrganizationDetailPage />} />
-              <Route path="contactos" element={<ContactsPage />} />
-              <Route path="contactos/:id" element={<ContactDetailPage />} />
-              <Route path="acuerdos" element={<DealsPage />} />
-              <Route path="acuerdos/:id" element={<DealDetailPage />} />
-              <Route path="pipeline" element={<PipelinePage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
+          <AppRoutes />
         </BrowserRouter>
       </ToastProvider>
     </QueryClientProvider>

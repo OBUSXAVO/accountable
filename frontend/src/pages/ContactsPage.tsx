@@ -37,7 +37,12 @@ export function ContactsPage() {
           c.organization_id ? <Link to={`/organizaciones/${c.organization_id}`}>{c.organization_name}</Link> : null,
       },
       { id: 'email', header: 'Email', value: (c) => c.email ?? '' },
-      { id: 'phone', header: 'Teléfono', value: (c) => c.phone ?? '', cell: (c) => <span className="num">{c.phone}</span> },
+      {
+        id: 'phone',
+        header: 'Teléfono',
+        value: (c) => c.phone ?? '',
+        cell: (c) => <span className="num">{c.phone}</span>,
+      },
       {
         id: 'status',
         header: 'Estado',
@@ -91,7 +96,9 @@ export function ContactsPage() {
         )}
       </section>
       {editing && <ContactForm contact={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
-      {deleting && <DeleteRecord kind="contacts" id={deleting.id} name={deleting.name} onClose={() => setDeleting(null)} />}
+      {deleting && (
+        <DeleteRecord kind="contacts" id={deleting.id} name={deleting.name} onClose={() => setDeleting(null)} />
+      )}
     </>
   )
 }

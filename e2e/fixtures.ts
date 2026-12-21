@@ -46,7 +46,12 @@ export async function loadedCardNames(page: Page, stage: string): Promise<string
 }
 
 /** Drag with the mouse in small steps, as dnd-kit's pointer sensor expects. */
-export async function drag(page: Page, source: Locator, target: Locator, where: 'top' | 'center' | 'bottom' = 'center') {
+export async function drag(
+  page: Page,
+  source: Locator,
+  target: Locator,
+  where: 'top' | 'center' | 'bottom' = 'center',
+) {
   const from = (await source.boundingBox())!
   const to = (await target.boundingBox())!
   const x = to.x + to.width / 2

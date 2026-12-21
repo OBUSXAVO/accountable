@@ -26,10 +26,24 @@ export function stageInfo(id: Stage): StageInfo {
 
 /** The stage color with an alpha channel, for tinted backgrounds. */
 export function tint(hex: string, alpha: number): string {
-  return hex + Math.round(alpha * 255).toString(16).padStart(2, '0')
+  return (
+    hex +
+    Math.round(alpha * 255)
+      .toString(16)
+      .padStart(2, '0')
+  )
 }
 
-export const INDUSTRIES = ['Software', 'Manufactura', 'Salud', 'Retail', 'Logística', 'Finanzas', 'Educación', 'Energía']
+export const INDUSTRIES = [
+  'Software',
+  'Manufactura',
+  'Salud',
+  'Retail',
+  'Logística',
+  'Finanzas',
+  'Educación',
+  'Energía',
+]
 
 export const CONTACT_STATUSES = [
   { id: 'lead', name: 'Lead', plural: 'Leads', color: '#FFC145', ink: '#073B4C' },

@@ -57,7 +57,9 @@ def test_stage_history_matches_current_stage(seeded_client):
 
 def dump():
     with get_engine().connect() as conn:
-        return {t.name: conn.execute(select(t).order_by(t.c.id)).all() for t in (organizations, contacts, deals, activities)}
+        return {
+            t.name: conn.execute(select(t).order_by(t.c.id)).all() for t in (organizations, contacts, deals, activities)
+        }
 
 
 def test_reset_restores_the_same_data(seeded_client, make):

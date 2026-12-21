@@ -39,7 +39,7 @@ def _message(error: dict) -> str:
         return f"Debe ser mayor o igual que {ctx.get('ge')}"
     if kind == "less_than_equal":
         return f"Debe ser menor o igual que {ctx.get('le')}"
-    if kind.startswith("date") or kind.startswith("datetime"):
+    if kind.startswith("date"):  # also covers datetime_*
         return "Fecha no válida"
     if kind in ("literal_error", "enum"):
         return "Valor no válido"
@@ -56,10 +56,7 @@ def _field(loc: tuple) -> str:
 def install(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_handler(_request: Request, exc: RequestValidationError):
-        detail = [
-            {"field": _field(tuple(e.get("loc", ()))), "message": _message(e)}
-            for e in exc.errors()
-        ]
+        detail = [{"field": _field(tuple(e.get("loc", ()))), "message": _message(e)} for e in exc.errors()]
         return JSONResponse(status_code=422, content={"detail": detail})
 
     @app.exception_handler(FieldError)

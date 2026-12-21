@@ -32,7 +32,9 @@ export function ActivityForm({
 }) {
   const today = useToday()
   if (!today.data) return <p className="muted">Cargando…</p>
-  return <ActivityFormInner contactId={contactId} dealId={dealId} activity={activity} onDone={onDone} today={today.data} />
+  return (
+    <ActivityFormInner contactId={contactId} dealId={dealId} activity={activity} onDone={onDone} today={today.data} />
+  )
 }
 
 function ActivityFormInner({
@@ -91,7 +93,12 @@ function ActivityFormInner({
 
   const busy = create.isPending || update.isPending
   return (
-    <form className="activity-form" onSubmit={submit} noValidate aria-label={activity ? 'Editar actividad' : 'Registrar actividad'}>
+    <form
+      className="activity-form"
+      onSubmit={submit}
+      noValidate
+      aria-label={activity ? 'Editar actividad' : 'Registrar actividad'}
+    >
       <div className="segmented" role="radiogroup" aria-label="Tipo">
         {ACTIVITY_TYPES.map((t) => (
           <label key={t.id} className="seg-option">

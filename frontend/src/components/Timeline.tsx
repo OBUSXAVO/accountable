@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
 import { Link } from 'react-router'
 import { useDeleteActivity, useUpdateActivity } from '../api/queries'
 import type { Activity } from '../api/types'
@@ -21,25 +21,26 @@ export function FollowUpBadge({ activity }: { activity: Activity }) {
 export function DoneBox({ activity, label = 'Hecho' }: { activity: Activity; label?: string }) {
   const update = useUpdateActivity()
   const toast = useToast()
-  // Ticks at once; goes back if the server says no.
-  const [checked, setChecked] = useState(activity.done)
-  useEffect(() => setChecked(activity.done), [activity.done])
+  // Ticks at once, while the save is in flight; goes back by itself if the server says no.
+  const [checked, setChecked] = useOptimistic(activity.done)
+  const [, startTransition] = useTransition()
   return (
     <label className="done-box">
       <input
         type="checkbox"
         checked={checked}
         aria-label={label ? undefined : `Marcar como hecho: ${activity.description}`}
-        onChange={async (event) => {
+        onChange={(event) => {
           const done = event.target.checked
-          setChecked(done)
-          try {
-            await update.mutateAsync({ id: activity.id, data: { done } })
-            toast(done ? 'Seguimiento hecho' : 'Seguimiento pendiente')
-          } catch {
-            setChecked(!done)
-            toast('No se pudo actualizar el seguimiento', 'error')
-          }
+          startTransition(async () => {
+            setChecked(done)
+            try {
+              await update.mutateAsync({ id: activity.id, data: { done } })
+              toast(done ? 'Seguimiento hecho' : 'Seguimiento pendiente')
+            } catch {
+              toast('No se pudo actualizar el seguimiento', 'error')
+            }
+          })
         }}
       />
       <span>{label}</span>
@@ -62,7 +63,7 @@ function EntryMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => v
     <div className="entry-menu" ref={ref}>
       <IconButton icon="more" label="Opciones de la actividad" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open && (
-        <div className="menu" role="menu" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+        <div className="menu" role="menu" tabIndex={-1} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
           <button type="button" role="menuitem" onClick={() => (setOpen(false), onEdit())}>
             <Icon name="edit" size={15} /> Editar
           </button>

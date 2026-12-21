@@ -43,7 +43,13 @@ test('organizations: search, sort, create, edit and delete with cascade counts',
   ).json()
   const deal = await (
     await request.post('/api/deals', {
-      data: { name: 'Tornillería', organization_id: org.id, contact_id: contact.id, value: 1000, close_date: '2027-01-10' },
+      data: {
+        name: 'Tornillería',
+        organization_id: org.id,
+        contact_id: contact.id,
+        value: 1000,
+        close_date: '2027-01-10',
+      },
     })
   ).json()
   await request.post('/api/activities', { data: { type: 'note', description: 'Hola', deal_id: deal.id } })

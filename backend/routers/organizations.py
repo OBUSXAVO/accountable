@@ -1,7 +1,6 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy import Connection
+from fastapi import APIRouter
 
-from backend.db import get_conn
+from backend.routers.deps import Conn
 from backend.schemas import OrganizationIn
 from backend.services import organizations as service
 
@@ -9,30 +8,30 @@ router = APIRouter(prefix="/organizations", tags=["organizations"])
 
 
 @router.get("")
-def list_organizations(conn: Connection = Depends(get_conn)):
+def list_organizations(conn: Conn):
     return service.list_all(conn)
 
 
 @router.post("", status_code=201)
-def create_organization(data: OrganizationIn, conn: Connection = Depends(get_conn)):
+def create_organization(data: OrganizationIn, conn: Conn):
     return service.create(conn, data)
 
 
 @router.get("/{org_id}")
-def get_organization(org_id: int, conn: Connection = Depends(get_conn)):
+def get_organization(org_id: int, conn: Conn):
     return service.get(conn, org_id)
 
 
 @router.put("/{org_id}")
-def update_organization(org_id: int, data: OrganizationIn, conn: Connection = Depends(get_conn)):
+def update_organization(org_id: int, data: OrganizationIn, conn: Conn):
     return service.update_one(conn, org_id, data)
 
 
 @router.delete("/{org_id}", status_code=204)
-def delete_organization(org_id: int, conn: Connection = Depends(get_conn)):
+def delete_organization(org_id: int, conn: Conn):
     service.delete_one(conn, org_id)
 
 
 @router.get("/{org_id}/delete-impact")
-def organization_delete_impact(org_id: int, conn: Connection = Depends(get_conn)):
+def organization_delete_impact(org_id: int, conn: Conn):
     return service.delete_impact(conn, org_id)

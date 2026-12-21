@@ -129,7 +129,8 @@ export function useMoveDeal() {
     },
     onSettled: () => {
       pendingMoves -= 1
-      if (pendingMoves === 0) return client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'delete-impact' })
+      if (pendingMoves === 0)
+        return client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'delete-impact' })
     },
   })
 }

@@ -9,7 +9,10 @@ export function money(value: number): string {
 export function moneyShort(value: number): string {
   const abs = Math.abs(value)
   if (abs >= 1e6) {
-    const text = (value / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')
+    const text = (value / 1e6)
+      .toFixed(2)
+      .replace(/\.?0+$/, '')
+      .replace('.', ',')
     return `US$ ${text} M`
   }
   if (abs >= 1e3) return `US$ ${Math.round(value / 1e3)} k`

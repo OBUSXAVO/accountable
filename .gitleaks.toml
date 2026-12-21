@@ -1,0 +1,10 @@
+# gitleaks' own rules, plus the one place a key is allowed: .env is ignored by git,
+# and it is where this computer's own keys belong.
+# [allowlist] and `gitleaks detect` work both in the 8.16 that Ubuntu ships and in
+# the latest 8.x.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The local .env file, which git ignores"
+paths = ['''(^|/)\.env$''']

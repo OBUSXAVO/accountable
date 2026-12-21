@@ -14,10 +14,16 @@ import {
   type KeyboardCoordinateGetter,
   type UniqueIdentifier,
 } from '@dnd-kit/core'
-import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { keys, useMoveDeal, usePipeline } from '../api/queries'
 import type { Deal, Pipeline, Stage } from '../api/types'
@@ -94,12 +100,18 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
   const movedRecently = useRef(false)
   // The keyboard sensor keeps the options it started with, so it reads the columns through a ref.
   const itemsRef = useRef(items)
-  itemsRef.current = items
+  useLayoutEffect(() => {
+    itemsRef.current = items
+  })
 
-  // Follow the server (or the optimistic cache) whenever no card is in the air.
-  useEffect(() => {
-    if (activeId === null) setItems(columnIds(pipeline))
-  }, [pipeline, activeId])
+  // Follow the server (or the optimistic cache) when it changes and no card is in the air.
+  // Adjusted while rendering, as React recommends, so a dropped card never shows its old
+  // place for a frame before the optimistic cache arrives.
+  const [shownPipeline, setShownPipeline] = useState(pipeline)
+  if (pipeline !== shownPipeline && activeId === null) {
+    setShownPipeline(pipeline)
+    setItems(columnIds(pipeline))
+  }
 
   const dealsById = useMemo(() => {
     const map = new Map<number, Deal>()
@@ -118,7 +130,9 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
   )
 
   // Left and right jump to the next column; up and down move within the column.
-  function columnKeyboardCoordinates(...[event, args]: Parameters<KeyboardCoordinateGetter>): ReturnType<KeyboardCoordinateGetter> {
+  function columnKeyboardCoordinates(
+    ...[event, args]: Parameters<KeyboardCoordinateGetter>
+  ): ReturnType<KeyboardCoordinateGetter> {
     if (event.code !== 'ArrowLeft' && event.code !== 'ArrowRight') return sortableKeyboardCoordinates(event, args)
     event.preventDefault()
     const { active, droppableRects } = args.context
@@ -256,7 +270,9 @@ function Board({ pipeline, onAdd }: { pipeline: Pipeline; onAdd: (stage: Stage) 
         ))}
       </div>
       <DragOverlay dropAnimation={null}>
-        {active ? <CardBody deal={active} compact={!stageInfo(containerOf(active.id) ?? active.stage).open} lifted /> : null}
+        {active ? (
+          <CardBody deal={active} compact={!stageInfo(containerOf(active.id) ?? active.stage).open} lifted />
+        ) : null}
       </DragOverlay>
     </DndContext>
   )
@@ -315,7 +331,12 @@ function Column({
         </div>
       </SortableContext>
       {info.open && (
-        <button type="button" className="add-deal" onClick={() => onAdd(stage)} aria-label={`Añadir acuerdo en ${info.name}`}>
+        <button
+          type="button"
+          className="add-deal"
+          onClick={() => onAdd(stage)}
+          aria-label={`Añadir acuerdo en ${info.name}`}
+        >
           <Icon name="plus" size={14} />
           Añadir acuerdo
         </button>
@@ -326,10 +347,11 @@ function Column({
 
 function SortableCard({ deal, compact }: { deal: Deal; compact: boolean }) {
   const navigate = useNavigate()
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging, active } = useSortable({
-    id: deal.id,
-    attributes: { roleDescription: 'tarjeta arrastrable' },
-  })
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging, active } =
+    useSortable({
+      id: deal.id,
+      attributes: { roleDescription: 'tarjeta arrastrable' },
+    })
   const style = { transform: CSS.Translate.toString(transform), transition }
 
   if (isDragging) {
@@ -346,6 +368,9 @@ function SortableCard({ deal, compact }: { deal: Deal; compact: boolean }) {
       style={style}
       {...attributes}
       {...listeners}
+      // The same role and tab stop dnd-kit gives, written out so they are plain to see.
+      role="button"
+      tabIndex={0}
       aria-label={`${deal.name}, ${deal.organization_name}, ${money(deal.value)}`}
       className="card-shell"
       data-testid={`card-${deal.id}`}
@@ -369,7 +394,9 @@ function CardBody({ deal, compact, lifted }: { deal: Deal; compact: boolean; lif
       <Link to={`/acuerdos/${deal.id}`} className="card-name" tabIndex={-1}>
         {deal.name}
       </Link>
-      <div className="card-org">{compact ? deal.organization_name : `${deal.organization_name}, ${deal.contact_name}`}</div>
+      <div className="card-org">
+        {compact ? deal.organization_name : `${deal.organization_name}, ${deal.contact_name}`}
+      </div>
       <div className="card-row">
         <span className="num">{money(deal.value)}</span>
         {deal.is_late ? (

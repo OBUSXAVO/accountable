@@ -59,13 +59,17 @@ def _funnel(conn: Connection, since: date) -> list[dict[str, Any]]:
 
 def _followups(conn: Connection, today: date) -> list[dict[str, Any]]:
     horizon = today + timedelta(days=activity_service.UPCOMING_DAYS)
-    query = activity_service._query().where(
-        and_(
-            activities.c.follow_up_date.is_not(None),
-            activities.c.done.is_(False),
-            activities.c.follow_up_date <= horizon,
+    query = (
+        activity_service._query()
+        .where(
+            and_(
+                activities.c.follow_up_date.is_not(None),
+                activities.c.done.is_(False),
+                activities.c.follow_up_date <= horizon,
+            )
         )
-    ).order_by(activities.c.follow_up_date, activities.c.id)
+        .order_by(activities.c.follow_up_date, activities.c.id)
+    )
     return [activity_service.decorate(dict(r), today) for r in conn.execute(query).mappings()]
 
 
@@ -80,7 +84,7 @@ def summary(conn: Connection) -> dict[str, Any]:
     open_deals = [d for d in all_deals if d["stage"] in OPEN_STAGES]
     closed = [d for d in all_deals if d["stage"] in CLOSED_STAGES and window_start <= d["close_date"] <= month_end]
 
-    months = []
+    months: list[dict[str, Any]] = []
     for start in starts:
         in_month = [d for d in closed if month_start(d["close_date"]) == start]
         won = [d for d in in_month if d["stage"] == "won"]
