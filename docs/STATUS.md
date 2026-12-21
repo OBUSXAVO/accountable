@@ -45,6 +45,7 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
   - Claude Code (`.claude/settings.json`, scripts en `.claude/hooks/`): `Stop` ejecuta `npm run check:quick` y, si falla, hace seguir al agente una sola vez con los errores; no repite la comprobación si el árbol de trabajo no ha cambiado desde la última vez que pasó. `PreToolUse` impide modificar cualquier archivo `.env`, también desde Bash.
 - CI en GitHub Actions (`.github/workflows/ci.yml`, job `check`, en cada push a cualquier rama): gitleaks sobre todo el historial, luego Node, uv y `npm run check` con el Google Chrome del runner. Si falla, sube `playwright-report/` y `test-results/` como artefacto. Sin secretos.
 - El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
+- El harness está integrado en `main` (pull request #4 de `harness`, merge el 21/12/2026). El CI pasó sobre `main` después del merge.
 
 ## A tener en cuenta
 
