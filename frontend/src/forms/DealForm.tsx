@@ -39,6 +39,31 @@ export const dealSchema = z.object({
 })
 
 type Values = z.infer<typeof dealSchema>
+type Defaults = { stage?: Stage; organization_id?: number; contact_id?: number }
+
+function initialValues(deal: Deal | undefined, defaults: Defaults = {}): Values {
+  if (deal) {
+    return {
+      name: deal.name,
+      organization_id: String(deal.organization_id),
+      contact_id: String(deal.contact_id),
+      stage: deal.stage,
+      value: String(deal.value),
+      probability: String(deal.probability),
+      close_date: deal.close_date,
+    }
+  }
+  const stage = defaults.stage ?? 'new'
+  return {
+    name: '',
+    organization_id: String(defaults.organization_id ?? ''),
+    contact_id: String(defaults.contact_id ?? ''),
+    stage,
+    value: '',
+    probability: String(stageInfo(stage).probability),
+    close_date: '',
+  }
+}
 
 export function DealForm({
   deal,
@@ -47,7 +72,7 @@ export function DealForm({
   onSaved,
 }: {
   deal?: Deal
-  defaults?: { stage?: Stage; organization_id?: number; contact_id?: number }
+  defaults?: Defaults
   onClose: () => void
   onSaved?: (saved: DealDetail) => void
 }) {
@@ -56,7 +81,6 @@ export function DealForm({
   const contacts = useContacts()
   const toast = useToast()
   const [formError, setFormError] = useState<string | null>(null)
-  const stage = deal?.stage ?? defaults?.stage ?? 'new'
   const {
     register,
     handleSubmit,
@@ -67,16 +91,9 @@ export function DealForm({
     formState: { errors },
   } = useForm<Values>({
     resolver: zodResolver(dealSchema),
-    defaultValues: {
-      name: deal?.name ?? '',
-      organization_id: String(deal?.organization_id ?? defaults?.organization_id ?? ''),
-      contact_id: String(deal?.contact_id ?? defaults?.contact_id ?? ''),
-      stage,
-      value: deal ? String(deal.value) : '',
-      probability: String(deal?.probability ?? stageInfo(stage).probability),
-      close_date: deal?.close_date ?? '',
-    },
+    defaultValues: initialValues(deal, defaults),
   })
+  const errorOf = (name: keyof Values) => errors[name]?.message
 
   const organizationId = useWatch({ control, name: 'organization_id' })
   const orgContacts = (contacts.data ?? []).filter((c) => String(c.organization_id) === organizationId)
@@ -124,10 +141,10 @@ export function DealForm({
     <Modal title={title} onClose={onClose} width={560}>
       <form onSubmit={submit} noValidate>
         <div className="form-grid">
-          <Field label="Nombre" error={errors.name?.message} wide>
-            <input autoFocus {...register('name')} aria-invalid={Boolean(errors.name)} />
+          <Field label="Nombre" error={errorOf('name')} wide>
+            <input {...register('name')} aria-invalid={Boolean(errors.name)} />
           </Field>
-          <Field label="Organización" error={errors.organization_id?.message}>
+          <Field label="Organización" error={errorOf('organization_id')}>
             <select {...register('organization_id')} aria-invalid={Boolean(errors.organization_id)}>
               <option value="">Elige una organización</option>
               {(organizations.data ?? []).map((org) => (
@@ -139,7 +156,7 @@ export function DealForm({
           </Field>
           <Field
             label="Contacto principal"
-            error={errors.contact_id?.message}
+            error={errorOf('contact_id')}
             hint={organizationId && orgContacts.length === 0 ? 'Esta organización no tiene contactos' : undefined}
           >
             <select {...register('contact_id')} disabled={!organizationId} aria-invalid={Boolean(errors.contact_id)}>
@@ -151,10 +168,11 @@ export function DealForm({
               ))}
             </select>
           </Field>
-          <Field label="Etapa" error={errors.stage?.message}>
+          <Field label="Etapa" error={errorOf('stage')}>
             <select
               {...register('stage', {
-                onChange: (event) => setValue('probability', String(stageInfo(event.target.value as Stage).probability)),
+                onChange: (event) =>
+                  setValue('probability', String(stageInfo(event.target.value as Stage).probability)),
               })}
             >
               {STAGES.map((s) => (
@@ -164,13 +182,18 @@ export function DealForm({
               ))}
             </select>
           </Field>
-          <Field label="Fecha de cierre" error={errors.close_date?.message}>
+          <Field label="Fecha de cierre" error={errorOf('close_date')}>
             <input type="date" {...register('close_date')} aria-invalid={Boolean(errors.close_date)} />
           </Field>
-          <Field label="Valor (US$)" error={errors.value?.message}>
-            <input inputMode="numeric" {...register('value')} aria-invalid={Boolean(errors.value)} placeholder="12500" />
+          <Field label="Valor (US$)" error={errorOf('value')}>
+            <input
+              inputMode="numeric"
+              {...register('value')}
+              aria-invalid={Boolean(errors.value)}
+              placeholder="12500"
+            />
           </Field>
-          <Field label="Probabilidad (%)" error={errors.probability?.message}>
+          <Field label="Probabilidad (%)" error={errorOf('probability')}>
             <input inputMode="numeric" {...register('probability')} aria-invalid={Boolean(errors.probability)} />
           </Field>
         </div>

@@ -7,13 +7,26 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c cyan,green \"uv run uvicorn backend.main:app --reload --port 8000\" \"npm run dev -w frontend\"",
     "test": "node scripts/test-all.mjs",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
+    "format": "prettier --write . && uv run ruff check --select I --fix --quiet && uv run ruff format",
     "test:unit": "uv run pytest -q && npm run test -w frontend",
     "test:e2e": "npm run build -w frontend && playwright test -c e2e/playwright.config.ts",
     "seed": "uv run python -m backend.seed",
-    "build": "npm run build -w frontend"
+    "build": "npm run build -w frontend",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.1",
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0"
   }
 }

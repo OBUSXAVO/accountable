@@ -2,9 +2,9 @@
 
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
-from backend.db import contacts, deals, organizations
+from backend.db import contacts, deals, insert_id, organizations
 from backend.schemas import OrganizationIn
 from backend.services import activities as activity_service
 from backend.services import contacts as contact_service
@@ -16,11 +16,7 @@ NOT_FOUND = "Organización no encontrada"
 
 
 def list_all(conn: Connection) -> list[dict[str, Any]]:
-    contact_count = (
-        select(func.count())
-        .where(contacts.c.organization_id == organizations.c.id)
-        .scalar_subquery()
-    )
+    contact_count = select(func.count()).where(contacts.c.organization_id == organizations.c.id).scalar_subquery()
     open_deal_count = (
         select(func.count())
         .where(deals.c.organization_id == organizations.c.id, deals.c.stage.in_(OPEN_STAGES))
@@ -42,15 +38,13 @@ def get(conn: Connection, org_id: int) -> dict[str, Any]:
 
 
 def create(conn: Connection, data: OrganizationIn) -> dict[str, Any]:
-    new_id = conn.execute(insert(organizations).values(**data.model_dump(), **stamps())).inserted_primary_key[0]
+    new_id = insert_id(conn, organizations, **data.model_dump(), **stamps())
     return get(conn, new_id)
 
 
 def update_one(conn: Connection, org_id: int, data: OrganizationIn) -> dict[str, Any]:
     get_row(conn, organizations, org_id, NOT_FOUND)
-    conn.execute(
-        update(organizations).where(organizations.c.id == org_id).values(**data.model_dump(), **stamps(False))
-    )
+    conn.execute(update(organizations).where(organizations.c.id == org_id).values(**data.model_dump(), **stamps(False)))
     return get(conn, org_id)
 
 
@@ -59,9 +53,7 @@ def _doomed_ids(conn: Connection, org_id: int) -> tuple[list[int], list[int]]:
     # Deals go with the organization, and also with any of its contacts.
     deal_ids = list(
         conn.execute(
-            select(deals.c.id).where(
-                (deals.c.organization_id == org_id) | deals.c.contact_id.in_(contact_ids)
-            )
+            select(deals.c.id).where((deals.c.organization_id == org_id) | deals.c.contact_id.in_(contact_ids))
         ).scalars()
     )
     return contact_ids, deal_ids

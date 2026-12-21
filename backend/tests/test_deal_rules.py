@@ -48,7 +48,7 @@ def test_probability_limits_are_accepted(client, make, value):
     assert put(client, make, deal, probability=value)["probability"] == value
 
 
-@pytest.mark.parametrize("value", [-1, 101, 50.5, "abc"])
+@pytest.mark.parametrize("value", [-1, 101, 50.5, "abc", "inf", "nan", True])
 def test_probability_out_of_range_or_decimal_is_rejected(client, make, value):
     deal = make.deal()
     response = client.put(f"/api/deals/{deal['id']}", json=make.deal_body(deal, probability=value))

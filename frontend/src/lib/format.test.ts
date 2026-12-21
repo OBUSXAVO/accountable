@@ -31,6 +31,12 @@ describe('dates', () => {
     expect(relativeDay('2026-12-17T09:00:00', '2026-12-18')).toBe('ayer')
     expect(relativeDay('2026-12-16', '2026-12-18')).toBe('hace 2 días')
     expect(relativeDay('2026-12-23', '2026-12-18')).toBe('en 5 días')
+    expect(relativeDay('2026-12-19', '2026-12-18')).toBe('mañana')
+  })
+
+  it('counts in months after 30 days', () => {
+    expect(relativeDay('2026-11-10', '2026-12-18')).toBe('hace 1 mes')
+    expect(relativeDay('2026-09-01', '2026-12-18')).toBe('hace 4 meses')
   })
 })
 

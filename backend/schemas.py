@@ -90,14 +90,16 @@ class ContactIn(Body):
 def _probability(value: Any) -> int | None:
     if value is None or value == "":
         return None
-    if isinstance(value, bool):
-        raise ValueError(PROBABILITY_MESSAGE)
     if isinstance(value, str):
         try:
             value = float(value.replace(",", "."))
         except ValueError:
             raise ValueError(PROBABILITY_MESSAGE) from None
-    if not isinstance(value, (int, float)) or value != int(value) or not 0 <= value <= 100:
+    # bool is a subclass of int, but True is not a probability. Pydantic turns only
+    # ValueError into a 422, so every rejection raises it. The range goes before
+    # int(), which fails on infinity and NaN.
+    is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
+    if not is_number or not 0 <= value <= 100 or value != int(value):
         raise ValueError(PROBABILITY_MESSAGE)
     return int(value)
 

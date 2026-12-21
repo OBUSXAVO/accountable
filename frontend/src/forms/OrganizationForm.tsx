@@ -56,7 +56,12 @@ export function OrganizationForm({
     try {
       const saved = await save.mutateAsync({
         id: organization?.id,
-        data: { name: values.name, website: blank(values.website), industry: blank(values.industry), notes: blank(values.notes) },
+        data: {
+          name: values.name,
+          website: blank(values.website),
+          industry: blank(values.industry),
+          notes: blank(values.notes),
+        },
       })
       toast('Organización guardada')
       onSaved?.(saved)
@@ -71,7 +76,7 @@ export function OrganizationForm({
       <form onSubmit={submit} noValidate>
         <div className="form-grid">
           <Field label="Nombre" error={errors.name?.message} wide>
-            <input autoFocus {...register('name')} aria-invalid={Boolean(errors.name)} />
+            <input {...register('name')} aria-invalid={Boolean(errors.name)} />
           </Field>
           <Field label="Sitio web" error={errors.website?.message}>
             <input {...register('website')} placeholder="https://empresa.com" aria-invalid={Boolean(errors.website)} />

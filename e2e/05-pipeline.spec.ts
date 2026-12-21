@@ -68,9 +68,7 @@ test('winning a deal updates the dashboard', async ({ page }) => {
   await page.waitForLoadState('networkidle')
 
   await page.getByRole('link', { name: 'Dashboard', exact: true }).click()
-  await expect
-    .poll(async () => amount(await page.getByTestId('won-this-month').textContent()))
-    .toBe(wonBefore + 45500)
+  await expect.poll(async () => amount(await page.getByTestId('won-this-month').textContent())).toBe(wonBefore + 45500)
   await expect(page.getByTestId('recent-activity').locator('li').first()).toContainText('Movido de Nuevo a Ganado')
 })
 

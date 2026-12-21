@@ -21,7 +21,13 @@ export function StatusChip({ status }: { status: ContactStatus }) {
 }
 
 /** Shown only when the API marks the deal as late. */
-export function LateChip({ deal, withDate = true }: { deal: { is_late: boolean; close_date: string }; withDate?: boolean }) {
+export function LateChip({
+  deal,
+  withDate = true,
+}: {
+  deal: { is_late: boolean; close_date: string }
+  withDate?: boolean
+}) {
   if (!deal.is_late) return null
   return <span className="chip chip-late">{withDate ? `Retrasado ${dm(deal.close_date)}` : 'Retrasado'}</span>
 }

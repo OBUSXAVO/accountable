@@ -6,8 +6,8 @@ from typing import Any
 from sqlalchemy import Connection, delete, func, insert, select, update
 
 from backend import config
-from backend.db import activities, contacts, deals, organizations
-from backend.errors import FieldError
+from backend.db import activities, contacts, deals, insert_id, organizations
+from backend.errors import FieldError, NotFound
 from backend.schemas import DealIn, DealMove
 from backend.services import activities as activity_service
 from backend.services.common import full_name, get_row, stamps
@@ -57,7 +57,7 @@ def list_all(
 def get_plain(conn: Connection, deal_id: int) -> dict[str, Any]:
     row = conn.execute(_query().where(deals.c.id == deal_id)).mappings().first()
     if row is None:
-        get_row(conn, deals, deal_id, NOT_FOUND)  # raises 404
+        raise NotFound(NOT_FOUND)
     return decorate(dict(row))
 
 
@@ -90,9 +90,7 @@ def pipeline(conn: Connection) -> dict[str, Any]:
 def _check_links(conn: Connection, organization_id: int, contact_id: int) -> None:
     if not conn.execute(select(organizations.c.id).where(organizations.c.id == organization_id)).first():
         raise FieldError("organization_id", "La organización no existe")
-    contact_org = conn.execute(
-        select(contacts.c.organization_id).where(contacts.c.id == contact_id)
-    ).first()
+    contact_org = conn.execute(select(contacts.c.organization_id).where(contacts.c.id == contact_id)).first()
     if contact_org is None:
         raise FieldError("contact_id", "El contacto no existe")
     if contact_org[0] != organization_id:
@@ -131,7 +129,7 @@ def create(conn: Connection, data: DealIn) -> dict[str, Any]:
     if values["probability"] is None:
         values["probability"] = PROBABILITY[data.stage]
     values["position"] = _end_position(conn, data.stage)
-    new_id = conn.execute(insert(deals).values(**values, **stamps())).inserted_primary_key[0]
+    new_id = insert_id(conn, deals, **values, **stamps())
     return get(conn, new_id)
 
 

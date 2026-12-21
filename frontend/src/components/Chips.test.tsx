@@ -31,6 +31,8 @@ describe('ConfirmDelete', () => {
   it('words single items and empty impacts', () => {
     expect(impactText({ contacts: 0, deals: 1, activities: 0 })).toBe('También se eliminará 1 acuerdo.')
     expect(impactText({ contacts: 0, deals: 0, activities: 2 })).toBe('También se eliminarán 2 actividades.')
-    expect(impactText({ contacts: 0, deals: 0, activities: 0 })).toBe('No hay registros vinculados que se vayan a eliminar.')
+    expect(impactText({ contacts: 0, deals: 0, activities: 0 })).toBe(
+      'No hay registros vinculados que se vayan a eliminar.',
+    )
   })
 })

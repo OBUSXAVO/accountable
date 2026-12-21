@@ -66,6 +66,7 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  SQLit
   - `npm run dev` arranca uvicorn con recarga y Vite, que hace de proxy de `/api` hacia el backend.
   - `npm run seed` restablece los datos.
   - `npm test` ejecuta las tres suites de pruebas (ver §9), aunque falle una, y muestra un resumen.
+  - `npm run check` ejecuta además Prettier, ESLint, ruff, la complejidad máxima de 15 por función, los tipos (tsc y ty) y gitleaks. `npm run check:quick` deja fuera las pruebas end-to-end y `npm run format` corrige el formato.
 
 ## 3. Modelo de datos
 
@@ -268,6 +269,7 @@ Dos columnas.
 ### Formularios y confirmaciones
 
 - **Formularios:** se abren en un diálogo modal.
+  - Al abrirse, el foco va al primer campo. Escape, "Cancelar" o un clic fuera del diálogo lo cierran sin guardar.
   - Validan antes de enviar y muestran el error debajo del campo.
   - El botón principal dice "Guardar" y el secundario "Cancelar".
   - En el formulario de acuerdo, al elegir organización se filtran los contactos. La probabilidad se rellena al elegir la etapa.
@@ -338,4 +340,5 @@ Dos columnas.
   - Registrar actividad con seguimiento y verla en el dashboard, y marcarla como hecha.
   - Eliminar con el aviso de cascada.
   - Sin errores en la consola.
+- Las pruebas unitarias del backend y del frontend deben cubrir al menos el 80 % del código. Las del frontend renderizan las páginas con una API falsa (`frontend/src/test/fakeApi.ts`).
 - Las pruebas usan su propia base de datos en un directorio temporal, nunca `data/accountable.db`.

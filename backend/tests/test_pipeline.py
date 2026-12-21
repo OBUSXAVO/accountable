@@ -1,5 +1,6 @@
-from backend.db import deals, get_engine
 from sqlalchemy import update
+
+from backend.db import deals, get_engine
 
 
 def column(client, stage):

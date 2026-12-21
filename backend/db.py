@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import (
     Boolean,
@@ -19,6 +20,7 @@ from sqlalchemy import (
     Text,
     create_engine,
     event,
+    insert,
     inspect,
 )
 
@@ -154,6 +156,11 @@ def create_schema(engine: Engine) -> bool:
     was_new = not inspect(engine).has_table("organizations")
     metadata.create_all(engine)
     return was_new
+
+
+def insert_id(conn: Connection, table: Table, **values: Any) -> int:
+    """Insert one row and return its new id."""
+    return conn.execute(insert(table).values(**values).returning(table.c.id)).scalar_one()
 
 
 def get_conn() -> Iterator[Connection]:

@@ -2,7 +2,12 @@ import { expect, it } from 'vitest'
 import type { Dashboard } from '../api/types'
 import { summarySentence } from './summary'
 
-const base = { today: '2026-12-18', won_this_month: 37000, negotiation_closing_this_month: 2, late_deals: 0 } as Dashboard
+const base = {
+  today: '2026-12-18',
+  won_this_month: 37000,
+  negotiation_closing_this_month: 2,
+  late_deals: 0,
+} as Dashboard
 
 it('builds the dashboard sentence from the figures', () => {
   expect(summarySentence(base)).toBe(

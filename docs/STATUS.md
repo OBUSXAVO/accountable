@@ -19,8 +19,9 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - `npm install` instala el frontend y las herramientas.
 - `npm run dev` arranca la API en el puerto 8000 y Vite en http://localhost:5173. Usa `data/accountable.db`.
 - `npm run seed` vuelve a los datos de ejemplo.
-- `npm test` ejecuta todas las pruebas y falla si alguna falla. Corre las tres suites aunque una falle y muestra un resumen al final. No necesita nada en marcha y nunca toca `data/`.
-  - `npm run test:unit`: pytest (74 pruebas) y Vitest (31 pruebas).
+- `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
+- `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca `data/`.
+  - `npm run test:unit`: pytest (77 pruebas, cobertura del 96 %) y Vitest (98 pruebas, cobertura del 87 %).
   - `npm run test:e2e`: construye el frontend y ejecuta 13 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
@@ -38,6 +39,11 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - Probado a mano en Docker: construye, arranca, conserva los datos al detener y arrancar, y `reset` restablece los datos de ejemplo.
 - Revisión según `docs/REVIEW.md` y correcciones aplicadas.
 - Documentación reorganizada (PIA-2): `docs/spec.md` describe todo el producto, y cada cambio tiene su carpeta `docs/changes/<nombre-de-la-rama>/`.
+- Harness: `docs/STANDARDS.md` y `npm run check`, con cobertura mínima del 80 % en backend y frontend.
+- Hooks:
+  - git `pre-commit` con Lefthook (`lefthook.yml`, instalado por `npm install` con el script `prepare`): formatea los archivos del staging (Prettier y ruff) y los vuelve a añadir, y luego pasa ESLint y ruff sobre ellos, tipos (tsc y ty) y `gitleaks protect --staged`. Sin pruebas.
+  - Claude Code (`.claude/settings.json`, scripts en `.claude/hooks/`): `Stop` ejecuta `npm run check:quick` y, si falla, hace seguir al agente una sola vez con los errores; no repite la comprobación si el árbol de trabajo no ha cambiado desde la última vez que pasó. `PreToolUse` impide modificar cualquier archivo `.env`, también desde Bash.
+- CI en GitHub Actions (`.github/workflows/ci.yml`, job `check`, en cada push a cualquier rama): gitleaks sobre todo el historial, luego Node, uv y `npm run check` con el Google Chrome del runner. Si falla, sube `playwright-report/` y `test-results/` como artefacto. Sin secretos.
 - El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
 
 ## A tener en cuenta

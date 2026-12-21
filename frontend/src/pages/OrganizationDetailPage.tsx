@@ -87,7 +87,12 @@ export function OrganizationDetailPage() {
           <Panel
             title={`Acuerdos (${org.deals.length})`}
             aside={
-              <Button variant="ghost" icon="plus" onClick={() => setDialog('deal')} disabled={org.contacts.length === 0}>
+              <Button
+                variant="ghost"
+                icon="plus"
+                onClick={() => setDialog('deal')}
+                disabled={org.contacts.length === 0}
+              >
                 Añadir acuerdo
               </Button>
             }
@@ -102,7 +107,8 @@ export function OrganizationDetailPage() {
                       {d.name}
                     </Link>
                     <div className="cell-sub">
-                      {d.contact_name}, cierre <span className="num">{dmy(d.close_date)}</span> <LateChip deal={d} withDate={false} />
+                      {d.contact_name}, cierre <span className="num">{dmy(d.close_date)}</span>{' '}
+                      <LateChip deal={d} withDate={false} />
                     </div>
                   </div>
                   <div className="linked-right">

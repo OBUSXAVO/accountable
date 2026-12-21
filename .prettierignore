@@ -1,0 +1,13 @@
+# Prose belongs to its authors, and these files to the tools that write them.
+*.md
+docs/
+course/
+community_contributions/
+.claude/
+.mcp.json
+package-lock.json
+uv.lock
+data/
+coverage/
+playwright-report/
+test-results/

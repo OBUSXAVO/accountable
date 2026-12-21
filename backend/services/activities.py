@@ -3,11 +3,11 @@
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, insert, or_, select, update
+from sqlalchemy import Connection, delete, func, or_, select, update
 
 from backend import config
-from backend.db import activities, contacts, deals
-from backend.errors import FieldError
+from backend.db import activities, contacts, deals, insert_id
+from backend.errors import FieldError, NotFound
 from backend.schemas import ActivityIn, ActivityUpdate
 from backend.services.common import full_name, get_row, stamps
 
@@ -66,7 +66,7 @@ def timeline(conn: Connection, contact_id: int | None = None, deal_id: int | Non
 def get(conn: Connection, activity_id: int) -> dict[str, Any]:
     row = conn.execute(_query().where(activities.c.id == activity_id)).mappings().first()
     if row is None:
-        get_row(conn, activities, activity_id, NOT_FOUND)
+        raise NotFound(NOT_FOUND)
     return decorate(dict(row))
 
 
@@ -94,18 +94,18 @@ def create(conn: Connection, data: ActivityIn) -> dict[str, Any]:
     elif not conn.execute(select(contacts.c.id).where(contacts.c.id == contact_id)).first():
         raise FieldError("contact_id", "El contacto no existe")
 
-    new_id = conn.execute(
-        insert(activities).values(
-            type=data.type,
-            description=data.description,
-            contact_id=contact_id,
-            deal_id=data.deal_id,
-            occurred_at=_when(data.occurred_at),
-            follow_up_date=data.follow_up_date,
-            done=data.done,
-            **stamps(),
-        )
-    ).inserted_primary_key[0]
+    new_id = insert_id(
+        conn,
+        activities,
+        type=data.type,
+        description=data.description,
+        contact_id=contact_id,
+        deal_id=data.deal_id,
+        occurred_at=_when(data.occurred_at),
+        follow_up_date=data.follow_up_date,
+        done=data.done,
+        **stamps(),
+    )
     return get(conn, new_id)
 
 

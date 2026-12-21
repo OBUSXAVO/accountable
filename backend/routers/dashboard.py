@@ -1,12 +1,11 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy import Connection
+from fastapi import APIRouter
 
-from backend.db import get_conn
+from backend.routers.deps import Conn
 from backend.services import dashboard as service
 
 router = APIRouter(tags=["dashboard"])
 
 
 @router.get("/dashboard")
-def get_dashboard(conn: Connection = Depends(get_conn)):
+def get_dashboard(conn: Conn):
     return service.summary(conn)

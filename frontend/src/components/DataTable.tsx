@@ -45,6 +45,7 @@ const features = tableFeatures({
 })
 
 type Features = typeof features
+type CellValue = string | number | null
 
 export interface TableColumn<T> {
   id: string
@@ -82,7 +83,7 @@ export function DataTable<T extends { id: number }>({
   const [globalFilter, setGlobalFilter] = useState('')
   const [sorting, setSorting] = useState<{ id: string; desc: boolean }[]>([])
 
-  const columnDefs = useMemo<ColumnDef<Features, T, any>[]>(
+  const columnDefs = useMemo<ColumnDef<Features, T, CellValue>[]>(
     () =>
       columns.map((column) => ({
         id: column.id,
@@ -91,8 +92,9 @@ export function DataTable<T extends { id: number }>({
         sortFn: column.numeric ? sortFn_basic : textEs,
         sortUndefined: 'last',
         enableGlobalFilter: column.searchable ?? !column.numeric,
-        cell: (ctx: { row: { original: T } }) => (column.cell ? column.cell(ctx.row.original) : column.value(ctx.row.original)),
-      })) as unknown as ColumnDef<Features, T, any>[],
+        cell: (ctx: { row: { original: T } }) =>
+          column.cell ? column.cell(ctx.row.original) : column.value(ctx.row.original),
+      })) as unknown as ColumnDef<Features, T, CellValue>[],
     [columns],
   )
 
@@ -185,7 +187,12 @@ export function DataTable<T extends { id: number }>({
                     <td className="actions-col">
                       {onEdit && <IconButton icon="edit" label="Editar" onClick={() => onEdit(row.original)} />}
                       {onDelete && (
-                        <IconButton icon="trash" label="Eliminar" className="danger" onClick={() => onDelete(row.original)} />
+                        <IconButton
+                          icon="trash"
+                          label="Eliminar"
+                          className="danger"
+                          onClick={() => onDelete(row.original)}
+                        />
                       )}
                     </td>
                   )}

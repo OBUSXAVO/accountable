@@ -55,7 +55,13 @@ export function DealsPage() {
         numeric: true,
         cell: (d) => percent(d.probability),
       },
-      { id: 'expected', header: 'Ingresos esperados', value: (d) => d.expected, numeric: true, cell: (d) => money(d.expected) },
+      {
+        id: 'expected',
+        header: 'Ingresos esperados',
+        value: (d) => d.expected,
+        numeric: true,
+        cell: (d) => money(d.expected),
+      },
       {
         id: 'close_date',
         header: 'Cierre',
@@ -98,7 +104,9 @@ export function DealsPage() {
         )}
       </section>
       {editing && <DealForm deal={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
-      {deleting && <DeleteRecord kind="deals" id={deleting.id} name={deleting.name} onClose={() => setDeleting(null)} />}
+      {deleting && (
+        <DeleteRecord kind="deals" id={deleting.id} name={deleting.name} onClose={() => setDeleting(null)} />
+      )}
     </>
   )
 }

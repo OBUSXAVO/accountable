@@ -11,7 +11,15 @@ export function ClosedDealsBars({ months }: { months: MonthFigures[] }) {
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={months} margin={{ top: 8, right: 4, bottom: 0, left: -18 }} barGap={2} barCategoryGap="22%">
           <CartesianGrid stroke={GRID} vertical={false} />
-          <XAxis dataKey="month" tickFormatter={monthLabel} tick={AXIS_TICK} axisLine={false} tickLine={false} interval={0} dy={4} />
+          <XAxis
+            dataKey="month"
+            tickFormatter={monthLabel}
+            tick={AXIS_TICK}
+            axisLine={false}
+            tickLine={false}
+            interval={0}
+            dy={4}
+          />
           <YAxis allowDecimals={false} tick={AXIS_TICK} axisLine={false} tickLine={false} />
           <Tooltip
             cursor={{ fill: 'rgba(7, 59, 76, 0.05)' }}
