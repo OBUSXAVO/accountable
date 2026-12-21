@@ -1,6 +1,6 @@
 # Estado
 
-El MVP de `docs/intent.md` está construido según `docs/plan.md`: las cinco secciones, los datos de ejemplo, Docker y las pruebas.
+El MVP está construido: las cinco secciones, los datos de ejemplo, Docker y las pruebas. `docs/spec.md` describe el producto tal como está, y la intención y el plan del MVP están en `docs/changes/mvp/`.
 
 ## Usar Accountable (solo hace falta Docker)
 
@@ -37,6 +37,7 @@ La zona horaria de "hoy" es `America/Mexico_City`. Para usar otra, arranca con `
 - Un único contenedor (`Dockerfile` y `docker-compose.yml`) que sirve la API y el frontend construido.
 - Probado a mano en Docker: construye, arranca, conserva los datos al detener y arrancar, y `reset` restablece los datos de ejemplo.
 - Revisión según `docs/REVIEW.md` y correcciones aplicadas.
+- Documentación reorganizada (PIA-2): `docs/spec.md` describe todo el producto, y cada cambio tiene su carpeta `docs/changes/<nombre-de-la-rama>/`.
 - El MVP está integrado en `main` (merge de `mvp` el 21/12/2026) y subido al remoto `fork` (https://github.com/OBUSXAVO/accountable). Las tres suites pasan sobre `main`.
 
 ## A tener en cuenta

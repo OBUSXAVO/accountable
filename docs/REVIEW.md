@@ -8,7 +8,8 @@ Se debe realizar una revisión específica para cada uno de los siguientes punto
 
 - **Errores (Bugs):** el código cumple su función, incluso ante situaciones imprevistas o fallos.
 - **Seguridad:** no se exponen secretos ni datos personales, y se garantiza que nadie pueda realizar acciones no autorizadas.
-- **Conformidad con `spec.md` y `plan.md`:** el cambio se ajusta a lo estipulado en dichos documentos, sin omisiones ni elementos adicionales.
+- **Conformidad con `spec.md` y `plan.md`:** el cambio se ajusta a lo estipulado en `docs/spec.md` y en el `plan.md` de su carpeta `docs/changes/<nombre-de-la-rama>/`, sin omisiones ni elementos adicionales.
+- **Código sin especificar:** se señala el código que hace algo que `docs/spec.md` no describe.
 
 ## Hallazgos importantes
 
