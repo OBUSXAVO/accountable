@@ -474,3 +474,59 @@
 .page-actions .btn-secondary:hover:not(:disabled) {
   background: var(--field-hover);
 }
+
+/* Your account, at the right end of the top bar */
+.user-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sea);
+  color: var(--midnight);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.user-menu .menu {
+  top: 44px;
+  min-width: 220px;
+}
+
+.menu-who {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Sign in */
+.sign-in {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.sign-in .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 380px;
+  padding: 32px;
+}
+
+.sign-in .form-error {
+  margin-top: 0;
+}
+
+.sign-in .btn {
+  justify-content: center;
+}

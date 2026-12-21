@@ -2,10 +2,15 @@
 and a fixed "today" (2026-12-18).
 """
 
+import json
 import shutil
+import time
 
+import jwt
 import pytest
+from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi.testclient import TestClient
+from jwt.algorithms import ECAlgorithm
 from sqlalchemy import create_engine
 
 from backend.db import dispose_engines
@@ -13,6 +18,24 @@ from backend.main import app
 from backend.migrate import upgrade
 
 TODAY = "2026-12-18"
+AUTH_URL = "https://auth.test"
+ANA = {"sub": "11111111-1111-1111-1111-111111111111", "email": "ana@example.com"}
+LUIS = {
+    "sub": "22222222-2222-2222-2222-222222222222",
+    "email": "luis@example.com",
+    "user_metadata": {"full_name": "Luis Vega"},
+}
+SIGNING_KEY = ec.generate_private_key(ec.SECP256R1())
+
+
+def sign(claims: dict, key=SIGNING_KEY, **changes) -> str:
+    """A token like the ones Supabase Auth gives, signed with the tests' own key."""
+    standard = {"iss": f"{AUTH_URL}/auth/v1", "aud": "authenticated", "exp": int(time.time()) + 3600}
+    return jwt.encode({**standard, **claims, **changes}, key, algorithm="ES256", headers={"kid": "test"})
+
+
+def bearer(claims: dict, **changes) -> dict[str, str]:
+    return {"Authorization": f"Bearer {sign(claims, **changes)}"}
 
 
 @pytest.fixture(autouse=True)
@@ -20,6 +43,11 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'test.db'}")
     monkeypatch.setenv("ACCOUNTABLE_TODAY", TODAY)
     monkeypatch.setenv("ACCOUNTABLE_FRONTEND_DIST", str(tmp_path / "dist"))
+    monkeypatch.setenv("SUPABASE_URL", AUTH_URL)
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test")
+    # The tests' public key, in place of the request to Supabase.
+    public = json.loads(ECAlgorithm.to_jwk(SIGNING_KEY.public_key()))
+    monkeypatch.setattr(jwt.PyJWKClient, "fetch_data", lambda _self: {"keys": [{**public, "kid": "test"}]})
     yield
     dispose_engines()
 
@@ -41,14 +69,14 @@ def client(empty_db, tmp_path):
     path = tmp_path / "test.db"
     if not path.exists():  # seeded_client may have made it already
         shutil.copy(empty_db, path)
-    with TestClient(app) as test_client:
+    with TestClient(app, headers=bearer(ANA)) as test_client:
         yield test_client
 
 
 @pytest.fixture
 def seeded_client():
     """A brand new database, which the app fills with the sample data on startup."""
-    with TestClient(app) as test_client:
+    with TestClient(app, headers=bearer(ANA)) as test_client:
         yield test_client
 
 

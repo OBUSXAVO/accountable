@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from backend.routers.deps import Conn
+from backend.routers.deps import Author, Conn
 from backend.schemas import DealIn, DealMove
 from backend.services import deals as service
 
@@ -13,8 +13,8 @@ def list_deals(conn: Conn):
 
 
 @router.post("", status_code=201)
-def create_deal(data: DealIn, conn: Conn):
-    return service.create(conn, data)
+def create_deal(data: DealIn, conn: Conn, author: Author):
+    return service.create(conn, data, author)
 
 
 @router.get("/{deal_id}")
@@ -23,8 +23,8 @@ def get_deal(deal_id: int, conn: Conn):
 
 
 @router.put("/{deal_id}")
-def update_deal(deal_id: int, data: DealIn, conn: Conn):
-    return service.update_one(conn, deal_id, data)
+def update_deal(deal_id: int, data: DealIn, conn: Conn, author: Author):
+    return service.update_one(conn, deal_id, data, author)
 
 
 @router.delete("/{deal_id}", status_code=204)
@@ -38,5 +38,5 @@ def deal_delete_impact(deal_id: int, conn: Conn):
 
 
 @router.post("/{deal_id}/move")
-def move_deal(deal_id: int, data: DealMove, conn: Conn):
-    return service.move(conn, deal_id, data)
+def move_deal(deal_id: int, data: DealMove, conn: Conn, author: Author):
+    return service.move(conn, deal_id, data, author)

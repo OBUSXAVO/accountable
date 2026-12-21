@@ -6,7 +6,7 @@ import { ActivityForm } from '../components/ActivityForm'
 import { Button } from '../components/Button'
 import { LateChip, StageChip } from '../components/Chips'
 import { DeleteRecord } from '../components/DeleteRecord'
-import { BackLink, Facts } from '../components/Detail'
+import { authorship, BackLink, Facts } from '../components/Detail'
 import { LoadError, Loading, PageHeader } from '../components/Layout'
 import { Panel } from '../components/Panel'
 import { Timeline } from '../components/Timeline'
@@ -71,6 +71,7 @@ export function DealDetailPage() {
               items={[
                 ['Organización', <Link to={`/organizaciones/${deal.organization_id}`}>{deal.organization_name}</Link>],
                 ['Contacto principal', <Link to={`/contactos/${deal.contact_id}`}>{deal.contact_name}</Link>],
+                ...authorship(deal),
               ]}
             />
           </Panel>

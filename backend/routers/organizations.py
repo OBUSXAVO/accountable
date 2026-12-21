@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from backend.routers.deps import Conn
+from backend.routers.deps import Author, Conn
 from backend.schemas import OrganizationIn
 from backend.services import organizations as service
 
@@ -13,8 +13,8 @@ def list_organizations(conn: Conn):
 
 
 @router.post("", status_code=201)
-def create_organization(data: OrganizationIn, conn: Conn):
-    return service.create(conn, data)
+def create_organization(data: OrganizationIn, conn: Conn, author: Author):
+    return service.create(conn, data, author)
 
 
 @router.get("/{org_id}")
@@ -23,8 +23,8 @@ def get_organization(org_id: int, conn: Conn):
 
 
 @router.put("/{org_id}")
-def update_organization(org_id: int, data: OrganizationIn, conn: Conn):
-    return service.update_one(conn, org_id, data)
+def update_organization(org_id: int, data: OrganizationIn, conn: Conn, author: Author):
+    return service.update_one(conn, org_id, data, author)
 
 
 @router.delete("/{org_id}", status_code=204)

@@ -32,17 +32,39 @@ async function parseError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, 'No se pudo completar la operación. Inténtalo de nuevo.')
 }
 
+interface Session {
+  token: () => Promise<string | null>
+  /** The API did not accept the token. */
+  rejected: () => void
+}
+
+let session: Session | null = null
+
+/** SessionGate connects the signed-in session, and every request carries its token. */
+export function connectSession(next: Session | null) {
+  session = next
+}
+
+async function requestHeaders(hasBody: boolean): Promise<Record<string, string> | undefined> {
+  const headers: Record<string, string> = {}
+  if (hasBody) headers['Content-Type'] = 'application/json'
+  const token = await session?.token()
+  if (token) headers.Authorization = `Bearer ${token}`
+  return Object.keys(headers).length > 0 ? headers : undefined
+}
+
 export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
   let response: Response
   try {
     response = await fetch(`/api${path}`, {
       method: options.method ?? 'GET',
-      headers: options.body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers: await requestHeaders(options.body !== undefined),
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     })
   } catch {
     throw new ApiError(0, 'No hay conexión con el servidor')
   }
+  if (response.status === 401) session?.rejected()
   if (!response.ok) throw await parseError(response)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T

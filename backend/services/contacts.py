@@ -10,6 +10,7 @@ from backend.schemas import ContactIn
 from backend.services import activities as activity_service
 from backend.services import deals as deal_service
 from backend.services.common import exists, full_name, get_row, stamps
+from backend.services.users import add_names
 
 NOT_FOUND = "Contacto no encontrado"
 
@@ -32,7 +33,7 @@ def list_all(conn: Connection, organization_id: int | None = None) -> list[dict[
 
 
 def get(conn: Connection, contact_id: int) -> dict[str, Any]:
-    contact = _with_names(get_row(conn, contacts, contact_id, NOT_FOUND))
+    contact = add_names(conn, _with_names(get_row(conn, contacts, contact_id, NOT_FOUND)))
     org = None
     if contact["organization_id"] is not None:
         org = (
@@ -54,13 +55,13 @@ def _check(conn: Connection, data: ContactIn) -> None:
         raise FieldError("organization_id", "La organización no existe")
 
 
-def create(conn: Connection, data: ContactIn) -> dict[str, Any]:
+def create(conn: Connection, data: ContactIn, author: str) -> dict[str, Any]:
     _check(conn, data)
-    new_id = insert_id(conn, contacts, **data.model_dump(), **stamps())
+    new_id = insert_id(conn, contacts, **data.model_dump(), **stamps(author))
     return get(conn, new_id)
 
 
-def update_one(conn: Connection, contact_id: int, data: ContactIn) -> dict[str, Any]:
+def update_one(conn: Connection, contact_id: int, data: ContactIn, author: str) -> dict[str, Any]:
     old = get_row(conn, contacts, contact_id, NOT_FOUND)
     _check(conn, data)
     if data.organization_id != old["organization_id"]:
@@ -73,7 +74,9 @@ def update_one(conn: Connection, contact_id: int, data: ContactIn) -> dict[str, 
                 "organization_id",
                 f"Es el contacto principal de {owned} {noun} de su organización. Cambia antes el contacto de {target}",
             )
-    conn.execute(update(contacts).where(contacts.c.id == contact_id).values(**data.model_dump(), **stamps(False)))
+    conn.execute(
+        update(contacts).where(contacts.c.id == contact_id).values(**data.model_dump(), **stamps(author, created=False))
+    )
     return get(conn, contact_id)
 
 

@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { SessionGate } from './auth/SessionGate'
 import { Layout } from './components/Layout'
 import { ToastProvider } from './components/Toast'
 import { ContactDetailPage } from './pages/ContactDetailPage'
@@ -42,7 +43,9 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <BrowserRouter>
-          <AppRoutes />
+          <SessionGate>
+            <AppRoutes />
+          </SessionGate>
         </BrowserRouter>
       </ToastProvider>
     </QueryClientProvider>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dm, dmy, money, moneyShort, percent, relativeDay } from './format'
+import { dm, dmy, initials, money, moneyShort, percent, relativeDay } from './format'
 
 describe('money', () => {
   it('groups thousands with a dot, even with four digits', () => {
@@ -42,4 +42,13 @@ describe('dates', () => {
 
 it('formats percentages with a space', () => {
   expect(percent(75)).toBe('75 %')
+})
+
+describe('initials', () => {
+  it.each([
+    ['Luis Vega', 'LV'],
+    ['María del Mar Gil', 'MG'],
+    ['ana.ruiz@acme.com', 'AR'],
+    ['ana@acme.com', 'A'],
+  ])('%s -> %s', (name, expected) => expect(initials(name)).toBe(expected))
 })

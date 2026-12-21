@@ -17,6 +17,7 @@ import type {
   OrganizationInput,
   Pipeline,
   RecordKind,
+  User,
 } from './types'
 
 export const keys = {
@@ -30,6 +31,7 @@ export const keys = {
   dashboard: ['dashboard'] as const,
 }
 
+export const useMe = () => useQuery({ queryKey: ['me'], queryFn: () => api<User>('/me'), staleTime: Infinity })
 export const useOrganizations = () =>
   useQuery({ queryKey: keys.organizations, queryFn: () => api<Organization[]>('/organizations') })
 export const useOrganization = (id: number) =>

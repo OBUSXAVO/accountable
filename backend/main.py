@@ -3,13 +3,15 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 
 from backend import config, errors
+from backend.auth import User, current_user
 from backend.db import get_engine
 from backend.migrate import upgrade
 from backend.routers import activities, contacts, dashboard, deals, organizations, pipeline
+from backend.routers.deps import CurrentUser
 from backend.seed import fill
 
 
@@ -22,15 +24,29 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Accountable", lifespan=lifespan)
+# Without the generated docs pages, which would be open to anyone.
+app = FastAPI(title="Accountable", lifespan=lifespan, openapi_url=None)
 errors.install(app)
 
-api = APIRouter(prefix="/api")
+# The only two routes that answer without a session.
+public = APIRouter(prefix="/api")
+api = APIRouter(prefix="/api", dependencies=[Depends(current_user)])
 
 
-@api.get("/health")
+@public.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@public.get("/config")
+def browser_config() -> dict:
+    """What the browser needs to sign in, given at run time so one build works everywhere."""
+    return {"supabase_url": config.supabase_url(), "supabase_publishable_key": config.supabase_publishable_key()}
+
+
+@api.get("/me")
+def me(user: CurrentUser) -> User:
+    return user
 
 
 @api.get("/today")
@@ -41,6 +57,7 @@ def today() -> dict:
 
 for module in (organizations, contacts, deals, activities, pipeline, dashboard):
     api.include_router(module.router)
+app.include_router(public)
 app.include_router(api)
 
 

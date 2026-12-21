@@ -58,3 +58,13 @@ export function relativeDay(iso: string, today: string): string {
   }
   return `en ${diff} días`
 }
+
+/** "Luis Vega" -> LV, "ana.ruiz@acme.com" -> AR, "ana@acme.com" -> A */
+export function initials(name: string): string {
+  const words = name
+    .split('@')[0]
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+  const picked = words.length > 1 ? [words[0], words[words.length - 1]] : words
+  return picked.map((word) => word[0].toUpperCase()).join('')
+}

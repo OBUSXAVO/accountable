@@ -18,6 +18,15 @@ def database_url() -> str:
     return _required("DATABASE_URL")
 
 
+def supabase_url() -> str:
+    return _required("SUPABASE_URL").rstrip("/")
+
+
+def supabase_publishable_key() -> str:
+    """The one key that may reach the browser."""
+    return _required("SUPABASE_PUBLISHABLE_KEY")
+
+
 def today() -> date:
     """The only source of "today" for the whole app.
 

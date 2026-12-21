@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { UserMenu } from './UserMenu'
 
 const TABS = [
   { to: '/', label: 'Dashboard', end: true },
@@ -22,6 +23,7 @@ export function TopBar() {
           </NavLink>
         ))}
       </nav>
+      <UserMenu />
     </header>
   )
 }

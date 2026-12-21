@@ -12,6 +12,7 @@
     "format": "prettier --write . && uv run ruff check --select I --fix --quiet && uv run ruff format",
     "test:unit": "uv run pytest -q && npm run test -w frontend",
     "test:e2e": "npm run build -w frontend && playwright test -c e2e/playwright.config.ts",
+    "dev:fake": "npm run build -w frontend && node e2e/server.mjs",
     "seed": "uv run --env-file .env python -m backend.seed",
     "build": "npm run build -w frontend",
     "prepare": "lefthook install"

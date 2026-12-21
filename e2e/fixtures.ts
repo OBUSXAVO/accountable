@@ -1,15 +1,58 @@
-import { expect, test as base, type Locator, type Page } from '@playwright/test'
+import { expect, request as http, test as base, type Locator, type Page } from '@playwright/test'
+import { AUTH_URL, TEST_PASSWORD } from './auth.mjs'
+
+interface Session {
+  access_token: string
+}
+
+/** The session that signing in would leave in the browser. */
+async function sessionOf(email: string): Promise<Session> {
+  const context = await http.newContext()
+  const url = `${AUTH_URL}/auth/v1/token?grant_type=password`
+  const response = await context.post(url, { data: { email, password: TEST_PASSWORD } })
+  const session = await response.json()
+  await context.dispose()
+  return session
+}
+
+/** Fill in the sign-in screen by hand. */
+export async function signIn(page: Page, email: string, password = TEST_PASSWORD) {
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Contraseña').fill(password)
+  await page.getByRole('button', { name: 'Entrar' }).click()
+}
+
+interface Options {
+  /** Who starts the test signed in, or null for nobody. */
+  user: string | null
+  /** Console errors that a test causes on purpose. */
+  expectedErrors: RegExp | null
+}
 
 /**
  * Every test fails on a browser console error or on a request that leaves
- * the machine (the app must work offline once built).
+ * the machine (nothing in these tests may reach Supabase).
  */
-export const test = base.extend<{ guard: void }>({
+export const test = base.extend<Options & { session: Session | null; guard: void }>({
+  user: ['ana.ruiz@example.com', { option: true }],
+  expectedErrors: [null, { option: true }],
+  session: async ({ user }, use) => use(user ? await sessionOf(user) : null),
+  storageState: async ({ session, baseURL }, use) => {
+    const localStorage = [{ name: 'accountable-session', value: JSON.stringify(session) }]
+    await use({ cookies: [], origins: session ? [{ origin: baseURL!, localStorage }] : [] })
+  },
+  request: async ({ session, baseURL }, use) => {
+    const headers = session ? { Authorization: `Bearer ${session.access_token}` } : undefined
+    const context = await http.newContext({ baseURL, extraHTTPHeaders: headers })
+    await use(context)
+    await context.dispose()
+  },
   guard: [
-    async ({ page }, use) => {
+    async ({ page, expectedErrors }, use) => {
       const problems: string[] = []
       page.on('console', (message) => {
-        if (message.type() === 'error') problems.push(`console: ${message.text()}`)
+        if (message.type() === 'error' && !expectedErrors?.test(message.text()))
+          problems.push(`console: ${message.text()}`)
       })
       page.on('pageerror', (error) => problems.push(`page error: ${error.message}`))
       page.on('request', (request) => {
