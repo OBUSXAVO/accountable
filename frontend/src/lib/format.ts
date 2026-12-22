@@ -28,6 +28,11 @@ export function parseCents(text: string): number | null {
   return Number(match[1].replace(/\./g, '') + (match[2] ?? '').padEnd(2, '0'))
 }
 
+/** 150 -> "1,5", to fill a quantity that parseCents reads back. */
+export function quantityText(hundredths: number): string {
+  return String(hundredths / 100).replace('.', ',')
+}
+
 /** US$ 1,64 M, US$ 85 k; small amounts in full. */
 export function moneyShort(value: number): string {
   const abs = Math.abs(value)

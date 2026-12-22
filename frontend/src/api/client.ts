@@ -53,7 +53,12 @@ async function requestHeaders(hasBody: boolean): Promise<Record<string, string> 
   return Object.keys(headers).length > 0 ? headers : undefined
 }
 
-export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+interface Options {
+  method?: string
+  body?: unknown
+}
+
+async function request(path: string, options: Options = {}): Promise<Response> {
   let response: Response
   try {
     response = await fetch(`/api${path}`, {
@@ -66,6 +71,21 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   }
   if (response.status === 401) session?.rejected()
   if (!response.ok) throw await parseError(response)
+  return response
+}
+
+export async function api<T>(path: string, options?: Options): Promise<T> {
+  const response = await request(path, options)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+/** Save a file from the API. A plain link would not carry the session. */
+export async function download(path: string, filename: string): Promise<void> {
+  const url = URL.createObjectURL(await (await request(path)).blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
 }

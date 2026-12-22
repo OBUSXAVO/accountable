@@ -1,11 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import { centsText, dm, dmy, initials, money, moneyCents, moneyShort, parseCents, percent, relativeDay } from './format'
+import {
+  centsText,
+  dm,
+  dmy,
+  initials,
+  money,
+  moneyCents,
+  moneyShort,
+  parseCents,
+  percent,
+  quantityText,
+  relativeDay,
+} from './format'
 
 describe('money', () => {
   it('groups thousands with a dot, even with four digits', () => {
     expect(money(12500)).toBe('US$ 12.500')
     expect(money(9500)).toBe('US$ 9.500')
     expect(money(0)).toBe('US$ 0')
+  })
+})
+
+describe('quantityText', () => {
+  it('leaves out the zeros at the end', () => {
+    expect([100, 150, 33, 1, 150000].map(quantityText)).toEqual(['1', '1,5', '0,33', '0,01', '1500'])
+    expect([100, 150, 33, 1, 150000].map((n) => parseCents(quantityText(n)))).toEqual([100, 150, 33, 1, 150000])
   })
 })
 

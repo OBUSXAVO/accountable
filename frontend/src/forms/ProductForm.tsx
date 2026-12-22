@@ -6,17 +6,12 @@ import { useSaveProduct, type Product } from '../api/products'
 import { Button } from '../components/Button'
 import { Modal } from '../components/Modal'
 import { useToast } from '../components/Toast'
-import { centsText, moneyCents, parseCents } from '../lib/format'
-import { applyServerError, blank, Field } from './fields'
-
-const MAX_PRICE_CENTS = 1_000_000_000
+import { centsText, parseCents } from '../lib/format'
+import { applyServerError, blank, Field, price } from './fields'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Este campo es obligatorio').max(200, 'Máximo 200 caracteres'),
-  unit_price_cents: z
-    .string()
-    .refine((v) => parseCents(v) !== null, 'Escribe el precio, por ejemplo 1.250,50')
-    .refine((v) => (parseCents(v) ?? 0) <= MAX_PRICE_CENTS, `El precio máximo es ${moneyCents(MAX_PRICE_CENTS)}`),
+  unit_price_cents: price,
   description: z.string(),
 })
 
