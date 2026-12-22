@@ -15,6 +15,7 @@ Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá
 - **Seis secciones:** Dashboard, Organizaciones, Contactos, Acuerdos, Pipeline y Productos.
 - **Cinco tipos de registro:** organización, contacto, acuerdo, actividad y producto.
 - **Lista de precios:** los productos que vende la empresa, con su precio unitario. Todavía no se usan en los acuerdos.
+- **Ajustes de la empresa:** sus datos, su impuesto, los días para pagar y los prefijos de numeración, para los presupuestos y facturas que vendrán. Todavía no se usan en ningún documento.
 - **Inicio de sesión** con email y contraseña, y en cada registro y actividad, quién lo añadió.
 - **Búsqueda global** en la barra superior.
 - **Datos de ejemplo** realistas desde el primer arranque, para que todas las pantallas se vean vivas.
@@ -39,6 +40,7 @@ Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá
 - Etiquetas o campos personalizados.
 - Cambiar las etapas del pipeline.
 - Importar o exportar datos.
+- Más de una tasa de impuesto o preferencias personales.
 - Existencias, categorías, unidades o variantes de los productos, ni listas de precios por cliente.
 
 ## 2. Arquitectura
@@ -68,7 +70,7 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  Postg
 - **Scripts** (`scripts/`): versión `.sh` y `.cmd` de cada uno.
   - `start` hace `docker compose up -d --build` y muestra la URL.
   - `stop` hace `docker compose down`.
-  - `reset` ejecuta el seed dentro del contenedor. Dice en qué base va a borrar los datos y exige escribir `si`. Sin terminal, exige `--yes`.
+  - `reset` ejecuta el seed dentro del contenedor. Dice en qué base va a borrar los datos y los ajustes de empresa, y exige escribir `si`. Sin terminal, exige `--yes`.
 - **Configuración:** `DATABASE_URL`, `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, en variables de entorno. En local salen de `.env` (ver `.env.example`), que solo cargan `npm run dev`, `npm run seed` y Docker. En Render se escriben en su panel.
 - **Render:** `render.yaml` define un único servicio web gratuito con la misma imagen de Docker. El plan gratuito se duerme tras 15 minutos sin uso y tarda alrededor de un minuto en despertar.
 - **Desarrollo:** el `package.json` de la raíz tiene `frontend/` como workspace.
@@ -80,7 +82,7 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  Postg
 
 ## 3. Modelo de datos
 
-Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla de registros tiene `created_at`, `updated_at`, `created_by` y `updated_by`. Los dos últimos apuntan a `users` y están vacíos en los datos de ejemplo.
+Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla de registros, salvo `company_settings`, tiene `created_at`, `updated_at`, `created_by` y `updated_by`. Los dos últimos apuntan a `users` y están vacíos en los datos de ejemplo.
 
 **users**: quienes han añadido o cambiado algo. Se actualiza sola cada vez que alguien guarda.
 
@@ -148,6 +150,20 @@ En Postgres todas las tablas tienen RLS sin políticas, para que la clave públi
 | unit_price_cents | entero | céntimos de dólar, de 0 a 1.000.000.000 |
 | active | booleano | falso si está archivado |
 
+**company_settings**: una sola fila, que crea la migración, con `CHECK (id = 1)`.
+
+| Campo | Tipo | Reglas | Valor de partida |
+|---|---|---|---|
+| company_name | texto | obligatorio al guardar, máx. 200 | vacío |
+| address | texto | opcional, máx. 500, con saltos de línea | vacío |
+| email | texto | opcional, email válido, máx. 200 | vacío |
+| phone | texto | opcional, máx. 50 | vacío |
+| tax_label | texto | opcional, máx. 50 | IVA |
+| tax_rate_thousandths | entero | milésimas de punto, de 0 a 100000: 16 % es 16000 | 0 |
+| payment_terms_days | entero | de 0 a 365 | 30 |
+| quote_prefix, invoice_prefix | texto | de 1 a 10 letras de la A a la Z, cifras o guiones | QT-, INV- |
+| updated_at, updated_by | marca de tiempo y FK users | vacíos hasta que alguien guarda | vacío |
+
 Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA foreign_keys = ON` para que funcione la cascada.
 
 ## 4. Reglas de negocio
@@ -182,6 +198,7 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 - **Sesión:** la API exige un token de Supabase Auth en todas las rutas salvo `/api/health` y `/api/config`. Comprueba la firma (ES256), el emisor, la audiencia y la caducidad, y saca de él quién es el usuario; nunca de otra parte de la petición. Sin un token válido responde 401, y si Supabase no contesta, 503.
 - **Autoría:** crear un registro guarda quién lo hizo en `created_by` y `updated_by`; editarlo o moverlo en el pipeline cambia solo `updated_by`. El cambio de etapa automático lleva el autor de quien movió el acuerdo.
 - **Productos:** se archivan y se restauran, nunca se eliminan. Dos productos no pueden tener el mismo nombre, aunque cambien las mayúsculas o los espacios y aunque uno esté archivado; los acentos sí distinguen. Archivar uno ya archivado no cambia nada.
+- **Ajustes de la empresa:** hay un único conjunto para todo el equipo, y cualquiera puede cambiarlo. Si dos personas guardan a la vez, queda el último guardado. Ningún prefijo puede empezar por el otro, sin distinguir mayúsculas, para que un presupuesto y una factura nunca compartan número.
 - **Búsqueda global:** encuentra organizaciones, contactos (por nombre completo), acuerdos y productos activos por una parte del nombre, sin distinguir mayúsculas ni acentos. Como mucho 5 de cada tipo, primero los que empiezan por el texto.
 
 ## 5. API
@@ -208,6 +225,7 @@ Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaj
 | `GET/POST /api/products` | listar todos, también los archivados / crear |
 | `GET/PUT /api/products/{id}` | detalle / editar |
 | `POST /api/products/{id}/archive`, `POST /api/products/{id}/restore` | archivar y restaurar |
+| `GET/PUT /api/settings` | leer los ajustes de la empresa, con quién los cambió por última vez / guardarlos enteros |
 | `GET /api/dashboard` | todas las cifras del dashboard en una llamada |
 
 Los totales del tablero y de cada columna se calculan en el frontend a partir de `/api/pipeline`, para que cambien en cuanto se suelta una tarjeta. La llamada a `move` se hace con actualización optimista: si falla, la tarjeta vuelve a su sitio y aparece un aviso.
@@ -233,9 +251,9 @@ El cuadro de búsqueda de la barra superior del mockup es la búsqueda global.
   - A la izquierda, el logotipo con la palabra "Accountable". Por debajo de 1280 px queda solo el logotipo.
   - Pestañas de texto: Dashboard, Organizaciones, Contactos, Acuerdos, Pipeline y Productos. La pestaña activa es una pastilla Midnight con texto blanco.
   - A la derecha, el buscador "Buscar en todo". Los resultados salen debajo, agrupados por tipo, y se eligen con el ratón o con flechas y Enter; Escape los cierra.
-  - Al final, un círculo Sea Green con las iniciales del usuario. Abre un menú con su nombre, su email y "Cerrar sesión".
+  - Al final, un círculo Sea Green con las iniciales del usuario. Abre un menú con su nombre, su email, "Ajustes" y "Cerrar sesión".
 - **Contenido** sobre el fondo de página `#F0F4F5`, debajo de la barra, con el título de la página y la acción principal a la derecha (por ejemplo "Nuevo acuerdo", botón Sea Green con texto Midnight).
-- **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id`, `/pipeline`, `/productos` y `/productos/:id`. Recargar en cualquier ruta funciona.
+- **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id`, `/pipeline`, `/productos`, `/productos/:id` y `/ajustes`. Recargar en cualquier ruta funciona.
 - **Ancho:** pensado para pantallas de 1280 px o más. Funciona desde 1024 px.
 
 ### Inicio de sesión
@@ -319,9 +337,17 @@ Dos columnas.
   - Los totales se recalculan al soltar.
 - **"+ Añadir acuerdo"**, un botón blanco semitransparente al pie de cada columna abierta, abre el formulario de acuerdo con esa etapa ya fijada.
 
+### Ajustes (`/ajustes`)
+
+- Se abre desde el menú de las iniciales. Es un formulario en la propia página, con un botón "Guardar" y tres grupos: Empresa, Impuesto y pago, y Numeración.
+- La tasa se escribe con coma o con punto, `8,875` u `8.875`.
+- "Último cambio" muestra quién guardó los ajustes y cuándo, si alguien lo ha hecho.
+- Sin nombre de empresa, un aviso con fondo amarillo claro lo pide.
+- Al abrirse siempre lee los ajustes más recientes. Después, una recarga de datos en segundo plano no borra lo que se está escribiendo.
+
 ### Formularios y confirmaciones
 
-- **Formularios:** se abren en un diálogo modal.
+- **Formularios:** se abren en un diálogo modal, salvo el de Ajustes.
   - Al abrirse, el foco va al primer campo. Escape, "Cancelar" o un clic fuera del diálogo lo cierran sin guardar.
   - Validan antes de enviar y muestran el error debajo del campo.
   - El botón principal dice "Guardar" y el secundario "Cancelar".
@@ -368,6 +394,7 @@ Dos columnas.
   - Valores entre US$ 2.000 y US$ 120.000.
 - **Unas 90 actividades** de los tres tipos, con un historial de cambios de etapa coherente con la etapa actual de cada acuerdo, para que el embudo tenga sentido. Hay 5 seguimientos vencidos, 5 en los próximos 7 días y algunos ya hechos.
 - **12 productos** en `backend/sample_products.py`, con precios que encajan con los acuerdos; 2 están archivados. Una base que ya existía empieza sin productos.
+- **Ajustes de una empresa inventada**, Nogal Azul Sistemas, en `backend/sample_company.py`, con IVA del 16 %. Una base que ya existía no los recibe: empieza con los valores de partida (ver §3).
 
 ## 9. Pruebas
 
@@ -385,10 +412,12 @@ Dos columnas.
   - Todas las rutas rechazan una petición sin token, y los tokens caducados, de otro proyecto o mal firmados.
   - Autoría y búsqueda global.
   - Productos: nombre único, precios, archivar y restaurar.
+  - Ajustes: límites, prefijos que chocan, autor del último cambio y valores de partida.
 - **Frontend (Vitest):**
   - Formato de dinero y fechas.
   - Totales de columnas del pipeline.
   - Validación de formularios.
+  - Lectura de la tasa del impuesto y página de Ajustes.
   - Búsqueda y orden en tablas.
   - Inicio y cierre de sesión, sesión caducada y búsqueda global.
 - **End-to-end (Playwright con Chrome):**
@@ -402,6 +431,7 @@ Dos columnas.
   - Iniciar y cerrar sesión, y ver el autor de un registro con dos usuarios.
   - Buscar desde la barra superior.
   - Añadir, editar, buscar, archivar y restaurar un producto.
+  - Cambiar los ajustes de la empresa y verlos con otro usuario.
   - Sin errores en la consola ni peticiones fuera de la máquina.
 - Las pruebas unitarias del backend y del frontend deben cubrir al menos el 80 % del código. Las del frontend renderizan las páginas con una API falsa (`frontend/src/test/fakeApi.ts`).
 - Cada prueba unitaria tarda menos de 1 segundo en este equipo; si no, falla. En CI no se aplica, porque su máquina es mucho más lenta.
