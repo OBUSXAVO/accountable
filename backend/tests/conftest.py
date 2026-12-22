@@ -12,7 +12,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi.testclient import TestClient
 from jwt.algorithms import ECAlgorithm
-from sqlalchemy import create_engine
+from sqlalchemy import Engine, create_engine, event
 
 from backend.db import dispose_engines
 from backend.main import app
@@ -37,6 +37,12 @@ def sign(claims: dict, key=SIGNING_KEY, **changes) -> str:
 
 def bearer(claims: dict, **changes) -> dict[str, str]:
     return {"Authorization": f"Bearer {sign(claims, **changes)}"}
+
+
+@event.listens_for(Engine, "connect")
+def do_not_wait_for_the_disk(dbapi_connection, _record) -> None:
+    """These databases are thrown away, and waiting on every commit took most of each test."""
+    dbapi_connection.execute("PRAGMA synchronous = OFF")
 
 
 @pytest.hookimpl(wrapper=True)
