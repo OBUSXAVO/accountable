@@ -1,6 +1,6 @@
 # Estado
 
-El MVP está construido y el cambio `multi-user` (inicio de sesión, autoría, búsqueda global y Render) está en su rama, pendiente de probarse con Supabase y Render de verdad. `docs/spec.md` describe el producto tal como está, y cada cambio tiene su intención y su plan en `docs/changes/`.
+El MVP está construido y el cambio `multi-user` (inicio de sesión, autoría, búsqueda global y Render) está integrado en `main`. Falta probarlo con Supabase y Render de verdad. `docs/spec.md` describe el producto tal como está, y cada cambio tiene su intención y su plan en `docs/changes/`.
 
 ## Usar Accountable (solo hace falta Docker)
 
@@ -32,7 +32,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (140 pruebas, cobertura del 97 %) y Vitest (112 pruebas, cobertura del 89 %).
+  - `npm run test:unit`: pytest (141 pruebas, cobertura del 97 %) y Vitest (114 pruebas, cobertura del 89 %).
   - `npm run test:e2e`: construye el frontend y ejecuta 17 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
@@ -66,6 +66,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
   - Inicio de sesión con Supabase Auth, menú de las iniciales y autor en cada registro y actividad.
   - Búsqueda global en la barra superior.
   - `render.yaml` para desplegar en Render.
+  - La revisión corrigió cuatro fallos: el guardado se confirma antes de responder, dos primeros guardados a la vez no chocan, Enter en el buscador no abre un resultado anterior y el aviso de sesión caducada sale siempre.
   - Corregida la construcción de la imagen de Docker, que fallaba desde el harness porque `npm ci` ejecutaba `lefthook install` sin git.
 
 ## A tener en cuenta

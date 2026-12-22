@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useMe } from '../api/queries'
-import { signOut } from '../auth/session'
+import { leave } from '../auth/session'
 import { initials } from '../lib/format'
 import { usePopover } from './usePopover'
 
@@ -37,7 +37,7 @@ export function UserMenu() {
             <b>{me.name}</b>
             {me.name !== me.email && <span className="sub">{me.email}</span>}
           </div>
-          <button type="button" onClick={() => void signOut()}>
+          <button type="button" onClick={() => void leave()}>
             Cerrar sesión
           </button>
         </div>

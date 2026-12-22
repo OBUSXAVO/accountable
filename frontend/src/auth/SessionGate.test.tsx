@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
 import { installFakeApi, PASSWORD } from '../test/fakeApi'
+import { STORAGE_KEY } from './session'
 
 let api: ReturnType<typeof installFakeApi>
 beforeEach(() => {
@@ -71,6 +72,16 @@ describe('SessionGate', () => {
     await signIn()
     await screen.findByRole('heading', { name: 'Acuerdos' })
     api.fail('GET', '/pipeline', 401, 'Tu sesión no es válida')
+    await userEvent.click(screen.getByRole('link', { name: 'Pipeline' }))
+    expect(await screen.findByText(/Tu sesión ha caducado/)).toBeInTheDocument()
+  })
+
+  it('says that the session expired when Supabase does not renew it', async () => {
+    render(<App />)
+    await signIn()
+    await screen.findByRole('heading', { name: 'Acuerdos' })
+    const session = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...session, expires_at: 1 }))
     await userEvent.click(screen.getByRole('link', { name: 'Pipeline' }))
     expect(await screen.findByText(/Tu sesión ha caducado/)).toBeInTheDocument()
   })

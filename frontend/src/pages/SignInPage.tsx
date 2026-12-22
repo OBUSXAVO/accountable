@@ -34,7 +34,11 @@ export function SignInPage({ expired = false }: { expired?: boolean }) {
           Accountable
         </p>
         <h1>Inicia sesión</h1>
-        {expired && <p className="muted">Tu sesión ha caducado. Entra de nuevo para seguir donde estabas.</p>}
+        {expired && (
+          <p className="muted">
+            Tu sesión ha caducado o se cerró en otra pestaña. Entra de nuevo para seguir donde estabas.
+          </p>
+        )}
         <Field label="Email" error={errors.email?.message}>
           <input type="email" autoComplete="username" {...register('email')} aria-invalid={Boolean(errors.email)} />
         </Field>

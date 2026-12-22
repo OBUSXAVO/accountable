@@ -226,7 +226,7 @@ El cuadro de búsqueda de la barra superior del mockup es la búsqueda global.
 
 - Sin sesión, cualquier dirección muestra un panel centrado con el logotipo, "Inicia sesión", email, contraseña y el botón "Entrar". Al entrar se abre la página pedida.
 - Los errores se explican en español, por ejemplo "El email o la contraseña no son correctos.".
-- La sesión se conserva al recargar. Si caduca, vuelve esta pantalla con un aviso. Cerrar sesión solo afecta a este navegador.
+- La sesión se conserva al recargar. Si caduca o se cierra en otra pestaña, vuelve esta pantalla con un aviso. Cerrar sesión solo afecta a este navegador.
 
 ### Dashboard (`/`)
 

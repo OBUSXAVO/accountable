@@ -3,7 +3,7 @@ import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { connectSession } from '../api/client'
 import { LoadError, Loading } from '../components/Layout'
 import { SignInPage } from '../pages/SignInPage'
-import { accessToken, getAuth, signOut } from './session'
+import { accessToken, getAuth, leftOnPurpose, signOut } from './session'
 
 type State =
   { step: 'loading' } | { step: 'failed' } | { step: 'out'; expired: boolean } | { step: 'in'; userId: string }
@@ -24,17 +24,15 @@ export function SessionGate({ children }: { children: ReactNode }) {
       if (!active) return
       connectSession({
         token: accessToken,
-        rejected: () => {
-          expired = true
-          void signOut()
-        },
+        rejected: () => void signOut(),
       })
-      const { data } = auth.onAuthStateChange((_event, session) => {
+      const { data } = auth.onAuthStateChange((event, session) => {
         const next = session?.user.id ?? null
         // Nothing that one person loaded stays in memory for the next one.
         if (next !== userId) client.clear()
         userId = next
         if (next) expired = false
+        else if (event === 'SIGNED_OUT') expired = !leftOnPurpose()
         setState(next ? { step: 'in', userId: next } : { step: 'out', expired })
       })
       stop = () => data.subscription.unsubscribe()

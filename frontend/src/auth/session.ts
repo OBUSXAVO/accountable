@@ -30,6 +30,16 @@ export async function accessToken(): Promise<string | null> {
   return data.session?.access_token ?? null
 }
 
+let leaving = false
+
+/** Whether the person chose to sign out, and not that the session expired. */
+export const leftOnPurpose = () => leaving
+
+export async function leave(): Promise<void> {
+  leaving = true
+  await signOut()
+}
+
 /** Only this browser: the person may still be working on another one. */
 export async function signOut(): Promise<void> {
   await (await getAuth()).signOut({ scope: 'local' })
@@ -44,6 +54,9 @@ const MESSAGES: Record<string, string> = {
 /** Returns the message to show, or null once signed in. */
 export async function signIn(email: string, password: string): Promise<string | null> {
   const { error } = await (await getAuth()).signInWithPassword({ email, password })
-  if (!error) return null
+  if (!error) {
+    leaving = false
+    return null
+  }
   return MESSAGES[error.code ?? ''] ?? 'No se pudo iniciar sesión. Comprueba tu conexión e inténtalo de nuevo.'
 }

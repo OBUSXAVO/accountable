@@ -1,5 +1,10 @@
 """Every record says who added it and who changed it last."""
 
+from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+
+from backend.db import get_engine, organizations
+from backend.main import app
 from backend.tests.conftest import ANA, LUIS, bearer
 
 
@@ -53,3 +58,20 @@ def test_a_new_name_shows_on_older_records(client, make):
 
 def test_the_sample_data_has_no_author(seeded_client):
     assert authors(seeded_client.get("/api/deals/1").json()) == (None, None)
+
+
+def test_a_change_is_saved_before_the_answer_leaves(client):
+    """The browser asks for the data again as soon as it gets the answer."""
+    saved = []
+
+    async def watched(scope, receive, send):
+        async def watched_send(message):
+            if message["type"] == "http.response.start":
+                with get_engine().connect() as conn:
+                    saved.append(conn.execute(select(func.count()).select_from(organizations)).scalar_one())
+            await send(message)
+
+        await app(scope, receive, watched_send)
+
+    assert TestClient(watched, headers=bearer(ANA)).post("/api/organizations", json={"name": "Acme"}).is_success
+    assert saved == [1]

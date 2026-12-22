@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { installFakeApi } from '../test/fakeApi'
 import { renderApp } from '../test/render'
 
@@ -39,6 +39,15 @@ describe('GlobalSearch', () => {
     await screen.findByRole('listbox')
     await userEvent.keyboard('{ArrowDown}{Enter}')
     expect(await screen.findByRole('heading', { name: /Ana López/ })).toBeInTheDocument()
+  })
+
+  it('does not open a result of the previous text while the new search is on its way', async () => {
+    await userEvent.type(box(), 'a')
+    await screen.findByRole('listbox')
+    vi.mocked(fetch).mockImplementation(() => new Promise(() => {}))
+    await userEvent.type(box(), 'n{Enter}')
+    expect(box()).toHaveValue('an')
+    expect(screen.getByRole('heading', { name: 'Pipeline' })).toBeInTheDocument()
   })
 
   it('says when nothing matches', async () => {

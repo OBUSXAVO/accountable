@@ -21,7 +21,7 @@ export function GlobalSearch() {
   const listId = useId()
 
   const term = useDeferredValue(text.trim())
-  const { data, isError } = useQuery({
+  const { data, isError, isPlaceholderData } = useQuery({
     queryKey: ['search', term],
     queryFn: () => api<SearchResults>(`/search?q=${encodeURIComponent(term)}`),
     enabled: term !== '',
@@ -33,6 +33,8 @@ export function GlobalSearch() {
   })).filter((group) => group.items.length > 0)
   const options = groups.flatMap((group) => group.items)
   const showing = open && text.trim() !== '' && (Boolean(data) || isError)
+  // While the next search is on its way, the list still shows the previous one.
+  const current = term === text.trim() && !isPlaceholderData
   const optionId = (to: string) => `${listId}${to}`
 
   const activeId = showing && options[active] ? optionId(options[active].to) : undefined
@@ -49,7 +51,7 @@ export function GlobalSearch() {
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') return setOpen(false)
     if (!showing || options.length === 0) return
-    if (event.key === 'Enter') go(options[active].to)
+    if (event.key === 'Enter' && current) go(options[active].to)
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key]
     if (!step) return
     event.preventDefault()
