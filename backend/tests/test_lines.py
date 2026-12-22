@@ -129,3 +129,39 @@ def test_a_missing_product_and_a_subtotal_too_high_are_refused(conn, make):
         "lines",
         "El subtotal no puede pasar de US$ 10.000.000,00",
     )
+
+
+@pytest.mark.parametrize("product_id", [0, -1, 2_147_483_648, 10**20])
+def test_a_product_number_that_cannot_exist_is_explained(product_id):
+    with pytest.raises(ValidationError, match="Elige un producto"):
+        parse(line(product_id))
+
+
+def test_a_description_is_one_line_of_text():
+    assert parse(line(description=" Una\n\ndos\x00\ttres "))[0].description == "Una dos tres"
+    with pytest.raises(ValidationError):
+        parse(line(description="\x00\n"))
+
+
+def test_unsaved_lines_are_checked_and_priced_like_saved_ones(conn, client, make):
+    product = make.product()["id"]
+    lines = parse(line(product, quantity_hundredths=150))
+    service.replace(conn, paper_lines, 1, lines)
+    assert service.price(conn, lines) == service.read(conn, paper_lines, 1)
+    conn.commit()
+
+    client.post(f"/api/products/{product}/archive")
+    with pytest.raises(FieldError):
+        service.price(conn, lines)
+    kept = service.product_ids(conn, paper_lines, 1)
+    assert service.price(conn, lines, kept)[0]["amount_cents"] == 7500
+
+
+def test_a_copy_has_the_same_lines_even_with_archived_products(conn, client, make):
+    product = make.product()["id"]
+    service.replace(conn, paper_lines, 1, parse(line(product, description="Una"), line(product, description="Otra")))
+    conn.execute(insert(papers).values(id=2))
+    conn.commit()
+    client.post(f"/api/products/{product}/archive")
+    service.copy(conn, paper_lines, 1, 2)
+    assert service.read(conn, paper_lines, 2) == service.read(conn, paper_lines, 1)

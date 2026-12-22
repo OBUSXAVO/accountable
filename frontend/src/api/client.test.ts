@@ -92,6 +92,13 @@ describe('download', () => {
     connectSession(null)
   })
 
+  it('says so when the connection drops halfway', async () => {
+    const response = new Response('%PDF')
+    vi.spyOn(response, 'blob').mockRejectedValue(new TypeError('network error'))
+    vi.stubGlobal('fetch', async () => response)
+    expect((await failure(download('/quotes/1/pdf', 'x.pdf'))).message).toBe('No hay conexión con el servidor')
+  })
+
   it('fails like any other call', async () => {
     const rejected = vi.fn()
     connectSession({ token: async () => 'a.b.c', rejected })

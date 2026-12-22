@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useRef, type MouseEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import type { Preview } from '../api/documents'
 import { useProducts, type Product } from '../api/products'
@@ -82,6 +83,14 @@ export function LinesEditor({ preview }: { preview: Preview | null }) {
   const errors = formState.errors.lines
   const error = errors?.message ?? errors?.root?.message
 
+  /** Moving a line takes the focus from its button, or disables it: then it goes to the other arrow. */
+  const moveLine = (event: MouseEvent<HTMLButtonElement>, from: number, to: number) => {
+    const button = event.currentTarget
+    const other = (to < from ? button.nextElementSibling : button.previousElementSibling) as HTMLButtonElement
+    flushSync(() => move(from, to))
+    ;(button.disabled ? other : button).focus()
+  }
+
   // The browser drops the choice of a select whose options are not there yet.
   if (!products.data)
     return <p className="muted">{products.isError ? 'No se pudieron cargar los productos.' : 'Cargando…'}</p>
@@ -92,12 +101,17 @@ export function LinesEditor({ preview }: { preview: Preview | null }) {
         <div key={field.id} className="line" role="group" aria-label={`Línea ${index + 1}`}>
           <div className="line-head">
             <span className="sub">Línea {index + 1}</span>
-            <IconButton icon="up" label="Subir" disabled={index === 0} onClick={() => move(index, index - 1)} />
+            <IconButton
+              icon="up"
+              label="Subir"
+              disabled={index === 0}
+              onClick={(event) => moveLine(event, index, index - 1)}
+            />
             <IconButton
               icon="down"
               label="Bajar"
               disabled={index === fields.length - 1}
-              onClick={() => move(index, index + 1)}
+              onClick={(event) => moveLine(event, index, index + 1)}
             />
             <IconButton
               icon="trash"

@@ -81,6 +81,14 @@ describe('LinesEditor', () => {
     expect(send).toHaveBeenCalledWith([CABLE])
   })
 
+  it('keeps the focus on the line that moves, also when it cannot go further', async () => {
+    render([HOUR, CABLE, HOUR])
+    await click('Subir', 3)
+    expect(line(2).getByRole('button', { name: 'Subir' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(line(1).getByRole('button', { name: 'Bajar' })).toHaveFocus()
+  })
+
   it.each(['0', ' ', '1,255', '100.000'])('refuses the quantity "%s"', async (text) => {
     render([HOUR])
     const quantity = line(1).getByLabelText('Cantidad')

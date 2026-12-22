@@ -82,7 +82,11 @@ export async function api<T>(path: string, options?: Options): Promise<T> {
 
 /** Save a file from the API. A plain link would not carry the session. */
 export async function download(path: string, filename: string): Promise<void> {
-  const url = URL.createObjectURL(await (await request(path)).blob())
+  const response = await request(path)
+  const file = await response.blob().catch(() => {
+    throw new ApiError(0, 'No hay conexión con el servidor')
+  })
+  const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url
   link.download = filename

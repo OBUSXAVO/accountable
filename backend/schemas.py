@@ -11,6 +11,8 @@ from backend.stages import INDUSTRIES
 PROBABILITY_MESSAGE = "La probabilidad debe ser un número entero entre 0 y 100"
 MAX_PRICE_CENTS = 1_000_000_000  # fits in a Postgres integer
 MAX_LINES = 100
+MAX_ID = 2_147_483_647  # the largest Postgres integer
+CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 PREFIX_RE = re.compile(r"[A-Za-z0-9-]{1,10}")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 URL_RE = re.compile(r"^(https?://)?([\w-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.IGNORECASE)
@@ -168,6 +170,19 @@ class LineIn(Body):
     description: str = Field(min_length=1, max_length=500)
     quantity_hundredths: int = Field(strict=True)
     unit_price_cents: int = Field(strict=True)
+
+    @field_validator("product_id")
+    @classmethod
+    def possible_product(cls, value: int) -> int:
+        if not 1 <= value <= MAX_ID:
+            raise ValueError("Elige un producto")
+        return value
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def one_line(cls, value: Any) -> Any:
+        """The form has a single line for it, and Postgres refuses the null character."""
+        return " ".join(CONTROL_RE.sub(" ", value).split()) if isinstance(value, str) else value
 
     @field_validator("quantity_hundredths")
     @classmethod

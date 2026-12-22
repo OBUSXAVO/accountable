@@ -1,6 +1,6 @@
 """The lines of a quote or an invoice, and what they add up to. Every amount is a whole number of cents."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any
 
 from sqlalchemy import Column, Connection, ForeignKey, Integer, Table, Text, delete, insert, select
@@ -46,24 +46,51 @@ def read(conn: Connection, table: Table, document_id: int) -> list[dict[str, Any
     return [{**row, "amount_cents": amount(row["quantity_hundredths"], row["unit_price_cents"])} for row in rows]
 
 
-def _check(conn: Connection, table: Table, document_id: int, lines: list[LineIn]) -> None:
-    ids = {line.product_id for line in lines}
-    query = select(products.c.id, products.c.active).where(products.c.id.in_(ids))
+def product_ids(conn: Connection, table: Table, document_id: int) -> set[int]:
+    """The products a document already has. It keeps them even when they are archived later."""
+    return set(conn.execute(select(table.c.product_id).where(table.c.document_id == document_id)).scalars())
+
+
+def price(conn: Connection, lines: list[LineIn], kept: Collection[int] = ()) -> list[dict[str, Any]]:
+    """Check lines that may not be saved yet, and give them as `read` does. `kept` may be archived."""
+    query = select(products.c.id, products.c.active).where(products.c.id.in_({line.product_id for line in lines}))
     active = {row.id: row.active for row in conn.execute(query)}
-    already = set(conn.execute(select(table.c.product_id).where(table.c.document_id == document_id)).scalars())
     for index, line in enumerate(lines):
         if line.product_id not in active:
             raise FieldError(f"lines.{index}.product_id", "Elige un producto")
-        if not active[line.product_id] and line.product_id not in already:
+        if not active[line.product_id] and line.product_id not in kept:
             raise FieldError(f"lines.{index}.product_id", "Este producto está archivado")
-    if totals([line.model_dump() for line in lines], 0)["subtotal_cents"] > MAX_PRICE_CENTS:
+    priced = [
+        {**line.model_dump(), "amount_cents": amount(line.quantity_hundredths, line.unit_price_cents)} for line in lines
+    ]
+    if totals(priced, 0)["subtotal_cents"] > MAX_PRICE_CENTS:
         raise FieldError("lines", "El subtotal no puede pasar de US$ 10.000.000,00")
+    return priced
+
+
+def _insert(conn: Connection, table: Table, document_id: int, lines: list[dict[str, Any]]) -> None:
+    rows = [
+        {
+            "document_id": document_id,
+            "position": position,
+            **{name: value for name, value in line.items() if name != "amount_cents"},
+        }
+        for position, line in enumerate(lines)
+    ]
+    if rows:
+        conn.execute(insert(table), rows)
 
 
 def replace(conn: Connection, table: Table, document_id: int, lines: list[LineIn]) -> None:
     """Save these lines, in this order, in place of the ones the document had."""
-    _check(conn, table, document_id, lines)
+    # Two people saving at once take turns; otherwise neither would see, nor delete, the other's new lines.
+    (key,) = table.c.document_id.foreign_keys
+    conn.execute(select(key.column).where(key.column == document_id).with_for_update())
+    priced = price(conn, lines, product_ids(conn, table, document_id))
     conn.execute(delete(table).where(table.c.document_id == document_id))
-    rows = [{**line.model_dump(), "document_id": document_id, "position": n} for n, line in enumerate(lines)]
-    if rows:
-        conn.execute(insert(table), rows)
+    _insert(conn, table, document_id, priced)
+
+
+def copy(conn: Connection, table: Table, source_id: int, new_id: int) -> None:
+    """Give a new document the lines of another one just as they are, archived products too."""
+    _insert(conn, table, new_id, read(conn, table, source_id))

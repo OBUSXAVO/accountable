@@ -32,7 +32,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (253 pruebas, cobertura del 97 %) y Vitest (209 pruebas, cobertura del 91 %).
+  - `npm run test:unit`: pytest (262 pruebas, cobertura del 97 %) y Vitest (213 pruebas, cobertura del 91 %).
   - `npm run test:e2e`: construye el frontend y ejecuta 21 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
@@ -80,7 +80,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - **Backend:** su tabla lleva `deal_id`, `organization_id` o ambos, con clave foránea sin `ON DELETE`, y su propio servicio la añade a `DOCUMENTS`, de `backend/services/documents.py` (no al revés, porque sería una importación circular). Con eso ya impide eliminar. Su router se añade en `backend/main.py`.
 - **Frontend:** su página, sus paneles y su bloque del dashboard se añaden a las listas de `frontend/src/sections.tsx`, y sus rutas, a `App.tsx`. `Chip`, `StatusFilter` y `rowActions` de `DataTable` sirven para su lista.
 - **Solo presupuestos y facturas:**
-  - Líneas: una tabla con `lines.columns(tabla)`, y `lines.replace`, `lines.read` y `lines.totals`, de `backend/services/lines.py`. El cuerpo de la petición usa el tipo `Lines`.
+  - Líneas: una tabla con `lines.columns(tabla)`, y `lines.replace`, `lines.read` y `lines.totals`, de `backend/services/lines.py`. Para la vista previa de algo sin guardar, `lines.price`, con `lines.product_ids` si el documento ya existe. Para copiar un documento, `lines.copy`. El cuerpo de la petición usa el tipo `Lines`.
   - Número: `numbers.take(conn, "quote")` o `"invoice"`, en la misma transacción que guarda el documento.
   - PDF y vista previa: un `View` de `backend/services/render.py`, y sus funciones `preview` y `pdf_response` en las rutas de cada área.
   - Formulario: `linesSchema` y `toLineInputs` de `forms/lines.ts`, y dentro de un `FormProvider`, `LinesEditor` y `DocumentPreview`, con `usePreview`. El PDF se baja con `download`, de `api/client.ts`.

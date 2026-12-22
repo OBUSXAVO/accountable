@@ -1,4 +1,5 @@
 import io
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
@@ -93,6 +94,19 @@ def test_letters_the_fonts_lack_and_very_long_words_do_not_fail():
     texts = "".join(pages(replace(VIEW, lines=[line("中文 😀"), line(word)], recipient=[word])))
     letters = "".join(texts.replace("\u200b", "").split())
     assert letters.count(word) == 2
+
+
+def test_a_wide_word_stays_in_its_column():
+    # The widest letter, next to the widest amounts.
+    (text,) = pages(replace(VIEW, lines=[line("W" * 40, 100, 1_000_000_000)]))
+    runs = re.findall("W+", text)
+    assert sum(map(len, runs)) == 40
+    assert max(map(len, runs)) <= 20
+
+
+def test_a_long_email_can_be_copied_as_it_is():
+    email = "facturacion.internacional@nogalazul.example"
+    assert email in pages(replace(VIEW, company={**VIEW.company, "email": email}))[0]
 
 
 def test_a_long_document_goes_on_in_more_pages():

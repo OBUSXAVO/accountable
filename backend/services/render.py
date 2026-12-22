@@ -16,7 +16,9 @@ BACKEND = Path(__file__).resolve().parent.parent
 TEMPLATE = BACKEND / "templates" / "document.typ"
 # Only the brand's fonts and the ones inside Typst, so a document looks the same on every machine.
 FONTS = typst.Fonts(include_system_fonts=False, font_paths=[BACKEND / "fonts"])
-LONG_WORD = re.compile(r"\S{41,}")
+# Longer words than these may be cut. The description has the narrowest column.
+LONGEST_WORD = 40
+LONGEST_IN_LINE = 20
 
 
 @dataclass(frozen=True)
@@ -47,9 +49,9 @@ def _money(cents: int) -> str:
     return f"US$ {cents // 100:,}".replace(",", ".") + f",{cents % 100:02d}"
 
 
-def _breakable(text: str) -> str:
+def _breakable(text: str, longest: int = LONGEST_WORD) -> str:
     """Let a very long word go on in the next line, with an invisible space, instead of leaving the page."""
-    return LONG_WORD.sub(lambda word: "\u200b".join(re.findall(r".{1,10}", word[0])), text)
+    return re.sub(rf"\S{{{longest + 1},}}", lambda word: "\u200b".join(re.findall(r".{1,10}", word[0])), text)
 
 
 def _data(view: View) -> dict[str, str]:
@@ -69,7 +71,7 @@ def _data(view: View) -> dict[str, str]:
         "recipient": [_breakable(text) for text in view.recipient],
         "lines": [
             {
-                "description": _breakable(line["description"]),
+                "description": _breakable(line["description"], LONGEST_IN_LINE),
                 "quantity": _decimal(line["quantity_hundredths"], 2),
                 "price": _money(line["unit_price_cents"]),
                 "amount": _money(line["amount_cents"]),

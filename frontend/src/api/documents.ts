@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from './client'
 
 /** A line of a quote or an invoice, as the API takes it. */
@@ -27,30 +27,43 @@ export interface Preview extends PreviewAnswer {
 
 const PAUSE = 400
 
+interface Shown {
+  path: string
+  /** Which request this came from: an older one may be answered later. */
+  order: number
+  preview: Preview | null
+  error: string | null
+}
+
 /**
  * The document as it would be saved now, asked for after a pause in the typing. With null, because
  * something is unfinished, it asks for nothing. It keeps the last preview until there is another.
  */
 export function usePreview<T extends { lines: LineInput[] }>(path: string, body: T | null) {
-  const [state, setState] = useState<{ preview: Preview | null; error: string | null }>({ preview: null, error: null })
+  const [shown, setShown] = useState<Shown>({ path, order: 0, preview: null, error: null })
+  const requests = useRef(0)
   // As text, so that rendering again with the same values asks for nothing.
   const text = body && JSON.stringify(body)
   useEffect(() => {
     if (text === null) return
-    let old = false
+    // Only the wait is cancelled: the answer to a request already sent is still worth showing.
     const timer = setTimeout(async () => {
+      const order = ++requests.current
+      const show = (next: { preview: Preview } | { error: string }) =>
+        setShown((last) => {
+          if (order < last.order) return last
+          return { path, order, preview: last.path === path ? last.preview : null, error: null, ...next }
+        })
       const sent: T = JSON.parse(text)
       try {
         const answer = await api<PreviewAnswer>(path, { method: 'POST', body: sent })
-        if (!old) setState({ preview: { ...answer, sent: sent.lines }, error: null })
+        show({ preview: { ...answer, sent: sent.lines } })
       } catch (error) {
-        if (!old) setState((last) => ({ ...last, error: error instanceof Error ? error.message : 'No se pudo cargar' }))
+        show({ error: error instanceof Error ? error.message : 'No se pudo cargar' })
       }
     }, PAUSE)
-    return () => {
-      old = true
-      clearTimeout(timer)
-    }
+    return () => clearTimeout(timer)
   }, [path, text])
-  return state
+  // Nothing of another document.
+  return shown.path === path ? { preview: shown.preview, error: shown.error } : { preview: null, error: null }
 }

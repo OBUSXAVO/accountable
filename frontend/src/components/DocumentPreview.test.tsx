@@ -59,6 +59,24 @@ describe('usePreview', () => {
     expect(result.current.preview?.pages).toEqual(['nueva'])
   })
 
+  it('shows an answer that arrives when the next line is already unfinished', async () => {
+    const { result, rerender } = start(body('a'))
+    await wait(400)
+    rerender({ value: null })
+    await requests[0].reply(200, answer('uno'))
+    expect(result.current.preview?.pages).toEqual(['uno'])
+  })
+
+  it('shows nothing of another document', async () => {
+    const { result, rerender } = renderHook(({ path }) => usePreview(path, body('a')), {
+      initialProps: { path: '/quotes/1/preview' },
+    })
+    await wait(400)
+    rerender({ path: '/quotes/2/preview' })
+    await requests[0].reply(200, answer('la uno'))
+    expect(result.current.preview).toBeNull()
+  })
+
   it('keeps the last preview while a line is unfinished, and when the server fails', async () => {
     const { result, rerender } = start(body('a'))
     await wait(400)
