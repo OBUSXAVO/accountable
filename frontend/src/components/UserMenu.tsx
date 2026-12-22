@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { Link } from 'react-router'
 import { useMe } from '../api/queries'
 import { leave } from '../auth/session'
@@ -7,21 +6,11 @@ import { usePopover } from './usePopover'
 
 export function UserMenu() {
   const { data: me } = useMe()
-  const { open, setOpen, ref } = usePopover()
-  const button = useRef<HTMLButtonElement>(null)
+  const { open, setOpen, ref, button, onKeyDown } = usePopover()
   if (!me) return null
   return (
-    // Escape works from the button and from inside the panel, and leaves the focus on the button.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div
-      className="user-menu"
-      ref={ref}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !open) return
-        setOpen(false)
-        button.current?.focus()
-      }}
-    >
+    <div className="user-menu" ref={ref} onKeyDown={onKeyDown}>
       <button
         ref={button}
         type="button"

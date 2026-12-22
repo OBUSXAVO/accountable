@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router'
+import { MONEY_PAGES } from '../sections'
 import { GlobalSearch } from './GlobalSearch'
+import { NavMenu } from './NavMenu'
 import { UserMenu } from './UserMenu'
 
 const TABS = [
@@ -24,6 +26,7 @@ export function TopBar() {
             {tab.label}
           </NavLink>
         ))}
+        <NavMenu label="Dinero" pages={MONEY_PAGES} />
       </nav>
       <GlobalSearch />
       <UserMenu />

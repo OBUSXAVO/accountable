@@ -12,6 +12,7 @@ import { ContactForm } from '../forms/ContactForm'
 import { DealForm } from '../forms/DealForm'
 import { OrganizationForm } from '../forms/OrganizationForm'
 import { dmy, money } from '../lib/format'
+import { ORGANIZATION_PANELS } from '../sections'
 import { displayUrl, hrefFor } from './OrganizationsPage'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -120,6 +121,9 @@ export function OrganizationDetailPage() {
               )}
             />
           </Panel>
+          {ORGANIZATION_PANELS.map((OrganizationPanel, index) => (
+            <OrganizationPanel key={index} organization={org} />
+          ))}
         </div>
       </div>
       {dialog === 'edit' && <OrganizationForm organization={org} onClose={() => setDialog(null)} />}

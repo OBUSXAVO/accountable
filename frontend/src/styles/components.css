@@ -45,15 +45,38 @@
   color: var(--muted);
 }
 
+button.tab {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.tab:hover,
 .tab:hover {
   text-decoration: none;
   background: var(--page);
   color: var(--ink);
 }
 
+button.tab.on,
 .tab.on {
   background: var(--midnight);
   color: #fff;
+}
+
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu .menu {
+  left: 0;
+  right: auto;
+  top: 44px;
+  min-width: 200px;
+}
+
+.nav-menu .menu .active {
+  font-weight: 600;
 }
 
 .page-head {

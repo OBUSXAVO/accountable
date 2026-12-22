@@ -64,6 +64,7 @@ export function DataTable<T extends { id: number }>({
   searchLabel,
   emptyText,
   rowHref,
+  rowActions,
   onEdit,
   onDelete,
   toolbar,
@@ -74,6 +75,8 @@ export function DataTable<T extends { id: number }>({
   searchLabel: string
   emptyText: string
   rowHref?: (row: T) => string
+  /** Buttons of its own for each row, before the ones to edit and delete. */
+  rowActions?: (row: T) => ReactNode
   onEdit?: (row: T) => void
   onDelete?: (row: T) => void
   toolbar?: ReactNode
@@ -112,7 +115,7 @@ export function DataTable<T extends { id: number }>({
 
   const rows = table.getRowModel().rows
   const byId = new Map(columns.map((c) => [c.id, c]))
-  const hasActions = Boolean(onEdit || onDelete)
+  const hasActions = Boolean(rowActions || onEdit || onDelete)
 
   return (
     <div className="data-table">
@@ -185,6 +188,7 @@ export function DataTable<T extends { id: number }>({
                   })}
                   {hasActions && (
                     <td className="actions-col">
+                      {rowActions?.(row.original)}
                       {onEdit && <IconButton icon="edit" label="Editar" onClick={() => onEdit(row.original)} />}
                       {onDelete && (
                         <IconButton

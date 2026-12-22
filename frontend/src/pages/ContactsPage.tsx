@@ -7,6 +7,7 @@ import { StatusChip } from '../components/Chips'
 import { DataTable, type TableColumn } from '../components/DataTable'
 import { DeleteRecord } from '../components/DeleteRecord'
 import { LoadError, Loading, PageHeader } from '../components/Layout'
+import { StatusFilter } from '../components/StatusFilter'
 import { ContactForm } from '../forms/ContactForm'
 import { CONTACT_STATUSES } from '../lib/stages'
 
@@ -82,16 +83,7 @@ export function ContactsPage() {
             rowHref={(c) => `/contactos/${c.id}`}
             onEdit={setEditing}
             onDelete={setDeleting}
-            toolbar={
-              <div className="segmented" role="group" aria-label="Filtrar por estado">
-                {filters.map((f) => (
-                  <button key={f.id} type="button" aria-pressed={status === f.id} onClick={() => setStatus(f.id)}>
-                    {f.label}
-                    <span className="count">{f.count}</span>
-                  </button>
-                ))}
-              </div>
-            }
+            toolbar={<StatusFilter options={filters} value={status} onChange={setStatus} />}
           />
         )}
       </section>

@@ -545,6 +545,16 @@
   gap: 20px;
 }
 
+.money {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.money > h2 {
+  font-size: 18px;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
