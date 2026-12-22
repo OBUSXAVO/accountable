@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Link } from 'react-router'
 import { useMe } from '../api/queries'
 import { leave } from '../auth/session'
 import { initials } from '../lib/format'
@@ -37,6 +38,9 @@ export function UserMenu() {
             <b>{me.name}</b>
             {me.name !== me.email && <span className="sub">{me.email}</span>}
           </div>
+          <Link to="/ajustes" onClick={() => setOpen(false)}>
+            Ajustes
+          </Link>
           <button type="button" onClick={() => void leave()}>
             Cerrar sesión
           </button>

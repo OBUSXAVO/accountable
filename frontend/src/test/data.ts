@@ -1,6 +1,7 @@
 // A small, typed copy of what the API returns, for the page tests. Typed on purpose:
 // when the API types change, tsc points at the data that no longer matches.
 import type { ProductDetail } from '../api/products'
+import type { CompanySettings } from '../api/settings'
 import type {
   Activity,
   Authored,
@@ -135,6 +136,20 @@ export const products: ProductDetail[] = [
   },
   { id: 2, name: 'Impresora de etiquetas', description: null, unit_price_cents: 28995, active: false, ...authored },
 ]
+
+export const companySettings: CompanySettings = {
+  company_name: 'Acme',
+  address: 'Calle Uno 1\nCiudad de México',
+  email: 'hola@acme.example',
+  phone: '55 0000 0000',
+  tax_label: 'IVA',
+  tax_rate_thousandths: 16000,
+  payment_terms_days: 30,
+  quote_prefix: 'QT-',
+  invoice_prefix: 'INV-',
+  updated_at: '2026-12-01T10:00:00',
+  updated_by_name: 'Marta Gil',
+}
 
 export const deals: Deal[] = [
   deal(1, 'Portal de proveedores', 'new', 10000, '2027-01-10'),

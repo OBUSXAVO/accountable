@@ -29,13 +29,15 @@ export function Facts({ items }: { items: [string, ReactNode][] }) {
 /** The author of the records that nobody added by hand. */
 export const SAMPLE_DATA = 'Datos de ejemplo'
 
+/** Who did something, and the day. */
+export const signed = (name: string, when: string) => (
+  <>
+    {name}, <span className="num">{dmy(when)}</span>
+  </>
+)
+
 /** The facts about who added a record and, once someone has saved it, who changed it last. */
 export function authorship(record: Authored): [string, ReactNode][] {
-  const signed = (name: string, when: string) => (
-    <>
-      {name}, <span className="num">{dmy(when)}</span>
-    </>
-  )
   const facts: [string, ReactNode][] = [
     ['Añadido por', signed(record.created_by_name ?? SAMPLE_DATA, record.created_at)],
   ]

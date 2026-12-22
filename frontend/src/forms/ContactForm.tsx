@@ -8,17 +8,12 @@ import { Button } from '../components/Button'
 import { Modal } from '../components/Modal'
 import { useToast } from '../components/Toast'
 import { CONTACT_STATUSES } from '../lib/stages'
-import { applyServerError, blank, Field } from './fields'
-
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+import { applyServerError, blank, Field, optionalEmail } from './fields'
 
 const schema = z.object({
   first_name: z.string().trim().min(1, 'Este campo es obligatorio').max(100, 'Máximo 100 caracteres'),
   last_name: z.string().max(100, 'Máximo 100 caracteres'),
-  email: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || EMAIL_RE.test(v), 'Escribe un email válido, por ejemplo ana@empresa.com'),
+  email: optionalEmail,
   phone: z.string().max(50, 'Máximo 50 caracteres'),
   job_title: z.string().max(150, 'Máximo 150 caracteres'),
   organization_id: z.string(),

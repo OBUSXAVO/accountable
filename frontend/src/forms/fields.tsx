@@ -1,5 +1,6 @@
 import { cloneElement, isValidElement, useId, type ReactElement } from 'react'
 import type { FieldValues, Path, UseFormSetError } from 'react-hook-form'
+import { z } from 'zod'
 import { ApiError } from '../api/client'
 
 export function Field({
@@ -54,5 +55,12 @@ export function applyServerError<T extends FieldValues>(
   }
   return error instanceof Error ? error.message : 'No se pudo guardar'
 }
+
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+
+export const optionalEmail = z
+  .string()
+  .trim()
+  .refine((v) => v === '' || EMAIL_RE.test(v), 'Escribe un email válido, por ejemplo ana@empresa.com')
 
 export const blank = (value: string) => (value.trim() === '' ? null : value.trim())

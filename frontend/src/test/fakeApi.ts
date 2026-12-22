@@ -108,6 +108,18 @@ function write(method: string, path: string, body: unknown): { status: number; b
 export function installFakeApi() {
   const calls: Call[] = []
   const failures: Failure[] = []
+  const settings = { ...data.companySettings }
+
+  /** The one record that keeps what is saved: its page reads it again after saving. */
+  const answerSettings = (body: unknown) => {
+    if (body) Object.assign(settings, body, { updated_at: `${data.TODAY}T10:00:00`, updated_by_name: data.me.name })
+    return { status: 200, body: settings }
+  }
+
+  const answerTo = (method: string, path: string, body: unknown) => {
+    if (path === '/settings') return answerSettings(body)
+    return method === 'GET' ? read(path) : write(method, path, body)
+  }
 
   const fetchMock = vi.fn(async (url: string, init: RequestInit = {}) => {
     if (url.startsWith(AUTH_URL)) return authAnswer(url, init)
@@ -121,7 +133,7 @@ export function installFakeApi() {
       const [failure] = failures.splice(index, 1)
       return new Response(JSON.stringify({ detail: failure.detail }), { status: failure.status })
     }
-    const answer = method === 'GET' ? read(path) : write(method, path, body)
+    const answer = answerTo(method, path, body)
     if (answer.status === 204) return new Response(null, { status: 204 })
     return new Response(JSON.stringify(answer.body), {
       status: answer.status,
@@ -132,6 +144,8 @@ export function installFakeApi() {
 
   return {
     calls,
+    /** What /settings answers. A test can change it. */
+    settings,
     /** The writes made so far, as "METHOD /path". */
     writes: () => calls.filter((c) => c.method !== 'GET').map((c) => `${c.method} ${c.path}`),
     /** The next call with this method to a path that starts with `path` answers with an error. */
