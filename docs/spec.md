@@ -82,7 +82,7 @@ navegador (React + Vite)  --JSON-->  FastAPI /api/*  --SQLAlchemy Core-->  Postg
 
 ## 3. Modelo de datos
 
-Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla de registros, salvo `company_settings`, tiene `created_at`, `updated_at`, `created_by` y `updated_by`. Los dos últimos apuntan a `users` y están vacíos en los datos de ejemplo.
+Todos los IDs son enteros autoincrementales. Las fechas sin hora se guardan como `YYYY-MM-DD`, y las marcas de tiempo en ISO 8601. Cada tabla de registros, salvo `company_settings` y `counters`, tiene `created_at`, `updated_at`, `created_by` y `updated_by`. Los dos últimos apuntan a `users` y están vacíos en los datos de ejemplo.
 
 **users**: quienes han añadido o cambiado algo. Se actualiza sola cada vez que alguien guarda.
 
@@ -164,6 +164,13 @@ En Postgres todas las tablas tienen RLS sin políticas, para que la clave públi
 | quote_prefix, invoice_prefix | texto | de 1 a 10 letras de la A a la Z, cifras o guiones | QT-, INV- |
 | updated_at, updated_by | marca de tiempo y FK users | vacíos hasta que alguien guarda | vacío |
 
+**counters**: el último número dado a los presupuestos (`quote`) y a las facturas (`invoice`), que empieza en 0. Todavía no se usa.
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| kind | texto | clave primaria |
+| last | entero | obligatorio |
+
 Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA foreign_keys = ON` para que funcione la cascada.
 
 ## 4. Reglas de negocio
@@ -200,6 +207,11 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 - **Autoría:** crear un registro guarda quién lo hizo en `created_by` y `updated_by`; editarlo o moverlo en el pipeline cambia solo `updated_by`. El cambio de etapa automático lleva el autor de quien movió el acuerdo.
 - **Productos:** se archivan y se restauran, nunca se eliminan. Dos productos no pueden tener el mismo nombre, aunque cambien las mayúsculas o los espacios y aunque uno esté archivado; los acentos sí distinguen. Archivar uno ya archivado no cambia nada.
 - **Ajustes de la empresa:** hay un único conjunto para todo el equipo, y cualquiera puede cambiarlo. Si dos personas guardan a la vez, queda el último guardado. Ningún prefijo puede empezar por el otro, sin distinguir mayúsculas, para que un presupuesto y una factura nunca compartan número.
+- **Presupuestos y facturas** (todavía no existen, pero sus reglas comunes ya están en el código):
+  - **Líneas:** hasta 100, cada una con un producto, una descripción propia de hasta 500 caracteres, una cantidad de 0,01 a 99.999,99 y un precio. Solo se puede añadir un producto activo. Cambiar o archivar el producto después no cambia la línea.
+  - **Importes:** los calcula siempre el backend, en céntimos enteros. Cada línea se redondea al céntimo, el subtotal suma las líneas redondeadas y el impuesto se calcula una sola vez, sobre el subtotal. Medio céntimo se redondea hacia arriba. El subtotal no pasa de US$ 10.000.000,00.
+  - **Números:** el prefijo de Ajustes y al menos cuatro cifras, como QT-0001, sin huecos ni repeticiones. Cada tipo lleva su cuenta, que sigue aunque cambie el prefijo.
+  - **PDF y vista previa:** salen de la misma plantilla, en tamaño carta. Lo que escribe una persona aparece siempre como texto plano.
 - **Búsqueda global:** encuentra organizaciones, contactos (por nombre completo), acuerdos y productos activos por una parte del nombre, sin distinguir mayúsculas ni acentos. Como mucho 5 de cada tipo, primero los que empiezan por el texto.
 
 ## 5. API
@@ -413,12 +425,14 @@ Dos columnas.
   - Todas las rutas rechazan una petición sin token, y los tokens caducados, de otro proyecto o mal firmados.
   - Autoría y búsqueda global.
   - Productos: nombre único, precios, archivar y restaurar.
+  - Líneas, totales, numeración, y PDF y vista previa de los documentos.
   - Ajustes: límites, prefijos que chocan, autor del último cambio y valores de partida.
 - **Frontend (Vitest):**
   - Formato de dinero y fechas.
   - Totales de columnas del pipeline.
   - Validación de formularios.
   - Lectura de la tasa del impuesto y página de Ajustes.
+  - Editor de líneas, vista previa y descarga de los documentos.
   - Búsqueda y orden en tablas.
   - Inicio y cierre de sesión, sesión caducada y búsqueda global.
 - **End-to-end (Playwright con Chrome):**
