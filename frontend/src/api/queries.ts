@@ -85,6 +85,8 @@ export function useDeleteRecord(kind: RecordKind) {
           query.queryKey[0] !== 'delete-impact' && !(query.queryKey[0] === kind && query.queryKey[1] === id),
       })
     },
+    // A document may have arrived since the dialog opened: ask again, so the dialog explains it.
+    onError: (_error, id) => client.invalidateQueries({ queryKey: ['delete-impact', kind, id] }),
   })
 }
 

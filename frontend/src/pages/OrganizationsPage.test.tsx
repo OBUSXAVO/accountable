@@ -105,6 +105,21 @@ describe('OrganizationsPage', () => {
     expect(api.writes()).toEqual([])
   })
 
+  it('explains it too when the document arrives with the dialog already open', async () => {
+    const blocked = 'No se puede eliminar: tiene 1 presupuesto.'
+    renderApp('/organizaciones')
+    await userEvent.click(
+      within(await screen.findByRole('row', { name: /Globex/ })).getByRole('button', { name: 'Eliminar' }),
+    )
+    const dialog = screen.getByRole('dialog')
+    await within(dialog).findByText(/También se eliminarán/)
+    api.block('/organizations/2', blocked)
+    api.fail('DELETE', '/organizations/2', 409, blocked)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Eliminar' }))
+    expect(await within(dialog).findByText(blocked)).toBeInTheDocument()
+    expect(within(dialog).queryByRole('button', { name: 'Eliminar' })).toBeNull()
+  })
+
   it('says so when a delete fails', async () => {
     api.fail('DELETE', '/organizations/2', 500, 'El servidor no responde')
     renderApp('/organizaciones')

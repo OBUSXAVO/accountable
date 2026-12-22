@@ -190,6 +190,7 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
   - Una organización elimina sus contactos, sus acuerdos y las actividades de todos ellos.
   - Un contacto elimina los acuerdos de los que es contacto principal y las actividades del contacto y de esos acuerdos.
   - Un acuerdo elimina sus actividades.
+  - Un documento (presupuesto, factura o factura de proveedor) impide eliminar el acuerdo o la organización de los que depende, y también el contacto o la organización que arrastrarían ese acuerdo. No se elimina nada. Todavía no hay ningún tipo de documento.
   - Antes de confirmar, `GET /api/<tipo>/<id>/delete-impact` devuelve los recuentos que muestra el aviso.
 - **Embudo de ventas:** cubre los acuerdos creados en los últimos 12 meses. Un acuerdo llega a una etapa abierta si está en ella o en una posterior, o si su historial de cambios de etapa muestra que pasó por ella. Un acuerdo perdido cuenta hasta la etapa más avanzada que alcanzó.
 - **Hoy:** el backend calcula la fecha de hoy con la zona horaria `TZ`. El frontend la pide a `GET /api/today` y nunca usa el reloj del navegador.
@@ -203,7 +204,7 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 
 ## 5. API
 
-Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaje en español por campo. Un registro inexistente devuelve 404.
+Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaje en español por campo. Un registro inexistente devuelve 404. Eliminar un registro del que depende un documento devuelve 409 con el motivo.
 
 | Método y ruta | Uso |
 |---|---|
@@ -221,7 +222,7 @@ Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaj
 | `POST /api/deals/{id}/move` | `{stage, before_id, after_id}`: cambia etapa y posición |
 | `GET /api/pipeline` | acuerdos abiertos y los cerrados en los últimos 30 días, por columna y en orden |
 | `POST /api/activities`, `PUT/DELETE /api/activities/{id}` | registrar, editar (incluido marcar como hecha) y eliminar |
-| `GET /api/{organizations,contacts,deals}/{id}/delete-impact` | recuentos para el aviso de eliminación |
+| `GET /api/{organizations,contacts,deals}/{id}/delete-impact` | recuentos para el aviso de eliminación y, si un documento lo impide, el motivo en `blocked` |
 | `GET/POST /api/products` | listar todos, también los archivados / crear |
 | `GET/PUT /api/products/{id}` | detalle / editar |
 | `POST /api/products/{id}/archive`, `POST /api/products/{id}/restore` | archivar y restaurar |
@@ -353,7 +354,7 @@ Dos columnas.
   - El botón principal dice "Guardar" y el secundario "Cancelar".
   - El precio de un producto se escribe como `1.250,50`, `1250,5` o `49.50`. `1,250.50` se rechaza con un ejemplo, para no confundir los miles con los decimales.
   - En el formulario de acuerdo, al elegir organización se filtran los contactos. La probabilidad se rellena al elegir la etapa.
-- **Eliminar:** abre un diálogo "¿Eliminar «nombre»?" con los recuentos de lo que se eliminará en cascada, por ejemplo "También se eliminarán 3 contactos, 2 acuerdos y 14 actividades". El botón "Eliminar" va en Raspberry.
+- **Eliminar:** abre un diálogo "¿Eliminar «nombre»?" con los recuentos de lo que se eliminará en cascada, por ejemplo "También se eliminarán 3 contactos, 2 acuerdos y 14 actividades". El botón "Eliminar" va en Raspberry. Si un documento lo impide, el diálogo dice cuáles, por ejemplo "No se puede eliminar: tiene 2 presupuestos y 1 factura.", y solo se puede cerrar.
 - **Avisos breves** (toast) abajo a la derecha tras guardar o eliminar, por ejemplo "Acuerdo guardado".
 
 ## 7. Diseño visual
@@ -404,7 +405,7 @@ Dos columnas.
   - Entrada automática al cambiar de etapa.
   - `close_date` al cerrar.
   - Cálculo de posición.
-  - Cascadas y `delete-impact`.
+  - Cascadas, `delete-impact` y documentos que impiden eliminar.
   - Cifras del dashboard sobre datos conocidos.
   - Retrasado, vencido y próximo con una fecha de hoy fijada.
   - El seed llena una base nueva, y el reset sin confirmar no borra nada.

@@ -32,7 +32,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (218 pruebas, cobertura del 97 %) y Vitest (182 pruebas, cobertura del 90 %).
+  - `npm run test:unit`: pytest (224 pruebas, cobertura del 97 %) y Vitest (189 pruebas, cobertura del 90 %).
   - `npm run test:e2e`: construye el frontend y ejecuta 21 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
@@ -71,6 +71,14 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 
 - Cambio `products`, integrado en `main` local: lista de precios con céntimos, nombre único, archivar y restaurar, y productos en la búsqueda global. Es la base de presupuestos y facturas.
 - Cambio `company-settings`, integrado en `main` local: página Ajustes con los datos de la empresa, el impuesto, los días para pagar y los prefijos de numeración. Es la otra base de presupuestos y facturas.
+
+- Cambio `prepare`, en la rama `prepare`, pendiente de integrar: lo que presupuestos, facturas y facturas de proveedor cambiarían en los mismos archivos, sin que la aplicación cambie. El siguiente cambio es la base común de presupuestos y facturas: líneas, impuesto y totales, numeración, PDF y vista previa.
+
+## Añadir un tipo de documento
+
+- **Backend:** su tabla lleva `deal_id`, `organization_id` o ambos, con clave foránea sin `ON DELETE`, y su propio servicio la añade a `DOCUMENTS`, de `backend/services/documents.py` (no al revés, porque sería una importación circular). Con eso ya impide eliminar. Su router se añade en `backend/main.py`.
+- **Frontend:** su página, sus paneles y su bloque del dashboard se añaden a las listas de `frontend/src/sections.tsx`, y sus rutas, a `App.tsx`. `Chip`, `StatusFilter` y `rowActions` de `DataTable` sirven para su lista.
+- **Orden de integración:** presupuestos, facturas y facturas de proveedor. Antes de integrar, la migración se pone detrás de la última de `main`: dos migraciones que parten de la misma impiden arrancar.
 
 ## A tener en cuenta
 
