@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from backend.stages import INDUSTRIES
 
 PROBABILITY_MESSAGE = "La probabilidad debe ser un número entero entre 0 y 100"
+MAX_PRICE_CENTS = 1_000_000_000  # fits in a Postgres integer
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 URL_RE = re.compile(r"^(https?://)?([\w-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.IGNORECASE)
 
@@ -123,6 +124,24 @@ class DealMove(Body):
     stage: Stage
     before_id: int | None = None
     after_id: int | None = None
+
+
+class ProductIn(Body):
+    name: str = Field(min_length=1, max_length=200)
+    description: str | None = None
+    unit_price_cents: int = Field(strict=True)
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("unit_price_cents")
+    @classmethod
+    def price_in_range(cls, value: int) -> int:
+        if not 0 <= value <= MAX_PRICE_CENTS:
+            raise ValueError("El precio debe estar entre US$ 0,00 y US$ 10.000.000,00")
+        return value
 
 
 class ActivityIn(Body):

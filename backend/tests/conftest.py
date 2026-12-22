@@ -132,6 +132,12 @@ class Factory:
         assert response.status_code == 201, response.text
         return response.json()
 
+    def product(self, name="Licencia", unit_price_cents=4950, **extra):
+        body = {"name": name, "unit_price_cents": unit_price_cents, **extra}
+        response = self.client.post("/api/products", json=body)
+        assert response.status_code == 201, response.text
+        return response.json()
+
     def deal_body(self, deal, **changes):
         keys = ("name", "organization_id", "contact_id", "stage", "value", "probability", "close_date")
         return {**{k: deal[k] for k in keys}, **changes}

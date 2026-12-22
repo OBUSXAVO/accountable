@@ -10,7 +10,7 @@ from backend import config, errors
 from backend.auth import User, current_user
 from backend.db import get_engine
 from backend.migrate import upgrade
-from backend.routers import activities, contacts, dashboard, deals, organizations, pipeline, search
+from backend.routers import activities, contacts, dashboard, deals, organizations, pipeline, products, search
 from backend.routers.deps import CurrentUser
 from backend.seed import fill
 
@@ -55,7 +55,7 @@ def today() -> dict:
     return {"today": config.today()}
 
 
-for module in (organizations, contacts, deals, activities, pipeline, dashboard, search):
+for module in (organizations, contacts, deals, activities, pipeline, dashboard, search, products):
     api.include_router(module.router)
 app.include_router(public)
 app.include_router(api)

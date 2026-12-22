@@ -135,6 +135,20 @@ activities = Table(
     sqlite_autoincrement=True,
 )
 
+products = Table(
+    "products",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("name", String(200), nullable=False),
+    # The name as compared to tell whether two are the same (see services/products.py).
+    Column("name_key", Text, nullable=False, unique=True, index=True),
+    Column("description", Text),
+    Column("unit_price_cents", Integer, nullable=False),
+    Column("active", Boolean, nullable=False),
+    *_stamps(),
+    sqlite_autoincrement=True,
+)
+
 _engines: dict[str, Engine] = {}
 
 
