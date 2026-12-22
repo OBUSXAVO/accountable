@@ -19,7 +19,7 @@ Una nueva sección Dinero en el dashboard, debajo de los gráficos de ventas, mu
 - Las categorías son una lista fija: Software, Contratistas, Viajes, Oficina, Marketing y Otros.
 - Una factura está sin pagar o pagada, con la fecha en que se pagó. Al marcarla como pagada se pide esa fecha, con la de hoy ya rellenada. No puede ser futura ni anterior a la fecha de la factura, y se puede cambiar después en el formulario de edición. Marcar una factura como pagada se puede deshacer.
 - Una factura sin pagar aparece como vencida cuando ha pasado su fecha de vencimiento. Una factura que vence hoy todavía no está vencida, igual que ocurre con los acuerdos retrasados.
-- Una factura se puede eliminar, con la confirmación habitual. Una organización no se puede eliminar mientras tenga facturas de proveedor (D4).
+- Una factura se puede eliminar, con la confirmación habitual. Una organización no se puede eliminar mientras tenga facturas de proveedor ([reglas de eliminación](../../spec.md#4-reglas-de-negocio)).
 - Un mismo proveedor no puede tener dos facturas con el mismo número.
 - Las facturas de proveedor no aparecen en la búsqueda de la barra superior.
 - Cada factura registra quién la añadió y quién la modificó por última vez, como cualquier otro registro.
