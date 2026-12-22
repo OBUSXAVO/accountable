@@ -12,6 +12,8 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { OrganizationDetailPage } from './pages/OrganizationDetailPage'
 import { OrganizationsPage } from './pages/OrganizationsPage'
 import { PipelinePage } from './pages/PipelinePage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { ProductsPage } from './pages/ProductsPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,6 +34,8 @@ export function AppRoutes() {
         <Route path="acuerdos" element={<DealsPage />} />
         <Route path="acuerdos/:id" element={<DealDetailPage />} />
         <Route path="pipeline" element={<PipelinePage />} />
+        <Route path="productos" element={<ProductsPage />} />
+        <Route path="productos/:id" element={<ProductDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

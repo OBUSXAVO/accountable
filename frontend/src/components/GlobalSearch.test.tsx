@@ -29,7 +29,7 @@ describe('GlobalSearch', () => {
     await screen.findByRole('listbox')
     expect(chosen()).toHaveTextContent('Acme')
     await userEvent.keyboard('{ArrowUp}')
-    expect(chosen()).toHaveTextContent('Licencias anuales')
+    expect(chosen()).toHaveTextContent('Usuario adicional')
     await userEvent.keyboard('{ArrowDown}{ArrowDown}')
     expect(chosen()).toHaveTextContent('Ana López')
     expect(box()).toHaveAttribute('aria-activedescendant', chosen().id)

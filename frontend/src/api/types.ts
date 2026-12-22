@@ -143,9 +143,12 @@ export interface SearchResult {
   organization_name?: string | null
 }
 
-export type SearchResults = Record<RecordKind, SearchResult[]>
+export type SearchResults = Record<SearchKind, SearchResult[]>
 
+/** The records that can be deleted. */
 export type RecordKind = 'organizations' | 'contacts' | 'deals'
+
+export type SearchKind = RecordKind | 'products'
 
 export interface OrganizationInput {
   name: string

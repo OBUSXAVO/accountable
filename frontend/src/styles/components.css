@@ -180,6 +180,16 @@
   font-family: var(--font-sans);
 }
 
+.chip-active {
+  background: var(--sea);
+  color: var(--midnight);
+}
+
+.chip-archived {
+  background: var(--field-hover);
+  color: var(--midnight);
+}
+
 .chip-late {
   background: var(--raspberry);
   color: #fff;
@@ -585,9 +595,13 @@
 }
 
 /* Room for the search and the account in the narrowest windows */
-@media (max-width: 1200px) {
+@media (max-width: 1279px) {
   .topbar {
     gap: 14px;
+  }
+
+  .logo-name {
+    display: none;
   }
 
   .tabs {

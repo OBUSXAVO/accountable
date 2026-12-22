@@ -43,11 +43,32 @@ function byId<T extends { id: number }>(items: T[], id: number) {
   return items.find((item) => item.id === id)
 }
 
+/** One record with everything its page shows, or undefined if there is no such record. */
+const DETAILS: Record<string, (id: number) => unknown> = {
+  organizations: (id) => {
+    if (id === 1) return data.organizationDetail
+    const org = byId(data.organizations, id)
+    return org && { ...org, ...data.authored, contacts: [], deals: [] }
+  },
+  contacts: (id) => {
+    if (id === 1) return data.contactDetail
+    const contact = byId(data.contacts, id)
+    return contact && { ...contact, ...data.authored, organization: null, deals: [], timeline: [] }
+  },
+  deals: (id) => {
+    if (id === 2) return data.dealDetail
+    const deal = byId(data.deals, id)
+    return deal && { ...deal, ...data.authored, timeline: [] }
+  },
+  products: (id) => byId(data.products, id),
+}
+
 function read(path: string): { status: number; body: unknown } {
   const simple: Record<string, unknown> = {
     '/organizations': data.organizations,
     '/contacts': data.contacts,
     '/deals': data.deals,
+    '/products': data.products,
     '/pipeline': data.pipeline,
     '/dashboard': data.dashboard,
     '/today': { today: data.TODAY },
@@ -57,31 +78,19 @@ function read(path: string): { status: number; body: unknown } {
   if (path in simple) return { status: 200, body: simple[path] }
   if (path.startsWith('/search')) {
     const nothing = path.endsWith('=zzz')
-    const results = { organizations: [data.organizations[0]], contacts: [data.contacts[0]], deals: [data.deals[1]] }
-    return { status: 200, body: nothing ? { organizations: [], contacts: [], deals: [] } : results }
+    const results = {
+      organizations: [data.organizations[0]],
+      contacts: [data.contacts[0]],
+      deals: [data.deals[1]],
+      products: [data.products[0]],
+    }
+    return { status: 200, body: nothing ? { organizations: [], contacts: [], deals: [], products: [] } : results }
   }
   if (path.endsWith('/delete-impact')) return { status: 200, body: { contacts: 1, deals: 2, activities: 3 } }
 
   const [, kind, raw] = path.split('/')
-  const id = Number(raw)
-  if (kind === 'organizations') {
-    if (id === 1) return { status: 200, body: data.organizationDetail }
-    const org = byId(data.organizations, id)
-    return org ? { status: 200, body: { ...org, ...data.authored, contacts: [], deals: [] } } : NOT_FOUND
-  }
-  if (kind === 'contacts') {
-    if (id === 1) return { status: 200, body: data.contactDetail }
-    const contact = byId(data.contacts, id)
-    return contact
-      ? { status: 200, body: { ...contact, ...data.authored, organization: null, deals: [], timeline: [] } }
-      : NOT_FOUND
-  }
-  if (kind === 'deals') {
-    if (id === 2) return { status: 200, body: data.dealDetail }
-    const deal = byId(data.deals, id)
-    return deal ? { status: 200, body: { ...deal, ...data.authored, timeline: [] } } : NOT_FOUND
-  }
-  return NOT_FOUND
+  const found = DETAILS[kind]?.(Number(raw))
+  return found ? { status: 200, body: found } : NOT_FOUND
 }
 
 function write(method: string, path: string, body: unknown): { status: number; body: unknown } {
@@ -92,6 +101,7 @@ function write(method: string, path: string, body: unknown): { status: number; b
   if (kind === 'organizations') return { status: 200, body: { ...data.organizationDetail, ...fields, id } }
   if (kind === 'contacts') return { status: 200, body: { ...data.contactDetail, ...fields, id } }
   if (kind === 'deals') return { status: 200, body: { ...data.dealDetail, ...fields, id } }
+  if (kind === 'products') return { status: 200, body: { ...data.products[0], ...fields, id } }
   return { status: 200, body: { ...data.activities[0], ...fields, id } }
 }
 

@@ -20,6 +20,10 @@ export function StatusChip({ status }: { status: ContactStatus }) {
   )
 }
 
+export function ActiveChip({ active }: { active: boolean }) {
+  return <span className={active ? 'chip chip-active' : 'chip chip-archived'}>{active ? 'Activo' : 'Archivado'}</span>
+}
+
 /** Shown only when the API marks the deal as late. */
 export function LateChip({
   deal,

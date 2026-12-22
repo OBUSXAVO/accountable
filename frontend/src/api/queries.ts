@@ -54,12 +54,12 @@ export const useDeleteImpact = (kind: RecordKind, id: number | null) =>
   })
 
 /** Any change can touch every screen (counts, timelines, dashboard), so refetch everything. */
-function useRefreshAll() {
+export function useRefreshAll() {
   const client = useQueryClient()
   return () => client.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'delete-impact' })
 }
 
-function useSave<TInput, TResult>(path: string) {
+export function useSave<TInput, TResult>(path: string) {
   const refresh = useRefreshAll()
   return useMutation({
     mutationFn: ({ id, data }: { id?: number; data: TInput }) =>
