@@ -16,6 +16,8 @@ Este proyecto usará el siguiente stack técnico de alto nivel:
 
 El frontend obtiene sus datos de la API JSON del backend. El backend guarda los datos en Postgres, en Supabase, usando SQLAlchemy Core sin SQL en crudo y migraciones de Alembic, y la llena con los datos de ejemplo cuando la base de datos es nueva. Supabase Auth da el inicio de sesión: supabase-js en el navegador y PyJWT en el backend para verificar los tokens.
 
+Los PDF de presupuestos y facturas, y su vista previa, salen de una plantilla de Typst (`typst`), que no necesita paquetes del sistema. Las pruebas leen los PDF con `pypdf`.
+
 Prefiere librerías populares y bien mantenidas antes que código propio, por ejemplo para las tablas de datos, los gráficos y el pipeline de arrastrar y soltar. No reimplementes a mano lo que una librería madura ya hace bien.
 
 La aplicación se despliega en Render (`render.yaml`) y también se ejecuta en local. La configuración va en variables de entorno, descritas en `.env.example`.
