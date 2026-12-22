@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import Connection
 
-from backend import config
+from backend import config, sample_products
 from backend.db import activities, contacts, deals, get_engine, insert_id, organizations
 from backend.migrate import downgrade, upgrade
 from backend.stages import FUNNEL_STAGES, PROBABILITY, STAGES, stage_change_text
@@ -451,6 +451,8 @@ def fill(conn: Connection) -> None:
     activity_rows.sort(key=lambda a: a["occurred_at"])
     for activity in activity_rows:
         insert_id(conn, activities, **activity, created_at=activity["occurred_at"], updated_at=activity["occurred_at"])
+
+    sample_products.fill(conn, today)
 
 
 def reset() -> None:

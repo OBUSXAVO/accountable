@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
 
-from backend.db import activities, contacts, deals, get_engine, organizations
+from backend.db import activities, contacts, deals, get_engine, organizations, products
 from backend.main import app
 from backend.seed import main, reset
 
@@ -11,7 +11,7 @@ def counts():
     with get_engine().connect() as conn:
         return {
             t.name: conn.execute(select(func.count()).select_from(t)).scalar()
-            for t in (organizations, contacts, deals, activities)
+            for t in (organizations, contacts, deals, activities, products)
         }
 
 
@@ -21,6 +21,20 @@ def test_new_database_is_seeded_on_startup(seeded_client):
     assert numbers["contacts"] == 40
     assert numbers["deals"] == 35
     assert numbers["activities"] >= 90
+    assert numbers["products"] == 12
+
+
+def test_the_sample_price_list_has_archived_products_and_no_author(seeded_client):
+    products_list = seeded_client.get("/api/products").json()
+    assert [p["name"] for p in products_list if not p["active"]] == [
+        "Impresora de etiquetas",
+        "Paquete inicial de telefonía",
+    ]
+    by_name = {p["name"]: p for p in products_list}
+    assert by_name["Usuario adicional, por mes"]["unit_price_cents"] == 4950
+    assert by_name["Instalación y configuración"]["description"] is None
+    assert {p["created_by"] for p in products_list} == {None}
+    assert max(p["created_at"] for p in products_list) < "2026-12-18"
 
 
 def test_existing_database_is_not_seeded_again(seeded_client):
@@ -58,7 +72,8 @@ def test_stage_history_matches_current_stage(seeded_client):
 def dump():
     with get_engine().connect() as conn:
         return {
-            t.name: conn.execute(select(t).order_by(t.c.id)).all() for t in (organizations, contacts, deals, activities)
+            t.name: conn.execute(select(t).order_by(t.c.id)).all()
+            for t in (organizations, contacts, deals, activities, products)
         }
 
 
