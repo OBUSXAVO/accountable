@@ -26,6 +26,16 @@ def test_an_existing_database_gets_an_empty_price_list():
         assert client.get("/api/organizations").json() == []
 
 
+def test_an_existing_database_never_gets_the_sample_company():
+    with get_engine().begin() as conn:
+        command.upgrade(_config(conn), "0002")
+    with TestClient(app, headers=bearer(ANA)) as client:
+        settings = client.get("/api/settings").json()
+    assert (settings["company_name"], settings["address"], settings["updated_at"]) == (None, None, None)
+    assert (settings["tax_label"], settings["tax_rate_thousandths"], settings["payment_terms_days"]) == ("IVA", 0, 30)
+    assert (settings["quote_prefix"], settings["invoice_prefix"]) == ("QT-", "INV-")
+
+
 @pytest.mark.parametrize("scheme", ["postgres", "postgresql"])
 def test_supabase_addresses_open_with_psycopg(scheme):
     engine = make_engine(f"{scheme}://user:secret@db.example:5432/postgres")

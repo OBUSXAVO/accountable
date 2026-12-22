@@ -5,6 +5,7 @@ from typing import Any
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Column,
     Connection,
     Date,
@@ -147,6 +148,25 @@ products = Table(
     Column("active", Boolean, nullable=False),
     *_stamps(),
     sqlite_autoincrement=True,
+)
+
+# One row for the whole team, added by its migration. No updated_at means that nobody has saved it.
+company_settings = Table(
+    "company_settings",
+    metadata,
+    Column("id", Integer, CheckConstraint("id = 1", name="company_settings_one_row"), primary_key=True),
+    Column("company_name", String(200)),
+    Column("address", Text),
+    Column("email", String(200)),
+    Column("phone", String(50)),
+    Column("tax_label", String(50)),
+    # Thousandths of a point, to keep it exact: 16 % is 16000.
+    Column("tax_rate_thousandths", Integer, nullable=False),
+    Column("payment_terms_days", Integer, nullable=False),
+    Column("quote_prefix", String(10), nullable=False),
+    Column("invoice_prefix", String(10), nullable=False),
+    Column("updated_at", DateTime),
+    Column("updated_by", String(36), ForeignKey("users.id")),
 )
 
 _engines: dict[str, Engine] = {}

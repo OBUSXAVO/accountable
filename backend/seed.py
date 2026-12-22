@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import Connection
 
-from backend import config, sample_products
+from backend import config, sample_company, sample_products
 from backend.db import activities, contacts, deals, get_engine, insert_id, organizations
 from backend.migrate import downgrade, upgrade
 from backend.stages import FUNNEL_STAGES, PROBABILITY, STAGES, stage_change_text
@@ -453,6 +453,7 @@ def fill(conn: Connection) -> None:
         insert_id(conn, activities, **activity, created_at=activity["occurred_at"], updated_at=activity["occurred_at"])
 
     sample_products.fill(conn, today)
+    sample_company.fill(conn)
 
 
 def reset() -> None:
@@ -467,7 +468,8 @@ def reset() -> None:
 def confirmed(args: list[str]) -> bool:
     """Say what is about to be erased, and only go on with a clear yes."""
     url = get_engine().url
-    print(f"Esto borra los datos de todo el equipo en {url.host or 'SQLite'}, base {url.database}.")
+    where = f"{url.host or 'SQLite'}, base {url.database}"
+    print(f"Esto borra los datos y los ajustes de empresa de todo el equipo en {where}.")
     if "--yes" in args:
         return True
     if not sys.stdin.isatty():
