@@ -32,7 +32,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (168 pruebas, cobertura del 97 %) y Vitest (150 pruebas, cobertura del 89 %).
+  - `npm run test:unit`: pytest (168 pruebas, cobertura del 97 %) y Vitest (152 pruebas, cobertura del 89 %).
   - `npm run test:e2e`: construye el frontend y ejecuta 20 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho

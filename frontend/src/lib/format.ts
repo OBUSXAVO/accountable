@@ -23,7 +23,7 @@ export function centsText(cents: number): string {
  */
 export function parseCents(text: string): number | null {
   const compact = text.replace(/\s/g, '')
-  const match = /^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/.exec(compact) ?? /^(\d+)\.(\d{1,2})$/.exec(compact)
+  const match = /^(\d+|[1-9]\d{0,2}(?:\.\d{3})+)(?:,(\d{1,2}))?$/.exec(compact) ?? /^(\d+)\.(\d{1,2})$/.exec(compact)
   if (!match) return null
   return Number(match[1].replace(/\./g, '') + (match[2] ?? '').padEnd(2, '0'))
 }
