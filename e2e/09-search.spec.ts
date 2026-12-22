@@ -17,10 +17,13 @@ test('the search in the top bar finds any record, whatever the case or accents',
   await expect(page.getByText('No hay resultados para «zzz»')).toBeVisible()
 })
 
-test('the top bar fits in the narrowest window', async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 768 })
-  await page.goto('/organizaciones')
-  await expect(page.getByRole('button', { name: /^Tu cuenta/ })).toBeInViewport({ ratio: 1 })
-  const overflow = await page.locator('.topbar').evaluate((bar) => bar.scrollWidth - bar.clientWidth)
-  expect(overflow).toBe(0)
-})
+for (const width of [1024, 1279, 1280]) {
+  test(`the top bar fits in a window ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 768 })
+    await page.goto('/organizaciones')
+    await expect(page.getByRole('button', { name: /^Tu cuenta/ })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('link', { name: 'Productos', exact: true })).toBeInViewport({ ratio: 1 })
+    const overflow = await page.locator('.topbar').evaluate((bar) => bar.scrollWidth - bar.clientWidth)
+    expect(overflow).toBe(0)
+  })
+}

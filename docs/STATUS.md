@@ -32,8 +32,8 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (141 pruebas, cobertura del 97 %) y Vitest (114 pruebas, cobertura del 89 %).
-  - `npm run test:e2e`: construye el frontend y ejecuta 17 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
+  - `npm run test:unit`: pytest (168 pruebas, cobertura del 97 %) y Vitest (150 pruebas, cobertura del 89 %).
+  - `npm run test:e2e`: construye el frontend y ejecuta 20 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
 
@@ -69,8 +69,11 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
   - La revisión corrigió cuatro fallos: el guardado se confirma antes de responder, dos primeros guardados a la vez no chocan, Enter en el buscador no abre un resultado anterior y el aviso de sesión caducada sale siempre.
   - Corregida la construcción de la imagen de Docker, que fallaba desde el harness porque `npm ci` ejecutaba `lefthook install` sin git.
 
+- Cambio `products`, en la rama `products`, pendiente de integrar: lista de precios con céntimos, nombre único, archivar y restaurar, y productos en la búsqueda global. Es la base de presupuestos y facturas. El siguiente cambio es `company-settings`, cuya migración va detrás de esta.
+
 ## A tener en cuenta
 
+- Una base que ya existía empieza sin productos: los de ejemplo solo llegan a una base nueva o con un reset.
 - `npm run check` no prueba Postgres ni la construcción de la imagen de Docker. Un cambio en el esquema, las dependencias o el `Dockerfile` hay que probarlo también con `docker build`.
 - Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato del idioma del navegador. En un Chrome en español sale `dd/mm/aaaa`, y en uno en inglés, `mm/dd/yyyy`. El resto de fechas de la aplicación siempre van en `dd/mm/aaaa`.
 - Además de las rutas de la especificación, la API tiene `GET /api/today`, que da la fecha del servidor, para que el frontend no use el reloj del navegador.

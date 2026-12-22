@@ -12,8 +12,9 @@ Una pequeña empresa lleva el control de sus clientes y ventas en hojas de cálc
 
 Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá hasta convertirse en un Business OS completo, incluido un ERP. Hoy es un CRM de ventas para un equipo pequeño, que comparte por la web las mismas organizaciones, contactos y acuerdos. Los datos y el inicio de sesión están en Supabase.
 
-- **Cinco secciones:** Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline.
-- **Cuatro tipos de registro:** organización, contacto, acuerdo y actividad.
+- **Seis secciones:** Dashboard, Organizaciones, Contactos, Acuerdos, Pipeline y Productos.
+- **Cinco tipos de registro:** organización, contacto, acuerdo, actividad y producto.
+- **Lista de precios:** los productos que vende la empresa, con su precio unitario. Todavía no se usan en los acuerdos.
 - **Inicio de sesión** con email y contraseña, y en cada registro y actividad, quién lo añadió.
 - **Búsqueda global** en la barra superior.
 - **Datos de ejemplo** realistas desde el primer arranque, para que todas las pantallas se vean vivas.
@@ -38,6 +39,7 @@ Accountable es un sistema de gestión empresarial: un CRM de ventas que crecerá
 - Etiquetas o campos personalizados.
 - Cambiar las etapas del pipeline.
 - Importar o exportar datos.
+- Existencias, categorías, unidades o variantes de los productos, ni listas de precios por cliente.
 
 ## 2. Arquitectura
 
@@ -136,6 +138,16 @@ En Postgres todas las tablas tienen RLS sin políticas, para que la clave públi
 | done | booleano | por defecto falso; solo tiene sentido con `follow_up_date` |
 | from_stage, to_stage | enum | solo en `stage_change` |
 
+**products**
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| name | texto | obligatorio, máx. 200, único |
+| name_key | texto | el nombre sin distinguir mayúsculas ni espacios de más, con índice único |
+| description | texto | opcional |
+| unit_price_cents | entero | céntimos de dólar, de 0 a 1.000.000.000 |
+| active | booleano | falso si está archivado |
+
 Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA foreign_keys = ON` para que funcione la cascada.
 
 ## 4. Reglas de negocio
@@ -169,7 +181,8 @@ Toda actividad tiene `contact_id`, `deal_id` o ambos. SQLite se abre con `PRAGMA
 
 - **Sesión:** la API exige un token de Supabase Auth en todas las rutas salvo `/api/health` y `/api/config`. Comprueba la firma (ES256), el emisor, la audiencia y la caducidad, y saca de él quién es el usuario; nunca de otra parte de la petición. Sin un token válido responde 401, y si Supabase no contesta, 503.
 - **Autoría:** crear un registro guarda quién lo hizo en `created_by` y `updated_by`; editarlo o moverlo en el pipeline cambia solo `updated_by`. El cambio de etapa automático lleva el autor de quien movió el acuerdo.
-- **Búsqueda global:** encuentra organizaciones, contactos (por nombre completo) y acuerdos por una parte del nombre, sin distinguir mayúsculas ni acentos. Como mucho 5 de cada tipo, primero los que empiezan por el texto.
+- **Productos:** se archivan y se restauran, nunca se eliminan. Dos productos no pueden tener el mismo nombre, aunque cambien las mayúsculas o los espacios y aunque uno esté archivado; los acentos sí distinguen. Archivar uno ya archivado no cambia nada.
+- **Búsqueda global:** encuentra organizaciones, contactos (por nombre completo), acuerdos y productos activos por una parte del nombre, sin distinguir mayúsculas ni acentos. Como mucho 5 de cada tipo, primero los que empiezan por el texto.
 
 ## 5. API
 
@@ -192,6 +205,9 @@ Todo en JSON bajo `/api`. Los errores de validación devuelven 422 con un mensaj
 | `GET /api/pipeline` | acuerdos abiertos y los cerrados en los últimos 30 días, por columna y en orden |
 | `POST /api/activities`, `PUT/DELETE /api/activities/{id}` | registrar, editar (incluido marcar como hecha) y eliminar |
 | `GET /api/{organizations,contacts,deals}/{id}/delete-impact` | recuentos para el aviso de eliminación |
+| `GET/POST /api/products` | listar todos, también los archivados / crear |
+| `GET/PUT /api/products/{id}` | detalle / editar |
+| `POST /api/products/{id}/archive`, `POST /api/products/{id}/restore` | archivar y restaurar |
 | `GET /api/dashboard` | todas las cifras del dashboard en una llamada |
 
 Los totales del tablero y de cada columna se calculan en el frontend a partir de `/api/pipeline`, para que cambien en cuanto se suelta una tarjeta. La llamada a `move` se hace con actualización optimista: si falla, la tarjeta vuelve a su sitio y aparece un aviso.
@@ -214,12 +230,12 @@ El cuadro de búsqueda de la barra superior del mockup es la búsqueda global.
 ### Estructura común
 
 - **Barra superior** blanca, con esquinas redondeadas y sin contorno, separada de los bordes de la página:
-  - A la izquierda, el logotipo con la palabra "Accountable".
-  - Pestañas de texto: Dashboard, Organizaciones, Contactos, Acuerdos y Pipeline. La pestaña activa es una pastilla Midnight con texto blanco.
+  - A la izquierda, el logotipo con la palabra "Accountable". Por debajo de 1280 px queda solo el logotipo.
+  - Pestañas de texto: Dashboard, Organizaciones, Contactos, Acuerdos, Pipeline y Productos. La pestaña activa es una pastilla Midnight con texto blanco.
   - A la derecha, el buscador "Buscar en todo". Los resultados salen debajo, agrupados por tipo, y se eligen con el ratón o con flechas y Enter; Escape los cierra.
   - Al final, un círculo Sea Green con las iniciales del usuario. Abre un menú con su nombre, su email y "Cerrar sesión".
 - **Contenido** sobre el fondo de página `#F0F4F5`, debajo de la barra, con el título de la página y la acción principal a la derecha (por ejemplo "Nuevo acuerdo", botón Sea Green con texto Midnight).
-- **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id` y `/pipeline`. Recargar en cualquier ruta funciona.
+- **Rutas:** `/`, `/organizaciones`, `/organizaciones/:id`, `/contactos`, `/contactos/:id`, `/acuerdos`, `/acuerdos/:id`, `/pipeline`, `/productos` y `/productos/:id`. Recargar en cualquier ruta funciona.
 - **Ancho:** pensado para pantallas de 1280 px o más. Funciona desde 1024 px.
 
 ### Inicio de sesión
@@ -249,13 +265,13 @@ De arriba abajo:
   - **Actividad reciente:** las últimas 10 actividades, incluidos los cambios de etapa, con icono por tipo y fecha relativa ("hace 2 días").
 - Las cifras del dashboard se vuelven a pedir después de cualquier cambio.
 
-### Tablas (Organizaciones, Contactos y Acuerdos)
+### Tablas (Organizaciones, Contactos, Acuerdos y Productos)
 
 - Cada tabla va en un panel blanco con:
   - Un cuadro de búsqueda que filtra por todas las columnas de texto.
   - Encabezados que ordenan al hacer clic (ascendente, descendente), con una flecha que lo indica.
   - Un botón "Nuevo …".
-  - En cada fila, iconos de editar y eliminar.
+  - En cada fila, iconos de editar y eliminar. Los productos solo tienen el de editar.
 - Al hacer clic en una fila se abre el detalle.
 - Los números van en JetBrains Mono, alineados a la derecha.
 - Si no hay resultados, la tabla dice "No hay resultados para «texto»".
@@ -264,6 +280,8 @@ De arriba abajo:
   - Encima de la tabla, un filtro segmentado: Todos · Leads · Cualificados · Clientes, con su recuento.
 - **Columnas de Acuerdos:** nombre, organización, contacto, etapa (chip del color de la etapa), valor, probabilidad, ingresos esperados y fecha de cierre.
   - Un acuerdo retrasado muestra la fecha en Raspberry con la etiqueta "Retrasado".
+- **Columnas de Productos:** nombre, descripción, precio y estado (chip Activo o Archivado).
+  - Junto al buscador, la casilla "Mostrar archivados", desmarcada al entrar.
 
 ### Detalle
 
@@ -280,6 +298,7 @@ Dos columnas.
   - Fecha, por defecto hoy.
   - Fecha de seguimiento opcional.
 - **Entradas de la línea de tiempo:** cada una lleva icono, tipo, fecha, quién la añadió y descripción. Si tiene seguimiento, muestra la fecha y una casilla "Hecho". Se puede editar y eliminar desde un menú de la entrada. Los cambios de etapa se muestran como entrada de sistema, sin editar.
+- **Detalle de producto:** una sola columna con el precio, el estado, la descripción y la autoría, y los botones Editar y Archivar, o Restaurar si está archivado. Archivar no pide confirmación. No tiene línea de tiempo.
 - **Detalle de acuerdo:** valor, ingresos esperados, probabilidad y etapa destacados arriba. Si está retrasado, la etiqueta "Retrasado".
 
 ### Pipeline (`/pipeline`)
@@ -306,6 +325,7 @@ Dos columnas.
   - Al abrirse, el foco va al primer campo. Escape, "Cancelar" o un clic fuera del diálogo lo cierran sin guardar.
   - Validan antes de enviar y muestran el error debajo del campo.
   - El botón principal dice "Guardar" y el secundario "Cancelar".
+  - El precio de un producto se escribe como `1.250,50`, `1250,5` o `49.50`. `1,250.50` se rechaza con un ejemplo, para no confundir los miles con los decimales.
   - En el formulario de acuerdo, al elegir organización se filtran los contactos. La probabilidad se rellena al elegir la etapa.
 - **Eliminar:** abre un diálogo "¿Eliminar «nombre»?" con los recuentos de lo que se eliminará en cascada, por ejemplo "También se eliminarán 3 contactos, 2 acuerdos y 14 actividades". El botón "Eliminar" va en Raspberry.
 - **Avisos breves** (toast) abajo a la derecha tras guardar o eliminar, por ejemplo "Acuerdo guardado".
@@ -331,7 +351,7 @@ Dos columnas.
 - **Colores de etapa:** Nuevo Sea Green, Cualificado Marigold, Propuesta Coral, Negociación Cerulean, Ganado Midnight y Perdido un gris neutro. Raspberry queda reservado para lo retrasado y lo vencido.
 - **Chips de estado del contacto:** Lead en Marigold, Cualificado en Cerulean y Cliente en Sea Green.
 - **Tono:** español de negocios sencillo (la regla de tono de la marca aplicada en español). Etiquetas cortas, sin jerga y sin signos de exclamación.
-- **Formatos:** fechas `dd/mm/aaaa`. Dinero en formato `es-ES` con la moneda delante para no confundirlo con euros: `US$ 12.500` en tablas y tarjetas, y `US$ 1,2 M` / `US$ 85 k` en las cifras grandes del dashboard, sin céntimos. Porcentajes `75 %`.
+- **Formatos:** fechas `dd/mm/aaaa`. Dinero en formato `es-ES` con la moneda delante para no confundirlo con euros: `US$ 12.500` en tablas y tarjetas, y `US$ 1,2 M` / `US$ 85 k` en las cifras grandes del dashboard, sin céntimos. Los precios de los productos llevan siempre céntimos: `US$ 49,50`. Porcentajes `75 %`.
   - Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato de su idioma (`dd/mm/aaaa` en un Chrome en español).
 - **Accesibilidad:** contraste AA para el texto, foco visible, y diálogos y arrastre usables con teclado.
 
@@ -347,6 +367,7 @@ Dos columnas.
   - Varios con cierre previsto en los próximos 3 meses y 4 retrasados.
   - Valores entre US$ 2.000 y US$ 120.000.
 - **Unas 90 actividades** de los tres tipos, con un historial de cambios de etapa coherente con la etapa actual de cada acuerdo, para que el embudo tenga sentido. Hay 5 seguimientos vencidos, 5 en los próximos 7 días y algunos ya hechos.
+- **12 productos** en `backend/sample_products.py`, con precios que encajan con los acuerdos; 2 están archivados. Una base que ya existía empieza sin productos.
 
 ## 9. Pruebas
 
@@ -363,6 +384,7 @@ Dos columnas.
   - Las migraciones dan el mismo esquema que usa el código.
   - Todas las rutas rechazan una petición sin token, y los tokens caducados, de otro proyecto o mal firmados.
   - Autoría y búsqueda global.
+  - Productos: nombre único, precios, archivar y restaurar.
 - **Frontend (Vitest):**
   - Formato de dinero y fechas.
   - Totales de columnas del pipeline.
@@ -379,6 +401,7 @@ Dos columnas.
   - Eliminar con el aviso de cascada.
   - Iniciar y cerrar sesión, y ver el autor de un registro con dos usuarios.
   - Buscar desde la barra superior.
+  - Añadir, editar, buscar, archivar y restaurar un producto.
   - Sin errores en la consola ni peticiones fuera de la máquina.
 - Las pruebas unitarias del backend y del frontend deben cubrir al menos el 80 % del código. Las del frontend renderizan las páginas con una API falsa (`frontend/src/test/fakeApi.ts`).
 - Cada prueba unitaria tarda menos de 1 segundo en este equipo; si no, falla. En CI no se aplica, porque su máquina es mucho más lenta.

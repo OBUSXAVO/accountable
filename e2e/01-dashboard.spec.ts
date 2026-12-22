@@ -30,6 +30,8 @@ test('every route survives a reload', async ({ page }) => {
     '/acuerdos/1',
     '/contactos/1',
     '/organizaciones/1',
+    '/productos',
+    '/productos/1',
   ]) {
     await page.goto(path)
     await page.reload()
