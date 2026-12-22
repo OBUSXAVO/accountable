@@ -70,7 +70,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
   - Corregida la construcción de la imagen de Docker, que fallaba desde el harness porque `npm ci` ejecutaba `lefthook install` sin git.
 
 - Cambio `products`, integrado en `main` local: lista de precios con céntimos, nombre único, archivar y restaurar, y productos en la búsqueda global. Es la base de presupuestos y facturas.
-- Cambio `company-settings`, en la rama `company-settings`, pendiente de integrar: página Ajustes con los datos de la empresa, el impuesto, los días para pagar y los prefijos de numeración. Es la otra base de presupuestos y facturas.
+- Cambio `company-settings`, integrado en `main` local: página Ajustes con los datos de la empresa, el impuesto, los días para pagar y los prefijos de numeración. Es la otra base de presupuestos y facturas.
 
 ## A tener en cuenta
 
