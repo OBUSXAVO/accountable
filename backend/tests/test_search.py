@@ -45,3 +45,12 @@ def test_at_most_five_of_each_with_the_closest_first(client, make):
     for name in ("Gran Sol", "Solaris", "Sol 1", "Sol 2", "Sol 3", "Sol 4"):
         make.org(name)
     assert names(client, "sol")["organizations"] == ["Sol 1", "Sol 2", "Sol 3", "Sol 4", "Solaris"]
+
+
+def test_finds_active_products_only(client, make):
+    product = make.product("Formación básica")
+    found = client.get("/api/search", params={"q": "formacion"}).json()["products"]
+    assert found == [{"id": product["id"], "name": "Formación básica"}]
+    client.post(f"/api/products/{product['id']}/archive")
+    assert names(client, "formacion") == {}
+    assert client.get("/api/search", params={"q": ""}).json()["products"] == []

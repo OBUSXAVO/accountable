@@ -1,11 +1,11 @@
-"""Search every organization, contact and deal by part of its name."""
+"""Search every organization, contact, deal and active product by part of its name."""
 
 import unicodedata
 from typing import Any
 
 from sqlalchemy import Connection, select
 
-from backend.db import contacts, deals, organizations
+from backend.db import contacts, deals, organizations, products
 from backend.services.common import full_name
 
 LIMIT = 5
@@ -29,7 +29,7 @@ def search(conn: Connection, text: str) -> dict[str, list[dict[str, Any]]]:
     # hundred records reading the names is fast.
     term = normalize(" ".join(text.split()))
     if not term:
-        return {"organizations": [], "contacts": [], "deals": []}
+        return {"organizations": [], "contacts": [], "deals": [], "products": []}
 
     org_rows = conn.execute(select(organizations.c.id, organizations.c.name)).mappings()
     contact_rows = conn.execute(
@@ -45,6 +45,7 @@ def search(conn: Connection, text: str) -> dict[str, list[dict[str, Any]]]:
             deals.join(organizations, deals.c.organization_id == organizations.c.id)
         )
     ).mappings()
+    product_rows = conn.execute(select(products.c.id, products.c.name).where(products.c.active)).mappings()
     people = [
         {"id": r.id, "name": full_name(r.first_name, r.last_name), "organization_name": r.organization_name}
         for r in contact_rows
@@ -53,4 +54,5 @@ def search(conn: Connection, text: str) -> dict[str, list[dict[str, Any]]]:
         "organizations": _best([dict(r) for r in org_rows], term),
         "contacts": _best(people, term),
         "deals": _best([dict(r) for r in deal_rows], term),
+        "products": _best([dict(r) for r in product_rows], term),
     }

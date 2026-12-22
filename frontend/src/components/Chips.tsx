@@ -2,8 +2,8 @@ import type { ContactStatus, Stage } from '../api/types'
 import { dm } from '../lib/format'
 import { CONTACT_STATUSES, stageInfo } from '../lib/stages'
 
-export function StageChip({ stage }: { stage: Stage }) {
-  const info = stageInfo(stage)
+/** A status, with its name and its colors. */
+export function Chip({ info }: { info: { name: string; color: string; ink: string } }) {
   return (
     <span className="chip" style={{ background: info.color, color: info.ink }}>
       {info.name}
@@ -11,13 +11,16 @@ export function StageChip({ stage }: { stage: Stage }) {
   )
 }
 
+export function StageChip({ stage }: { stage: Stage }) {
+  return <Chip info={stageInfo(stage)} />
+}
+
 export function StatusChip({ status }: { status: ContactStatus }) {
-  const info = CONTACT_STATUSES.find((s) => s.id === status)!
-  return (
-    <span className="chip" style={{ background: info.color, color: info.ink }}>
-      {info.name}
-    </span>
-  )
+  return <Chip info={CONTACT_STATUSES.find((s) => s.id === status)!} />
+}
+
+export function ActiveChip({ active }: { active: boolean }) {
+  return <span className={active ? 'chip chip-active' : 'chip chip-archived'}>{active ? 'Activo' : 'Archivado'}</span>
 }
 
 /** Shown only when the API marks the deal as late. */

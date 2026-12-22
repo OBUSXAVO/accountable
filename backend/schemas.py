@@ -2,13 +2,18 @@
 
 import re
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
 from backend.stages import INDUSTRIES
 
 PROBABILITY_MESSAGE = "La probabilidad debe ser un número entero entre 0 y 100"
+MAX_PRICE_CENTS = 1_000_000_000  # fits in a Postgres integer
+MAX_LINES = 100
+MAX_ID = 2_147_483_647  # the largest Postgres integer
+CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
+PREFIX_RE = re.compile(r"[A-Za-z0-9-]{1,10}")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 URL_RE = re.compile(r"^(https?://)?([\w-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.IGNORECASE)
 
@@ -32,6 +37,25 @@ def _blank_to_none(value: Any) -> Any:
     if isinstance(value, str):
         value = value.strip()
         return value or None
+    return value
+
+
+def _email(value: str | None) -> str | None:
+    if value is not None and not EMAIL_RE.match(value):
+        raise ValueError("Escribe un email válido, por ejemplo ana@empresa.com")
+    return value
+
+
+def _whole_number(value: Any, highest: int, message: str) -> int:
+    # The type is compared exactly because True is an int too.
+    if type(value) is not int or not 0 <= value <= highest:
+        raise ValueError(message)
+    return value
+
+
+def _price(value: int) -> int:
+    if not 0 <= value <= MAX_PRICE_CENTS:
+        raise ValueError("El precio debe estar entre US$ 0,00 y US$ 10.000.000,00")
     return value
 
 
@@ -82,9 +106,7 @@ class ContactIn(Body):
     @field_validator("email")
     @classmethod
     def valid_email(cls, value: str | None) -> str | None:
-        if value is not None and not EMAIL_RE.match(value):
-            raise ValueError("Escribe un email válido, por ejemplo ana@empresa.com")
-        return value
+        return _email(value)
 
 
 def _probability(value: Any) -> int | None:
@@ -123,6 +145,104 @@ class DealMove(Body):
     stage: Stage
     before_id: int | None = None
     after_id: int | None = None
+
+
+class ProductIn(Body):
+    name: str = Field(min_length=1, max_length=200)
+    description: str | None = None
+    unit_price_cents: int = Field(strict=True)
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("unit_price_cents")
+    @classmethod
+    def price_in_range(cls, value: int) -> int:
+        return _price(value)
+
+
+class LineIn(Body):
+    """A line of a quote or an invoice."""
+
+    product_id: int
+    description: str = Field(min_length=1, max_length=500)
+    quantity_hundredths: int = Field(strict=True)
+    unit_price_cents: int = Field(strict=True)
+
+    @field_validator("product_id")
+    @classmethod
+    def possible_product(cls, value: int) -> int:
+        if not 1 <= value <= MAX_ID:
+            raise ValueError("Elige un producto")
+        return value
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def one_line(cls, value: Any) -> Any:
+        """The form has a single line for it, and Postgres refuses the null character."""
+        return " ".join(CONTROL_RE.sub(" ", value).split()) if isinstance(value, str) else value
+
+    @field_validator("quantity_hundredths")
+    @classmethod
+    def quantity_in_range(cls, value: int) -> int:
+        if not 1 <= value <= 9_999_999:
+            raise ValueError("La cantidad debe estar entre 0,01 y 99.999,99")
+        return value
+
+    @field_validator("unit_price_cents")
+    @classmethod
+    def price_in_range(cls, value: int) -> int:
+        return _price(value)
+
+
+def _not_too_many(lines: list[LineIn]) -> list[LineIn]:
+    if len(lines) > MAX_LINES:
+        raise ValueError(f"Un documento tiene como máximo {MAX_LINES} líneas")
+    return lines
+
+
+Lines = Annotated[list[LineIn], AfterValidator(_not_too_many)]
+
+
+class SettingsIn(Body):
+    company_name: str = Field(min_length=1, max_length=200)
+    address: str | None = Field(default=None, max_length=500)
+    email: str | None = Field(default=None, max_length=200)
+    phone: str | None = Field(default=None, max_length=50)
+    tax_label: str | None = Field(default=None, max_length=50)
+    tax_rate_thousandths: int
+    payment_terms_days: int
+    quote_prefix: str
+    invoice_prefix: str
+
+    @field_validator("address", "email", "phone", "tax_label", mode="before")
+    @classmethod
+    def blank(cls, value: Any) -> Any:
+        return _blank_to_none(value)
+
+    @field_validator("email")
+    @classmethod
+    def valid_email(cls, value: str | None) -> str | None:
+        return _email(value)
+
+    @field_validator("tax_rate_thousandths", mode="before")
+    @classmethod
+    def valid_rate(cls, value: Any) -> int:
+        return _whole_number(value, 100_000, "La tasa debe estar entre 0 y 100 %, con hasta tres decimales")
+
+    @field_validator("payment_terms_days", mode="before")
+    @classmethod
+    def valid_days(cls, value: Any) -> int:
+        return _whole_number(value, 365, "Escribe un número entero de días, de 0 a 365")
+
+    @field_validator("quote_prefix", "invoice_prefix")
+    @classmethod
+    def valid_prefix(cls, value: str) -> str:
+        if not PREFIX_RE.fullmatch(value):
+            raise ValueError("Usa de 1 a 10 letras sin acentos, cifras o guiones")
+        return value
 
 
 class ActivityIn(Body):

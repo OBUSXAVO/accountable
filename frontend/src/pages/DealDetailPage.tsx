@@ -12,6 +12,7 @@ import { Panel } from '../components/Panel'
 import { Timeline } from '../components/Timeline'
 import { DealForm } from '../forms/DealForm'
 import { dmy, money, percent } from '../lib/format'
+import { DEAL_PANELS } from '../sections'
 import { NotFoundPage } from './NotFoundPage'
 
 export function DealDetailPage() {
@@ -75,6 +76,9 @@ export function DealDetailPage() {
               ]}
             />
           </Panel>
+          {DEAL_PANELS.map((DealPanel, index) => (
+            <DealPanel key={index} deal={deal} />
+          ))}
         </div>
         <div className="detail-side">
           <Panel title="Registrar actividad">

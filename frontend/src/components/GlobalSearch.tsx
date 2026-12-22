@@ -10,6 +10,7 @@ const GROUPS = [
   { kind: 'organizations', title: 'Organizaciones', path: '/organizaciones' },
   { kind: 'contacts', title: 'Contactos', path: '/contactos' },
   { kind: 'deals', title: 'Acuerdos', path: '/acuerdos' },
+  { kind: 'products', title: 'Productos', path: '/productos' },
 ] as const
 
 /** Finds any record from the top bar. The focus stays in the box while the arrows move the choice. */

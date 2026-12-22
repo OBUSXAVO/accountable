@@ -10,6 +10,13 @@ describe('applyServerError', () => {
     expect(setError).toHaveBeenCalledWith('name', { type: 'server', message: 'Obligatorio' })
   })
 
+  it('puts a nested field in its place when it knows the list', () => {
+    const setError = vi.fn()
+    const error = new ApiError(422, 'x', { 'lines.0.description': 'Obligatorio', 'other.0': 'Algo más' })
+    expect(applyServerError(error, setError, ['lines'])).toBe('Algo más')
+    expect(setError).toHaveBeenCalledExactlyOnceWith('lines.0.description', { type: 'server', message: 'Obligatorio' })
+  })
+
   it('returns the message of any other error', () => {
     expect(applyServerError(new ApiError(500, 'El servidor falló'), vi.fn(), [])).toBe('El servidor falló')
     expect(applyServerError('raro', vi.fn(), [])).toBe('No se pudo guardar')

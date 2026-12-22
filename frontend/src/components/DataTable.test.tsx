@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { MemoryRouter, Route, Routes } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
 import { DataTable, type TableColumn } from './DataTable'
 
 interface Row {
@@ -76,5 +76,34 @@ describe('DataTable', () => {
   it('shows the empty text without data', () => {
     renderTable([])
     expect(screen.getByText('Vacío')).toBeInTheDocument()
+  })
+
+  it('runs an action on its row without opening the record', async () => {
+    const send = vi.fn()
+    render(
+      <MemoryRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <DataTable
+                data={rows}
+                columns={columns}
+                label="Prueba"
+                searchLabel="Buscar"
+                emptyText="Vacío"
+                rowHref={(r) => `/ficha/${r.id}`}
+                rowActions={(r) => <button onClick={() => send(r.name)}>Enviar</button>}
+              />
+            }
+          />
+          <Route path="/ficha/:id" element={<p>Ficha</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('columnheader', { name: 'Acciones' })).toBeInTheDocument()
+    await userEvent.click(within(screen.getByRole('row', { name: /Santa Fe/ })).getByRole('button', { name: 'Enviar' }))
+    expect(send).toHaveBeenCalledExactlyOnceWith('Clínica Santa Fe')
+    expect(screen.queryByText('Ficha')).toBeNull()
   })
 })

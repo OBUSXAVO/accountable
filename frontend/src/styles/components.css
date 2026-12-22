@@ -45,15 +45,38 @@
   color: var(--muted);
 }
 
+button.tab {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.tab:hover,
 .tab:hover {
   text-decoration: none;
   background: var(--page);
   color: var(--ink);
 }
 
+button.tab.on,
 .tab.on {
   background: var(--midnight);
   color: #fff;
+}
+
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu .menu {
+  left: 0;
+  right: auto;
+  top: 44px;
+  min-width: 200px;
+}
+
+.nav-menu .menu .active {
+  font-weight: 600;
 }
 
 .page-head {
@@ -178,6 +201,16 @@
   padding: 2px 8px;
   white-space: nowrap;
   font-family: var(--font-sans);
+}
+
+.chip-active {
+  background: var(--sea);
+  color: var(--midnight);
+}
+
+.chip-archived {
+  background: var(--field-hover);
+  color: var(--midnight);
 }
 
 .chip-late {
@@ -441,6 +474,66 @@
   margin-top: 20px;
 }
 
+/* Lines and preview of a document */
+.lines-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.line {
+  width: 100%;
+  padding: 10px 14px 14px;
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--sea-mist);
+}
+
+.line-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.line-head .sub {
+  margin-right: auto;
+}
+
+.line-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.line-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.line-amount b {
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.document-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.document-preview img {
+  width: 100%;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(7, 59, 76, 0.14);
+}
+
 /* Toasts */
 .toasts {
   position: fixed;
@@ -585,9 +678,13 @@
 }
 
 /* Room for the search and the account in the narrowest windows */
-@media (max-width: 1200px) {
+@media (max-width: 1279px) {
   .topbar {
     gap: 14px;
+  }
+
+  .logo-name {
+    display: none;
   }
 
   .tabs {

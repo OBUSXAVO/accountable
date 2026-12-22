@@ -1,6 +1,7 @@
 from sqlalchemy import func, select
 
-from backend.db import activities, contacts, deals, get_engine, organizations
+from backend.db import activities, contacts, deals, get_engine, metadata, organizations
+from backend.services.documents import DOCUMENTS
 
 
 def counts():
@@ -71,3 +72,12 @@ def test_deleting_a_deal_removes_its_activities(client, make):
     before = counts()
     client.delete(f"/api/deals/{d1['id']}")
     assert before["activities"] - counts()["activities"] == 2
+
+
+def test_whatever_does_not_cascade_is_a_document():
+    """Otherwise the database would refuse the delete and nobody would be told why."""
+    parents = {organizations, contacts, deals}
+    keys = [key for table in metadata.tables.values() for key in table.foreign_keys if key.column.table in parents]
+    assert keys
+    blocking = {key.parent.table.name for key in keys if key.ondelete != "CASCADE"}
+    assert blocking == {document.table.name for document in DOCUMENTS}

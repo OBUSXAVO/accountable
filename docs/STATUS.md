@@ -32,8 +32,8 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - `npm run seed` vuelve a los datos de ejemplo, con confirmación.
 - `npm run check` ejecuta todas las comprobaciones y falla si alguna falla: Prettier, ESLint, ruff, complejidad, tipos (tsc y ty), secretos (gitleaks, que hay que tener instalado) y `npm test`. `npm run check:quick` hace lo mismo sin las pruebas end-to-end, y `npm run format` corrige el formato.
 - `npm test` ejecuta todas las pruebas y falla si alguna falla o si la cobertura unitaria baja del 80 %. Corre todo aunque algo falle y muestra un resumen al final. No necesita nada en marcha y nunca toca Supabase.
-  - `npm run test:unit`: pytest (141 pruebas, cobertura del 97 %) y Vitest (114 pruebas, cobertura del 89 %).
-  - `npm run test:e2e`: construye el frontend y ejecuta 17 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
+  - `npm run test:unit`: pytest (262 pruebas, cobertura del 97 %) y Vitest (213 pruebas, cobertura del 91 %).
+  - `npm run test:e2e`: construye el frontend y ejecuta 21 pruebas de Playwright con Google Chrome. Usan un servidor propio en el puerto 8100, una base temporal y la fecha fija 18/12/2026.
 
 ## Hecho
 
@@ -69,8 +69,28 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
   - La revisión corrigió cuatro fallos: el guardado se confirma antes de responder, dos primeros guardados a la vez no chocan, Enter en el buscador no abre un resultado anterior y el aviso de sesión caducada sale siempre.
   - Corregida la construcción de la imagen de Docker, que fallaba desde el harness porque `npm ci` ejecutaba `lefthook install` sin git.
 
+- Cambio `products`, integrado en `main` local: lista de precios con céntimos, nombre único, archivar y restaurar, y productos en la búsqueda global. Es la base de presupuestos y facturas.
+- Cambio `company-settings`, integrado en `main` local: página Ajustes con los datos de la empresa, el impuesto, los días para pagar y los prefijos de numeración. Es la otra base de presupuestos y facturas.
+
+- Cambio `prepare`, integrado en `main` local: lo que presupuestos, facturas y facturas de proveedor cambiarían en los mismos archivos, sin que la aplicación cambie.
+- Cambio `documents`, en la rama `documents`, pendiente de integrar: la base común de presupuestos y facturas. Con él en `main`, los tres pueden construirse a la vez.
+
+## Añadir un tipo de documento
+
+- **Backend:** su tabla lleva `deal_id`, `organization_id` o ambos, con clave foránea sin `ON DELETE`, y su propio servicio la añade a `DOCUMENTS`, de `backend/services/documents.py` (no al revés, porque sería una importación circular). Con eso ya impide eliminar. Su router se añade en `backend/main.py`.
+- **Frontend:** su página, sus paneles y su bloque del dashboard se añaden a las listas de `frontend/src/sections.tsx`, y sus rutas, a `App.tsx`. `Chip`, `StatusFilter` y `rowActions` de `DataTable` sirven para su lista.
+- **Solo presupuestos y facturas:**
+  - Líneas: una tabla con `lines.columns(tabla)`, y `lines.replace`, `lines.read` y `lines.totals`, de `backend/services/lines.py`. Para la vista previa de algo sin guardar, `lines.price`, con `lines.product_ids` si el documento ya existe. Para copiar un documento, `lines.copy`. El cuerpo de la petición usa el tipo `Lines`.
+  - Número: `numbers.take(conn, "quote")` o `"invoice"`, en la misma transacción que guarda el documento.
+  - PDF y vista previa: un `View` de `backend/services/render.py`, y sus funciones `preview` y `pdf_response` en las rutas de cada área.
+  - Formulario: `linesSchema` y `toLineInputs` de `forms/lines.ts`, y dentro de un `FormProvider`, `LinesEditor` y `DocumentPreview`, con `usePreview`. El PDF se baja con `download`, de `api/client.ts`.
+  - Datos de ejemplo: `lines_for`, de `backend/sample_lines.py`.
+- **Orden de integración:** presupuestos, facturas y facturas de proveedor. Antes de integrar, la migración se pone detrás de la última de `main`: dos migraciones que parten de la misma impiden arrancar.
+
 ## A tener en cuenta
 
+- Después de desplegar, abre Ajustes y rellena los datos reales de la empresa y la tasa del impuesto: una base que ya existía empieza sin nombre de empresa y con la tasa en 0.
+- Una base que ya existía empieza sin productos: los de ejemplo solo llegan a una base nueva o con un reset.
 - `npm run check` no prueba Postgres ni la construcción de la imagen de Docker. Un cambio en el esquema, las dependencias o el `Dockerfile` hay que probarlo también con `docker build`.
 - Los campos de fecha de los formularios usan el selector del navegador, que muestra el formato del idioma del navegador. En un Chrome en español sale `dd/mm/aaaa`, y en uno en inglés, `mm/dd/yyyy`. El resto de fechas de la aplicación siempre van en `dd/mm/aaaa`.
 - Además de las rutas de la especificación, la API tiene `GET /api/today`, que da la fecha del servidor, para que el frontend no use el reloj del navegador.

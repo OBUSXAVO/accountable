@@ -2,13 +2,14 @@
 
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, select, update
+from sqlalchemy import Connection, func, select, update
 
 from backend.db import contacts, deals, insert_id, organizations
 from backend.schemas import OrganizationIn
 from backend.services import activities as activity_service
 from backend.services import contacts as contact_service
 from backend.services import deals as deal_service
+from backend.services import documents
 from backend.services.common import get_row, stamps
 from backend.services.users import add_names
 from backend.stages import OPEN_STAGES
@@ -64,17 +65,18 @@ def _doomed_ids(conn: Connection, org_id: int) -> tuple[list[int], list[int]]:
     return contact_ids, deal_ids
 
 
-def delete_impact(conn: Connection, org_id: int) -> dict[str, int]:
+def delete_impact(conn: Connection, org_id: int) -> dict[str, int | str]:
     get_row(conn, organizations, org_id, NOT_FOUND)
     contact_ids, deal_ids = _doomed_ids(conn, org_id)
-    return {
+    impact = {
         "contacts": len(contact_ids),
         "deals": len(deal_ids),
         "activities": activity_service.count_linked(conn, contact_ids, deal_ids),
     }
+    return documents.with_blocked(impact, documents.blocked(conn, deal_ids, org_id))
 
 
 def delete_one(conn: Connection, org_id: int) -> None:
     get_row(conn, organizations, org_id, NOT_FOUND)
-    # Contacts, deals and activities go through ON DELETE CASCADE.
-    conn.execute(delete(organizations).where(organizations.c.id == org_id))
+    _, deal_ids = _doomed_ids(conn, org_id)
+    documents.delete_row(conn, organizations, org_id, documents.blocked(conn, deal_ids, org_id))

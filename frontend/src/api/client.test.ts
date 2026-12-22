@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { api, ApiError } from './client'
+import { api, ApiError, connectSession, download } from './client'
 
 function answer(status: number, body?: unknown) {
   const text = body === undefined ? null : typeof body === 'string' ? body : JSON.stringify(body)
@@ -71,5 +71,40 @@ describe('api', () => {
     const error = await failure(api('/organizations'))
     expect(error.status).toBe(0)
     expect(error.message).toBe('No hay conexión con el servidor')
+  })
+})
+
+describe('download', () => {
+  it('saves the file under its name, asking with the session', async () => {
+    connectSession({ token: async () => 'a.b.c', rejected: () => {} })
+    answer(200, '%PDF')
+    const saved: string[] = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push(`${this.download} ${this.href}`)
+    })
+    vi.stubGlobal('URL', { createObjectURL: () => 'blob:pdf', revokeObjectURL: vi.fn() })
+    await download('/quotes/1/pdf', 'QT-0001.pdf')
+    expect(saved).toEqual(['QT-0001.pdf blob:pdf'])
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/quotes/1/pdf',
+      expect.objectContaining({ headers: { Authorization: 'Bearer a.b.c' } }),
+    )
+    connectSession(null)
+  })
+
+  it('says so when the connection drops halfway', async () => {
+    const response = new Response('%PDF')
+    vi.spyOn(response, 'blob').mockRejectedValue(new TypeError('network error'))
+    vi.stubGlobal('fetch', async () => response)
+    expect((await failure(download('/quotes/1/pdf', 'x.pdf'))).message).toBe('No hay conexión con el servidor')
+  })
+
+  it('fails like any other call', async () => {
+    const rejected = vi.fn()
+    connectSession({ token: async () => 'a.b.c', rejected })
+    answer(401, { detail: 'Tu sesión no es válida' })
+    expect((await failure(download('/quotes/1/pdf', 'x.pdf'))).message).toBe('Tu sesión no es válida')
+    expect(rejected).toHaveBeenCalledOnce()
+    connectSession(null)
   })
 })

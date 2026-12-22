@@ -11,6 +11,7 @@ import { Panel } from '../components/Panel'
 import { DoneBox } from '../components/Timeline'
 import { dm, money, relativeDay } from '../lib/format'
 import { summarySentence } from '../lib/summary'
+import { MONEY_BLOCKS } from '../sections'
 
 function ActivityLink({ activity }: { activity: Activity }) {
   if (activity.deal_id) return <Link to={`/acuerdos/${activity.deal_id}`}>{activity.deal_name}</Link>
@@ -139,6 +140,15 @@ export function DashboardPage() {
           )}
         </Panel>
       </div>
+
+      {MONEY_BLOCKS.length > 0 && (
+        <section className="money" aria-labelledby="money-title">
+          <h2 id="money-title">Dinero</h2>
+          {MONEY_BLOCKS.map((MoneyBlock, index) => (
+            <MoneyBlock key={index} />
+          ))}
+        </section>
+      )}
     </div>
   )
 }

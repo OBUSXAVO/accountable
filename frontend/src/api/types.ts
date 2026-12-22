@@ -135,6 +135,8 @@ export interface DeleteImpact {
   contacts: number
   deals: number
   activities: number
+  /** Why it cannot be deleted. Only there when it cannot. */
+  blocked?: string
 }
 
 export interface SearchResult {
@@ -143,9 +145,12 @@ export interface SearchResult {
   organization_name?: string | null
 }
 
-export type SearchResults = Record<RecordKind, SearchResult[]>
+export type SearchResults = Record<SearchKind, SearchResult[]>
 
+/** The records that can be deleted. */
 export type RecordKind = 'organizations' | 'contacts' | 'deals'
+
+export type SearchKind = RecordKind | 'products'
 
 export interface OrganizationInput {
   name: string

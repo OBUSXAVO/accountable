@@ -1,7 +1,7 @@
 """Errors returned to the frontend, with messages in Spanish.
 
 Every 422 has the shape {"detail": [{"field": "...", "message": "..."}]}.
-A 404 has {"detail": "..."}.
+A 404 or a 409 has {"detail": "..."}.
 """
 
 from fastapi import FastAPI, HTTPException, Request
@@ -20,6 +20,13 @@ class FieldError(Exception):
 class NotFound(HTTPException):
     def __init__(self, message: str):
         super().__init__(status_code=404, detail=message)
+
+
+class Blocked(HTTPException):
+    """The record cannot be deleted, because of what depends on it."""
+
+    def __init__(self, message: str):
+        super().__init__(status_code=409, detail=message)
 
 
 def _message(error: dict) -> str:
