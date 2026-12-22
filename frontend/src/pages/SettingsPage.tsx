@@ -35,7 +35,8 @@ const schema = z
   .refine(
     ({ quote_prefix, invoice_prefix }) => {
       const [quote, invoice] = [quote_prefix.toLowerCase(), invoice_prefix.toLowerCase()]
-      return !quote.startsWith(invoice) && !invoice.startsWith(quote)
+      // An empty one has its own message.
+      return !quote || !invoice || (!quote.startsWith(invoice) && !invoice.startsWith(quote))
     },
     {
       path: ['invoice_prefix'],
@@ -71,7 +72,10 @@ function toInput(values: Values): SettingsInput {
   }
 }
 
-/** Filled when it opens and after saving, so data fetched again never replaces what is being typed. */
+/**
+ * Filled when it opens and after saving, so data fetched again never replaces what is being typed.
+ * Its fields are disabled while it saves, because the answer fills them again.
+ */
 function SettingsForm({ settings }: { settings: CompanySettings }) {
   const save = useSaveSettings()
   const toast = useToast()
@@ -98,7 +102,7 @@ function SettingsForm({ settings }: { settings: CompanySettings }) {
 
   return (
     <form className="settings-form" onSubmit={submit} noValidate>
-      <fieldset>
+      <fieldset disabled={save.isPending}>
         <legend>Empresa</legend>
         <div className="form-grid">
           <Field label="Nombre de la empresa" error={errors.company_name?.message} wide>
@@ -115,7 +119,7 @@ function SettingsForm({ settings }: { settings: CompanySettings }) {
           </Field>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled={save.isPending}>
         <legend>Impuesto y pago</legend>
         <div className="form-grid">
           <Field label="Nombre del impuesto" error={errors.tax_label?.message}>
@@ -129,7 +133,7 @@ function SettingsForm({ settings }: { settings: CompanySettings }) {
           </Field>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled={save.isPending}>
         <legend>Numeración</legend>
         <div className="form-grid">
           <Field label="Prefijo de presupuestos" error={errors.quote_prefix?.message}>

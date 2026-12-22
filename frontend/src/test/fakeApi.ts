@@ -108,6 +108,7 @@ function write(method: string, path: string, body: unknown): { status: number; b
 export function installFakeApi() {
   const calls: Call[] = []
   const failures: Failure[] = []
+  const holds: { method: string; path: string; until: Promise<void> }[] = []
   const settings = { ...data.companySettings }
 
   /** The one record that keeps what is saved: its page reads it again after saving. */
@@ -127,6 +128,7 @@ export function installFakeApi() {
     const path = url.replace(/^\/api/, '')
     const body = init.body ? JSON.parse(String(init.body)) : undefined
     calls.push({ method, path, body })
+    await holds.find((h) => h.method === method && h.path === path)?.until
 
     const index = failures.findIndex((f) => f.method === method && path.startsWith(f.path))
     if (index >= 0) {
@@ -148,6 +150,13 @@ export function installFakeApi() {
     settings,
     /** The writes made so far, as "METHOD /path". */
     writes: () => calls.filter((c) => c.method !== 'GET').map((c) => `${c.method} ${c.path}`),
+    /** A slow network: these calls wait until the function it returns is called. */
+    hold(method: string, path: string) {
+      let release = () => {}
+      const until = new Promise<void>((resolve) => (release = resolve))
+      holds.push({ method, path, until })
+      return release
+    },
     /** The next call with this method to a path that starts with `path` answers with an error. */
     fail(method: string, path: string, status: number, detail: unknown) {
       failures.push({ method, path, status, detail })

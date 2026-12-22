@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { api } from './client'
 import { useRefreshAll } from './queries'
 
@@ -22,20 +22,15 @@ export interface CompanySettings extends Omit<SettingsInput, 'company_name'> {
   updated_by_name: string | null
 }
 
-const KEY = ['settings']
-
 /** Not kept after leaving the page: its form is filled once, so it must start from the latest settings. */
 export const useSettings = () =>
-  useQuery({ queryKey: KEY, queryFn: () => api<CompanySettings>('/settings'), gcTime: 0 })
+  useQuery({ queryKey: ['settings'], queryFn: () => api<CompanySettings>('/settings'), gcTime: 0 })
 
+/** It does not write the answer to the cache: after leaving the page, that would keep it there. */
 export function useSaveSettings() {
-  const client = useQueryClient()
   const refresh = useRefreshAll()
   return useMutation({
     mutationFn: (data: SettingsInput) => api<CompanySettings>('/settings', { method: 'PUT', body: data }),
-    onSuccess: (saved) => {
-      client.setQueryData(KEY, saved)
-      return refresh()
-    },
+    onSuccess: refresh,
   })
 }

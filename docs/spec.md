@@ -343,7 +343,7 @@ Dos columnas.
 - La tasa se escribe con coma o con punto, `8,875` u `8.875`.
 - "Último cambio" muestra quién guardó los ajustes y cuándo, si alguien lo ha hecho.
 - Sin nombre de empresa, un aviso con fondo amarillo claro lo pide.
-- Al abrirse siempre lee los ajustes más recientes. Después, una recarga de datos en segundo plano no borra lo que se está escribiendo.
+- Al abrirse siempre lee los ajustes más recientes. Después, una recarga de datos en segundo plano no borra lo que se está escribiendo. Mientras guarda, los campos quedan desactivados.
 
 ### Formularios y confirmaciones
 

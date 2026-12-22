@@ -130,6 +130,39 @@ describe('SettingsPage', () => {
     expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull()
   })
 
+  it('does not let anyone type what a slow save would then replace', async () => {
+    await open()
+    const release = api.hold('PUT', '/settings')
+    await save()
+    await waitFor(() => expect(api.writes()).toEqual(['PUT /settings']))
+    expect(screen.getByLabelText('Teléfono')).toBeDisabled()
+    release()
+    expect(await screen.findByText('Ajustes guardados')).toBeInTheDocument()
+    expect(screen.getByLabelText('Teléfono')).toBeEnabled()
+  })
+
+  it('opens with the latest settings after leaving during a slow save', async () => {
+    await open()
+    const release = api.hold('PUT', '/settings')
+    await save()
+    await waitFor(() => expect(api.writes()).toEqual(['PUT /settings']))
+    await userEvent.click(screen.getByRole('link', { name: 'Productos' }))
+    release()
+    expect(await screen.findByText('Ajustes guardados')).toBeInTheDocument()
+    api.settings.address = 'La cambió otra persona'
+    await userEvent.click(screen.getByRole('button', { name: /^Tu cuenta/ }))
+    await userEvent.click(screen.getByRole('link', { name: 'Ajustes' }))
+    expect(await screen.findByLabelText('Dirección')).toHaveValue('La cambió otra persona')
+  })
+
+  it('does not call an empty prefix a clash', async () => {
+    await open()
+    await userEvent.clear(screen.getByLabelText('Prefijo de presupuestos'))
+    await save()
+    expect(await screen.findByText('Usa de 1 a 10 letras sin acentos, cifras o guiones')).toBeInTheDocument()
+    expect(screen.queryByText(/^Choca/)).toBeNull()
+  })
+
   it('says when the settings cannot be loaded', async () => {
     api.fail('GET', '/settings', 500, null)
     renderApp('/ajustes')
