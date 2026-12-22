@@ -72,7 +72,7 @@ Crea un Blueprint con este repositorio: Render lee `render.yaml` y pide `DATABAS
 - Cambio `products`, integrado en `main` local: lista de precios con céntimos, nombre único, archivar y restaurar, y productos en la búsqueda global. Es la base de presupuestos y facturas.
 - Cambio `company-settings`, integrado en `main` local: página Ajustes con los datos de la empresa, el impuesto, los días para pagar y los prefijos de numeración. Es la otra base de presupuestos y facturas.
 
-- Cambio `prepare`, en la rama `prepare`, pendiente de integrar: lo que presupuestos, facturas y facturas de proveedor cambiarían en los mismos archivos, sin que la aplicación cambie. El siguiente cambio es la base común de presupuestos y facturas: líneas, impuesto y totales, numeración, PDF y vista previa.
+- Cambio `prepare`, integrado en `main` local: lo que presupuestos, facturas y facturas de proveedor cambiarían en los mismos archivos, sin que la aplicación cambie. El siguiente cambio es la base común de presupuestos y facturas: líneas, impuesto y totales, numeración, PDF y vista previa.
 
 ## Añadir un tipo de documento
 
