@@ -33,6 +33,17 @@ export function ConfirmDelete({
   onConfirm: () => void
   onClose: () => void
 }) {
+  if (impact?.blocked)
+    return (
+      <Modal title={`¿Eliminar «${name}»?`} onClose={onClose} width={460}>
+        <p className="confirm-text">{impact.blocked}</p>
+        <div className="form-actions">
+          <Button variant="secondary" onClick={onClose}>
+            Cerrar
+          </Button>
+        </div>
+      </Modal>
+    )
   return (
     <Modal title={`¿Eliminar «${name}»?`} onClose={onClose} width={460}>
       <p className="confirm-text">

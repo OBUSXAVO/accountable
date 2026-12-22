@@ -3,13 +3,14 @@
 from datetime import timedelta
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, func, insert, select, update
 
 from backend import config
 from backend.db import activities, contacts, deals, insert_id, organizations
 from backend.errors import FieldError, NotFound
 from backend.schemas import DealIn, DealMove
 from backend.services import activities as activity_service
+from backend.services import documents
 from backend.services.common import full_name, get_row, stamps
 from backend.services.users import add_names
 from backend.stages import CLOSED_STAGES, OPEN_STAGES, PROBABILITY, STAGES, is_open, stage_change_text
@@ -208,11 +209,12 @@ def move(conn: Connection, deal_id: int, data: DealMove, author: str) -> dict[st
     return get_plain(conn, deal_id)
 
 
-def delete_impact(conn: Connection, deal_id: int) -> dict[str, int]:
+def delete_impact(conn: Connection, deal_id: int) -> dict[str, int | str]:
     get_row(conn, deals, deal_id, NOT_FOUND)
-    return {"contacts": 0, "deals": 0, "activities": activity_service.count_linked(conn, [], [deal_id])}
+    impact = {"contacts": 0, "deals": 0, "activities": activity_service.count_linked(conn, [], [deal_id])}
+    return documents.with_blocked(impact, documents.blocked(conn, [deal_id]))
 
 
 def delete_one(conn: Connection, deal_id: int) -> None:
     get_row(conn, deals, deal_id, NOT_FOUND)
-    conn.execute(delete(deals).where(deals.c.id == deal_id))
+    documents.delete_row(conn, deals, deal_id, documents.blocked(conn, [deal_id]))

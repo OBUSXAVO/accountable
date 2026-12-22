@@ -90,6 +90,21 @@ describe('OrganizationsPage', () => {
     expect(api.writes()).toEqual([])
   })
 
+  it('explains why a record with documents cannot be deleted', async () => {
+    const blocked = 'No se puede eliminar: tiene 2 presupuestos y 1 factura.'
+    api.block('/organizations/2', blocked)
+    renderApp('/organizaciones')
+    await userEvent.click(
+      within(await screen.findByRole('row', { name: /Globex/ })).getByRole('button', { name: 'Eliminar' }),
+    )
+    const dialog = screen.getByRole('dialog', { name: '¿Eliminar «Globex»?' })
+    expect(await within(dialog).findByText(blocked)).toBeInTheDocument()
+    expect(within(dialog).queryByRole('button', { name: 'Eliminar' })).toBeNull()
+    await userEvent.click(within(dialog).getByText('Cerrar'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(api.writes()).toEqual([])
+  })
+
   it('says so when a delete fails', async () => {
     api.fail('DELETE', '/organizations/2', 500, 'El servidor no responde')
     renderApp('/organizaciones')

@@ -2,13 +2,14 @@
 
 from typing import Any
 
-from sqlalchemy import Connection, delete, func, select, update
+from sqlalchemy import Connection, func, select, update
 
 from backend.db import contacts, deals, insert_id, organizations
 from backend.errors import FieldError
 from backend.schemas import ContactIn
 from backend.services import activities as activity_service
 from backend.services import deals as deal_service
+from backend.services import documents
 from backend.services.common import exists, full_name, get_row, stamps
 from backend.services.users import add_names
 
@@ -80,16 +81,21 @@ def update_one(conn: Connection, contact_id: int, data: ContactIn, author: str) 
     return get(conn, contact_id)
 
 
-def delete_impact(conn: Connection, contact_id: int) -> dict[str, int]:
+def _deal_ids(conn: Connection, contact_id: int) -> list[int]:
+    return list(conn.execute(select(deals.c.id).where(deals.c.contact_id == contact_id)).scalars())
+
+
+def delete_impact(conn: Connection, contact_id: int) -> dict[str, int | str]:
     get_row(conn, contacts, contact_id, NOT_FOUND)
-    deal_ids = list(conn.execute(select(deals.c.id).where(deals.c.contact_id == contact_id)).scalars())
-    return {
+    deal_ids = _deal_ids(conn, contact_id)
+    impact = {
         "contacts": 0,
         "deals": len(deal_ids),
         "activities": activity_service.count_linked(conn, [contact_id], deal_ids),
     }
+    return documents.with_blocked(impact, documents.blocked(conn, deal_ids))
 
 
 def delete_one(conn: Connection, contact_id: int) -> None:
     get_row(conn, contacts, contact_id, NOT_FOUND)
-    conn.execute(delete(contacts).where(contacts.c.id == contact_id))
+    documents.delete_row(conn, contacts, contact_id, documents.blocked(conn, _deal_ids(conn, contact_id)))

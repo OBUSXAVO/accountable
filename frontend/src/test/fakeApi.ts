@@ -109,6 +109,8 @@ export function installFakeApi() {
   const calls: Call[] = []
   const failures: Failure[] = []
   const holds: { method: string; path: string; until: Promise<void> }[] = []
+  /** Why a record cannot be deleted, by the path that asks for it. */
+  const blocked: Record<string, string> = {}
   const settings = { ...data.companySettings }
 
   /** The one record that keeps what is saved: its page reads it again after saving. */
@@ -119,6 +121,7 @@ export function installFakeApi() {
 
   const answerTo = (method: string, path: string, body: unknown) => {
     if (path === '/settings') return answerSettings(body)
+    if (path in blocked) return { status: 200, body: { contacts: 0, deals: 0, activities: 0, blocked: blocked[path] } }
     return method === 'GET' ? read(path) : write(method, path, body)
   }
 
@@ -150,6 +153,10 @@ export function installFakeApi() {
     settings,
     /** The writes made so far, as "METHOD /path". */
     writes: () => calls.filter((c) => c.method !== 'GET').map((c) => `${c.method} ${c.path}`),
+    /** The record at this path has documents that keep it from being deleted. */
+    block(path: string, reason: string) {
+      blocked[`${path}/delete-impact`] = reason
+    },
     /** A slow network: these calls wait until the function it returns is called. */
     hold(method: string, path: string) {
       let release = () => {}

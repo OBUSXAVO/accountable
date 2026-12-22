@@ -135,6 +135,8 @@ export interface DeleteImpact {
   contacts: number
   deals: number
   activities: number
+  /** Why it cannot be deleted. Only there when it cannot. */
+  blocked?: string
 }
 
 export interface SearchResult {
