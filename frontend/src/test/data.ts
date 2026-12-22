@@ -2,6 +2,7 @@
 // when the API types change, tsc points at the data that no longer matches.
 import type {
   Activity,
+  Authored,
   Contact,
   ContactDetail,
   Dashboard,
@@ -11,9 +12,19 @@ import type {
   OrganizationDetail,
   Pipeline,
   Stage,
+  User,
 } from '../api/types'
 
 export const TODAY = '2026-12-18'
+
+export const me: User = { id: 'u1', email: 'luis@acme.com', name: 'Luis Vega' }
+
+export const authored: Authored = {
+  created_at: '2026-11-02T10:00:00',
+  created_by_name: 'Luis Vega',
+  updated_at: '2026-12-01T10:00:00',
+  updated_by_name: 'Marta Gil',
+}
 
 export const organizations: Organization[] = [
   {
@@ -139,6 +150,7 @@ function activity(id: number, extra: Partial<Activity>): Activity {
     from_stage: null,
     to_stage: null,
     follow_up_status: null,
+    created_by_name: null,
     ...extra,
   }
 }
@@ -172,18 +184,20 @@ export const activities: Activity[] = [
 
 export const organizationDetail: OrganizationDetail = {
   ...organizations[0],
+  ...authored,
   contacts: contacts.filter((c) => c.organization_id === 1),
   deals: deals.filter((d) => d.organization_id === 1),
 }
 
 export const contactDetail: ContactDetail = {
   ...contacts[0],
+  ...authored,
   organization: { id: 1, name: 'Acme' },
   deals: deals.filter((d) => d.contact_id === 1),
   timeline: activities,
 }
 
-export const dealDetail: DealDetail = { ...deals[1], timeline: activities.filter((a) => a.deal_id === 2) }
+export const dealDetail: DealDetail = { ...deals[1], ...authored, timeline: activities.filter((a) => a.deal_id === 2) }
 
 const STAGE_ORDER: Stage[] = ['new', 'qualified', 'proposal', 'negotiation', 'won', 'lost']
 

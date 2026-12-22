@@ -1,4 +1,4 @@
-import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react'
+import { useOptimistic, useState, useTransition } from 'react'
 import { Link } from 'react-router'
 import { useDeleteActivity, useUpdateActivity } from '../api/queries'
 import type { Activity } from '../api/types'
@@ -8,7 +8,9 @@ import { ActivityForm } from './ActivityForm'
 import { Button, IconButton } from './Button'
 import { Icon } from './Icon'
 import { Modal } from './Modal'
+import { SAMPLE_DATA } from './Detail'
 import { useToast } from './Toast'
+import { usePopover } from './usePopover'
 
 export function FollowUpBadge({ activity }: { activity: Activity }) {
   if (!activity.follow_up_date) return null
@@ -49,16 +51,7 @@ export function DoneBox({ activity, label = 'Hecho' }: { activity: Activity; lab
 }
 
 function EntryMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const close = (event: MouseEvent) => {
-      if (!ref.current?.contains(event.target as Node)) setOpen(false)
-    }
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [open])
+  const { open, setOpen, ref } = usePopover()
   return (
     <div className="entry-menu" ref={ref}>
       <IconButton icon="more" label="Opciones de la actividad" aria-expanded={open} onClick={() => setOpen(!open)} />
@@ -100,6 +93,7 @@ export function Timeline({ activities, showDeal = false }: { activities: Activit
                 <div className="entry-meta">
                   <span className="entry-type">{activityTypeName(activity.type)}</span>
                   <span className="num">{dmy(activity.occurred_at)}</span>
+                  <span>Añadido por {activity.created_by_name ?? SAMPLE_DATA}</span>
                   {showDeal && activity.deal_id && (
                     <Link to={`/acuerdos/${activity.deal_id}`} className="entry-link">
                       {activity.deal_name}

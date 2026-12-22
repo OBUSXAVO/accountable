@@ -16,6 +16,27 @@ interface Failure {
   detail: unknown
 }
 
+const AUTH_URL = 'http://auth.test'
+export const PASSWORD = 'la contraseña de prueba'
+
+/** Supabase Auth: one password works, and signing out always does. */
+function authAnswer(url: string, init: RequestInit): Response {
+  if (!url.includes('/token')) return new Response(null, { status: 204 })
+  const { password } = JSON.parse(String(init.body))
+  if (password !== PASSWORD)
+    return Response.json(
+      { code: 'invalid_credentials', message: 'no' },
+      { status: 400, headers: { 'X-Supabase-Api-Version': '2024-01-01' } },
+    )
+  return Response.json({
+    access_token: 'a.test.token',
+    refresh_token: 'refresh',
+    token_type: 'bearer',
+    expires_in: 3600,
+    user: { id: data.me.id, email: data.me.email },
+  })
+}
+
 const NOT_FOUND = { status: 404, body: { detail: 'No se encontró el registro' } }
 
 function byId<T extends { id: number }>(items: T[], id: number) {
@@ -30,8 +51,15 @@ function read(path: string): { status: number; body: unknown } {
     '/pipeline': data.pipeline,
     '/dashboard': data.dashboard,
     '/today': { today: data.TODAY },
+    '/me': data.me,
+    '/config': { supabase_url: AUTH_URL, supabase_publishable_key: 'sb_publishable_test' },
   }
   if (path in simple) return { status: 200, body: simple[path] }
+  if (path.startsWith('/search')) {
+    const nothing = path.endsWith('=zzz')
+    const results = { organizations: [data.organizations[0]], contacts: [data.contacts[0]], deals: [data.deals[1]] }
+    return { status: 200, body: nothing ? { organizations: [], contacts: [], deals: [] } : results }
+  }
   if (path.endsWith('/delete-impact')) return { status: 200, body: { contacts: 1, deals: 2, activities: 3 } }
 
   const [, kind, raw] = path.split('/')
@@ -39,17 +67,19 @@ function read(path: string): { status: number; body: unknown } {
   if (kind === 'organizations') {
     if (id === 1) return { status: 200, body: data.organizationDetail }
     const org = byId(data.organizations, id)
-    return org ? { status: 200, body: { ...org, contacts: [], deals: [] } } : NOT_FOUND
+    return org ? { status: 200, body: { ...org, ...data.authored, contacts: [], deals: [] } } : NOT_FOUND
   }
   if (kind === 'contacts') {
     if (id === 1) return { status: 200, body: data.contactDetail }
     const contact = byId(data.contacts, id)
-    return contact ? { status: 200, body: { ...contact, organization: null, deals: [], timeline: [] } } : NOT_FOUND
+    return contact
+      ? { status: 200, body: { ...contact, ...data.authored, organization: null, deals: [], timeline: [] } }
+      : NOT_FOUND
   }
   if (kind === 'deals') {
     if (id === 2) return { status: 200, body: data.dealDetail }
     const deal = byId(data.deals, id)
-    return deal ? { status: 200, body: { ...deal, timeline: [] } } : NOT_FOUND
+    return deal ? { status: 200, body: { ...deal, ...data.authored, timeline: [] } } : NOT_FOUND
   }
   return NOT_FOUND
 }
@@ -70,6 +100,7 @@ export function installFakeApi() {
   const failures: Failure[] = []
 
   const fetchMock = vi.fn(async (url: string, init: RequestInit = {}) => {
+    if (url.startsWith(AUTH_URL)) return authAnswer(url, init)
     const method = init.method ?? 'GET'
     const path = url.replace(/^\/api/, '')
     const body = init.body ? JSON.parse(String(init.body)) : undefined

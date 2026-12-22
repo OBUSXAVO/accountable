@@ -10,6 +10,7 @@ from backend.services import activities as activity_service
 from backend.services import contacts as contact_service
 from backend.services import deals as deal_service
 from backend.services.common import get_row, stamps
+from backend.services.users import add_names
 from backend.stages import OPEN_STAGES
 
 NOT_FOUND = "Organización no encontrada"
@@ -31,20 +32,24 @@ def list_all(conn: Connection) -> list[dict[str, Any]]:
 
 
 def get(conn: Connection, org_id: int) -> dict[str, Any]:
-    org = get_row(conn, organizations, org_id, NOT_FOUND)
+    org = add_names(conn, get_row(conn, organizations, org_id, NOT_FOUND))
     org["contacts"] = contact_service.list_all(conn, organization_id=org_id)
     org["deals"] = deal_service.list_all(conn, organization_id=org_id)
     return org
 
 
-def create(conn: Connection, data: OrganizationIn) -> dict[str, Any]:
-    new_id = insert_id(conn, organizations, **data.model_dump(), **stamps())
+def create(conn: Connection, data: OrganizationIn, author: str) -> dict[str, Any]:
+    new_id = insert_id(conn, organizations, **data.model_dump(), **stamps(author))
     return get(conn, new_id)
 
 
-def update_one(conn: Connection, org_id: int, data: OrganizationIn) -> dict[str, Any]:
+def update_one(conn: Connection, org_id: int, data: OrganizationIn, author: str) -> dict[str, Any]:
     get_row(conn, organizations, org_id, NOT_FOUND)
-    conn.execute(update(organizations).where(organizations.c.id == org_id).values(**data.model_dump(), **stamps(False)))
+    conn.execute(
+        update(organizations)
+        .where(organizations.c.id == org_id)
+        .values(**data.model_dump(), **stamps(author, created=False))
+    )
     return get(conn, org_id)
 
 

@@ -4,6 +4,9 @@ import { afterEach } from 'vitest'
 
 afterEach(() => cleanup())
 
+// jsdom does no layout, so it has nothing to scroll.
+Element.prototype.scrollIntoView = () => {}
+
 // jsdom may not implement <dialog> methods.
 if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.showModal) {
   HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {

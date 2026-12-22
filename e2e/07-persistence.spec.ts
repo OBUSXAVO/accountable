@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, test } from './fixtures'
+import { expect, signIn, test } from './fixtures'
 
 const ROOT = join(__dirname, '..')
 
@@ -30,6 +30,8 @@ test('changes survive a server restart on the same database', async ({ page, req
     })
     await waitFor('http://localhost:8101/api/health')
     await page.goto('http://localhost:8101/organizaciones')
+    // Another address is another browser session.
+    await signIn(page, 'ana.ruiz@example.com')
     await expect(page.getByRole('row').filter({ hasText: 'Persistente SA' })).toBeVisible()
     // Earlier tests' changes are there too, and the sample data was not loaded again.
     await expect(page.getByRole('row').filter({ hasText: 'Ferretería del Norte' })).toHaveCount(0)

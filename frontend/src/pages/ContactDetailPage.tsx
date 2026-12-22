@@ -6,7 +6,7 @@ import { ActivityForm } from '../components/ActivityForm'
 import { Button } from '../components/Button'
 import { LateChip, StageChip, StatusChip } from '../components/Chips'
 import { DeleteRecord } from '../components/DeleteRecord'
-import { BackLink, Facts, LinkedList } from '../components/Detail'
+import { authorship, BackLink, Facts, LinkedList } from '../components/Detail'
 import { LoadError, Loading, PageHeader } from '../components/Layout'
 import { Panel } from '../components/Panel'
 import { Timeline } from '../components/Timeline'
@@ -57,6 +57,7 @@ export function ContactDetailPage() {
                 ],
                 ['Email', contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : null],
                 ['Teléfono', contact.phone ? <span className="num">{contact.phone}</span> : null],
+                ...authorship(contact),
               ]}
             />
           </Panel>

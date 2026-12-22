@@ -6,7 +6,7 @@ from typing import Any
 from sqlalchemy import Connection, delete, func, or_, select, update
 
 from backend import config
-from backend.db import activities, contacts, deals, insert_id
+from backend.db import activities, contacts, deals, insert_id, users
 from backend.errors import FieldError, NotFound
 from backend.schemas import ActivityIn, ActivityUpdate
 from backend.services.common import full_name, get_row, stamps
@@ -34,10 +34,11 @@ def _query():
         contacts.c.first_name.label("contact_first"),
         contacts.c.last_name.label("contact_last"),
         deals.c.name.label("deal_name"),
+        users.c.name.label("created_by_name"),
     ).select_from(
-        activities.outerjoin(contacts, activities.c.contact_id == contacts.c.id).outerjoin(
-            deals, activities.c.deal_id == deals.c.id
-        )
+        activities.outerjoin(contacts, activities.c.contact_id == contacts.c.id)
+        .outerjoin(deals, activities.c.deal_id == deals.c.id)
+        .outerjoin(users, activities.c.created_by == users.c.id)
     )
 
 
@@ -81,7 +82,7 @@ def _when(value: datetime | date | None) -> datetime:
     return datetime.combine(value, time(12, 0))
 
 
-def create(conn: Connection, data: ActivityIn) -> dict[str, Any]:
+def create(conn: Connection, data: ActivityIn, author: str) -> dict[str, Any]:
     contact_id = data.contact_id
     if data.deal_id is not None:
         deal = conn.execute(select(deals.c.contact_id).where(deals.c.id == data.deal_id)).first()
@@ -104,12 +105,12 @@ def create(conn: Connection, data: ActivityIn) -> dict[str, Any]:
         occurred_at=_when(data.occurred_at),
         follow_up_date=data.follow_up_date,
         done=data.done,
-        **stamps(),
+        **stamps(author),
     )
     return get(conn, new_id)
 
 
-def update_one(conn: Connection, activity_id: int, data: ActivityUpdate) -> dict[str, Any]:
+def update_one(conn: Connection, activity_id: int, data: ActivityUpdate, author: str) -> dict[str, Any]:
     old = get_row(conn, activities, activity_id, NOT_FOUND)
     if old["type"] == "stage_change":
         raise FieldError("type", "Los cambios de etapa no se pueden editar")
@@ -124,7 +125,9 @@ def update_one(conn: Connection, activity_id: int, data: ActivityUpdate) -> dict
     for field in ("type", "description", "done"):
         if field in values and values[field] is None:
             values.pop(field)
-    conn.execute(update(activities).where(activities.c.id == activity_id).values(**values, **stamps(False)))
+    conn.execute(
+        update(activities).where(activities.c.id == activity_id).values(**values, **stamps(author, created=False))
+    )
     return get(conn, activity_id)
 
 

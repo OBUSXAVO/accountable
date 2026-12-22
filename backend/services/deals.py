@@ -11,6 +11,7 @@ from backend.errors import FieldError, NotFound
 from backend.schemas import DealIn, DealMove
 from backend.services import activities as activity_service
 from backend.services.common import full_name, get_row, stamps
+from backend.services.users import add_names
 from backend.stages import CLOSED_STAGES, OPEN_STAGES, PROBABILITY, STAGES, is_open, stage_change_text
 
 NOT_FOUND = "Acuerdo no encontrado"
@@ -62,7 +63,7 @@ def get_plain(conn: Connection, deal_id: int) -> dict[str, Any]:
 
 
 def get(conn: Connection, deal_id: int) -> dict[str, Any]:
-    deal = get_plain(conn, deal_id)
+    deal = add_names(conn, get_plain(conn, deal_id))
     deal["timeline"] = activity_service.timeline(conn, deal_id=deal_id)
     return deal
 
@@ -105,35 +106,33 @@ def _end_position(conn: Connection, stage: str, exclude_id: int | None = None) -
     return (current or 0.0) + STEP
 
 
-def _log_stage_change(conn: Connection, deal: dict[str, Any], to_stage: str) -> None:
-    now = config.now()
+def _log_stage_change(conn: Connection, deal: dict[str, Any], to_stage: str, author: str) -> None:
     conn.execute(
         insert(activities).values(
             type="stage_change",
             deal_id=deal["id"],
             contact_id=deal["contact_id"],
             description=stage_change_text(deal["stage"], to_stage),
-            occurred_at=now,
+            occurred_at=config.now(),
             done=False,
             from_stage=deal["stage"],
             to_stage=to_stage,
-            created_at=now,
-            updated_at=now,
+            **stamps(author),
         )
     )
 
 
-def create(conn: Connection, data: DealIn) -> dict[str, Any]:
+def create(conn: Connection, data: DealIn, author: str) -> dict[str, Any]:
     _check_links(conn, data.organization_id, data.contact_id)
     values = data.model_dump()
     if values["probability"] is None:
         values["probability"] = PROBABILITY[data.stage]
     values["position"] = _end_position(conn, data.stage)
-    new_id = insert_id(conn, deals, **values, **stamps())
+    new_id = insert_id(conn, deals, **values, **stamps(author))
     return get(conn, new_id)
 
 
-def update_one(conn: Connection, deal_id: int, data: DealIn) -> dict[str, Any]:
+def update_one(conn: Connection, deal_id: int, data: DealIn, author: str) -> dict[str, Any]:
     old = get_row(conn, deals, deal_id, NOT_FOUND)
     _check_links(conn, data.organization_id, data.contact_id)
     values = data.model_dump()
@@ -148,11 +147,11 @@ def update_one(conn: Connection, deal_id: int, data: DealIn) -> dict[str, Any]:
         if data.stage in CLOSED_STAGES and data.close_date == old["close_date"]:
             values["close_date"] = config.today()
         values["position"] = _end_position(conn, data.stage, exclude_id=deal_id)
-        _log_stage_change(conn, {**old, "contact_id": data.contact_id}, data.stage)
+        _log_stage_change(conn, {**old, "contact_id": data.contact_id}, data.stage, author)
     elif values["probability"] is None:
         values["probability"] = old["probability"]
 
-    conn.execute(update(deals).where(deals.c.id == deal_id).values(**values, **stamps(False)))
+    conn.execute(update(deals).where(deals.c.id == deal_id).values(**values, **stamps(author, created=False)))
     return get(conn, deal_id)
 
 
@@ -193,7 +192,7 @@ def _position_between(conn: Connection, stage: str, deal_id: int, before_id: int
     return STEP
 
 
-def move(conn: Connection, deal_id: int, data: DealMove) -> dict[str, Any]:
+def move(conn: Connection, deal_id: int, data: DealMove, author: str) -> dict[str, Any]:
     """Drop a card in a column, between two neighbours (either may be missing)."""
     old = get_row(conn, deals, deal_id, NOT_FOUND)
     values: dict[str, Any] = {
@@ -204,8 +203,8 @@ def move(conn: Connection, deal_id: int, data: DealMove) -> dict[str, Any]:
         values["probability"] = PROBABILITY[data.stage]
         if data.stage in CLOSED_STAGES:
             values["close_date"] = config.today()
-        _log_stage_change(conn, old, data.stage)
-    conn.execute(update(deals).where(deals.c.id == deal_id).values(**values, **stamps(False)))
+        _log_stage_change(conn, old, data.stage, author)
+    conn.execute(update(deals).where(deals.c.id == deal_id).values(**values, **stamps(author, created=False)))
     return get_plain(conn, deal_id)
 
 

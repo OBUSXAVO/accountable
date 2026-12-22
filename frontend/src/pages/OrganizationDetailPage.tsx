@@ -5,7 +5,7 @@ import { useOrganization } from '../api/queries'
 import { Button } from '../components/Button'
 import { LateChip, StageChip, StatusChip } from '../components/Chips'
 import { DeleteRecord } from '../components/DeleteRecord'
-import { BackLink, Facts, LinkedList } from '../components/Detail'
+import { authorship, BackLink, Facts, LinkedList } from '../components/Detail'
 import { LoadError, Loading, PageHeader } from '../components/Layout'
 import { Panel } from '../components/Panel'
 import { ContactForm } from '../forms/ContactForm'
@@ -54,6 +54,7 @@ export function OrganizationDetailPage() {
                 ],
                 ['Acuerdos abiertos', <span className="num">{openDeals.length}</span>],
                 ['Valor abierto', <span className="num">{money(openDeals.reduce((a, d) => a + d.value, 0))}</span>],
+                ...authorship(org),
               ]}
             />
             {org.notes && <p className="notes">{org.notes}</p>}

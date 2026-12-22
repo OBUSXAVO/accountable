@@ -1,8 +1,10 @@
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
 
 from backend.db import activities, contacts, deals, get_engine, organizations
-from backend.seed import reset
+from backend.main import app
+from backend.seed import main, reset
 
 
 def counts():
@@ -24,8 +26,6 @@ def test_new_database_is_seeded_on_startup(seeded_client):
 def test_existing_database_is_not_seeded_again(seeded_client):
     with get_engine().begin() as conn:
         conn.execute(delete(organizations))
-    from backend.main import app
-
     with TestClient(app):
         pass
     assert counts()["organizations"] == 0
@@ -67,3 +67,21 @@ def test_reset_restores_the_same_data(seeded_client, make):
     make.org("Nueva")
     reset()
     assert dump() == first
+
+
+@pytest.mark.parametrize(("terminal", "answer"), [(True, "no"), (True, ""), (False, "si")])
+def test_reset_without_a_yes_erases_nothing(seeded_client, make, monkeypatch, terminal, answer):
+    make.org("Nueva")
+    before = dump()
+    monkeypatch.setattr("sys.stdin.isatty", lambda: terminal, raising=False)
+    monkeypatch.setattr("builtins.input", lambda _prompt: answer)
+    assert main([]) == 1
+    assert dump() == before
+
+
+def test_reset_goes_on_with_a_yes(seeded_client, make, monkeypatch):
+    make.org("Nueva")
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True, raising=False)
+    monkeypatch.setattr("builtins.input", lambda _prompt: "si")
+    assert main([]) == 0
+    assert counts()["organizations"] == 12

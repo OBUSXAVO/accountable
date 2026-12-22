@@ -1,17 +1,19 @@
 """Sample data, with dates relative to today and a fixed random seed.
 
-`uv run python -m backend.seed` (or `npm run seed`) empties the database and fills
-it again. The app also calls fill() on a brand new database.
+`npm run seed` empties the database and fills it again, after asking: the whole team
+shares that database. The app also calls fill() on a brand new database.
 """
 
 import random
+import sys
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
 from sqlalchemy import Connection
 
 from backend import config
-from backend.db import activities, contacts, create_schema, deals, get_engine, insert_id, metadata, organizations
+from backend.db import activities, contacts, deals, get_engine, insert_id, organizations
+from backend.migrate import downgrade, upgrade
 from backend.stages import FUNNEL_STAGES, PROBABILITY, STAGES, stage_change_text
 
 SEED = 20261218
@@ -453,13 +455,33 @@ def fill(conn: Connection) -> None:
 
 def reset() -> None:
     """Empty the database and fill it with the sample data again."""
-    engine = get_engine()
-    metadata.drop_all(engine)
-    create_schema(engine)
-    with engine.begin() as conn:
+    # Through the migrations, not drop_all: they also close the tables to the publishable key.
+    with get_engine().begin() as conn:
+        downgrade(conn)
+        upgrade(conn)
         fill(conn)
 
 
-if __name__ == "__main__":
+def confirmed(args: list[str]) -> bool:
+    """Say what is about to be erased, and only go on with a clear yes."""
+    url = get_engine().url
+    print(f"Esto borra los datos de todo el equipo en {url.host or 'SQLite'}, base {url.database}.")
+    if "--yes" in args:
+        return True
+    if not sys.stdin.isatty():
+        print("Sin una terminal donde preguntar, confirma con --yes.")
+        return False
+    return input("Escribe si para continuar: ").strip().lower() in ("si", "sí")
+
+
+def main(args: list[str]) -> int:
+    if not confirmed(args):
+        print("No se ha borrado nada.")
+        return 1
     reset()
-    print(f"Datos de ejemplo cargados en {config.db_path()}")
+    print("Datos de ejemplo cargados.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

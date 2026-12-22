@@ -6,5 +6,5 @@
 useDefault = true
 
 [allowlist]
-description = "The local .env file, which git ignores"
-paths = ['''(^|/)\.env$''']
+description = "This computer's own settings file, and the installed Python packages: git ignores both"
+paths = ['''(^|/)\.env$''', '''(^|/)\.venv/''']

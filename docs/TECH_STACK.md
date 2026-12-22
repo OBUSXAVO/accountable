@@ -14,17 +14,18 @@ Este proyecto usará el siguiente stack técnico de alto nivel:
 
    Verificar que el contenedor se construye y responde en local
 
-El frontend obtiene sus datos de la API JSON del backend. El backend guarda los datos en un archivo de base de datos SQLite local, usando SQLAlchemy Core sin SQL en crudo, y la llena con los datos de ejemplo cuando la base de datos es nueva.
+El frontend obtiene sus datos de la API JSON del backend. El backend guarda los datos en Postgres, en Supabase, usando SQLAlchemy Core sin SQL en crudo y migraciones de Alembic, y la llena con los datos de ejemplo cuando la base de datos es nueva. Supabase Auth da el inicio de sesión: supabase-js en el navegador y PyJWT en el backend para verificar los tokens.
 
 Prefiere librerías populares y bien mantenidas antes que código propio, por ejemplo para las tablas de datos, los gráficos y el pipeline de arrastrar y soltar. No reimplementes a mano lo que una librería madura ya hace bien.
 
-Por ahora se ejecuta en local. Más adelante, Supabase proporcionará el inicio de sesión y la base de datos, y la aplicación se desplegará en Render.
+La aplicación se despliega en Render (`render.yaml`) y también se ejecuta en local. La configuración va en variables de entorno, descritas en `.env.example`.
 
 Los comandos son scripts de npm en un `package.json` en la raíz del repositorio, con `frontend/` como workspace de npm, para que funcionen igual en Mac, Linux y Windows:
 
 - `npm run dev` arranca el backend y el frontend a la vez
 - `npm test` ejecuta todas las pruebas y falla si alguna prueba falla
-- `npm run seed` restablece la base de datos a los datos de ejemplo
+- `npm run seed` restablece la base de datos a los datos de ejemplo, con confirmación
+- `npm run dev:fake` arranca la aplicación sin Supabase, para revisar la interfaz
 
 `docs/STATUS.md` explica cómo ejecutar la aplicación. `README.md` es la guía propia del curso, así que déjalo como está.
 
@@ -34,4 +35,4 @@ Las pruebas cubrirán:
 2. Pruebas unitarias del backend, con pytest
 3. Pruebas end-to-end de toda la aplicación en un navegador, en `e2e/`, con Playwright Test (`@playwright/test`) y el Google Chrome instalado. Arrancan la aplicación por sí mismas, así que `npm test` no necesita nada más en ejecución.
 
-Las pruebas usan su propia base de datos, así que ejecutarlas nunca modifica tus datos.
+Las pruebas usan sus propias bases de datos SQLite y nunca llegan a Supabase, así que ejecutarlas no modifica tus datos.

@@ -3,6 +3,20 @@ export type ContactStatus = 'lead' | 'qualified' | 'customer'
 export type ActivityType = 'note' | 'call' | 'email' | 'stage_change'
 export type FollowUpStatus = 'overdue' | 'upcoming' | 'later' | 'done' | null
 
+export interface User {
+  id: string
+  email: string
+  name: string
+}
+
+/** Who added a record and who changed it last, and when. No names for the sample data. */
+export interface Authored {
+  created_at: string
+  created_by_name: string | null
+  updated_at: string
+  updated_by_name: string | null
+}
+
 export interface Organization {
   id: number
   name: string
@@ -13,7 +27,7 @@ export interface Organization {
   open_deal_count?: number
 }
 
-export interface OrganizationDetail extends Organization {
+export interface OrganizationDetail extends Organization, Authored {
   contacts: Contact[]
   deals: Deal[]
 }
@@ -32,7 +46,7 @@ export interface Contact {
   deal_count?: number
 }
 
-export interface ContactDetail extends Contact {
+export interface ContactDetail extends Contact, Authored {
   organization: { id: number; name: string } | null
   deals: Deal[]
   timeline: Activity[]
@@ -55,7 +69,7 @@ export interface Deal {
   is_late: boolean
 }
 
-export interface DealDetail extends Deal {
+export interface DealDetail extends Deal, Authored {
   timeline: Activity[]
 }
 
@@ -73,6 +87,7 @@ export interface Activity {
   from_stage: Stage | null
   to_stage: Stage | null
   follow_up_status: FollowUpStatus
+  created_by_name: string | null
 }
 
 export interface PipelineColumn {
@@ -121,6 +136,14 @@ export interface DeleteImpact {
   deals: number
   activities: number
 }
+
+export interface SearchResult {
+  id: number
+  name: string
+  organization_name?: string | null
+}
+
+export type SearchResults = Record<RecordKind, SearchResult[]>
 
 export type RecordKind = 'organizations' | 'contacts' | 'deals'
 

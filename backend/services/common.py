@@ -8,9 +8,9 @@ from backend import config
 from backend.errors import NotFound
 
 
-def stamps(created: bool = True) -> dict[str, Any]:
-    now = config.now()
-    return {"created_at": now, "updated_at": now} if created else {"updated_at": now}
+def stamps(author: str, created: bool = True) -> dict[str, Any]:
+    changed = {"updated_at": config.now(), "updated_by": author}
+    return {**changed, "created_at": changed["updated_at"], "created_by": author} if created else changed
 
 
 def get_row(conn: Connection, table: Table, row_id: int, message: str) -> dict[str, Any]:
