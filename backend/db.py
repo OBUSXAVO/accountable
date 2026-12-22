@@ -169,6 +169,14 @@ company_settings = Table(
     Column("updated_by", String(36), ForeignKey("users.id")),
 )
 
+# The last number given to each kind of document (see services/numbers.py).
+counters = Table(
+    "counters",
+    metadata,
+    Column("kind", String(20), primary_key=True),
+    Column("last", Integer, nullable=False),
+)
+
 _engines: dict[str, Engine] = {}
 
 

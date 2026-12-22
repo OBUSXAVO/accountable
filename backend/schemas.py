@@ -2,14 +2,15 @@
 
 import re
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
 
 from backend.stages import INDUSTRIES
 
 PROBABILITY_MESSAGE = "La probabilidad debe ser un número entero entre 0 y 100"
 MAX_PRICE_CENTS = 1_000_000_000  # fits in a Postgres integer
+MAX_LINES = 100
 PREFIX_RE = re.compile(r"[A-Za-z0-9-]{1,10}")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 URL_RE = re.compile(r"^(https?://)?([\w-]+\.)+[a-z]{2,}(:\d+)?(/\S*)?$", re.IGNORECASE)
@@ -47,6 +48,12 @@ def _whole_number(value: Any, highest: int, message: str) -> int:
     # The type is compared exactly because True is an int too.
     if type(value) is not int or not 0 <= value <= highest:
         raise ValueError(message)
+    return value
+
+
+def _price(value: int) -> int:
+    if not 0 <= value <= MAX_PRICE_CENTS:
+        raise ValueError("El precio debe estar entre US$ 0,00 y US$ 10.000.000,00")
     return value
 
 
@@ -151,9 +158,37 @@ class ProductIn(Body):
     @field_validator("unit_price_cents")
     @classmethod
     def price_in_range(cls, value: int) -> int:
-        if not 0 <= value <= MAX_PRICE_CENTS:
-            raise ValueError("El precio debe estar entre US$ 0,00 y US$ 10.000.000,00")
+        return _price(value)
+
+
+class LineIn(Body):
+    """A line of a quote or an invoice."""
+
+    product_id: int
+    description: str = Field(min_length=1, max_length=500)
+    quantity_hundredths: int = Field(strict=True)
+    unit_price_cents: int = Field(strict=True)
+
+    @field_validator("quantity_hundredths")
+    @classmethod
+    def quantity_in_range(cls, value: int) -> int:
+        if not 1 <= value <= 9_999_999:
+            raise ValueError("La cantidad debe estar entre 0,01 y 99.999,99")
         return value
+
+    @field_validator("unit_price_cents")
+    @classmethod
+    def price_in_range(cls, value: int) -> int:
+        return _price(value)
+
+
+def _not_too_many(lines: list[LineIn]) -> list[LineIn]:
+    if len(lines) > MAX_LINES:
+        raise ValueError(f"Un documento tiene como máximo {MAX_LINES} líneas")
+    return lines
+
+
+Lines = Annotated[list[LineIn], AfterValidator(_not_too_many)]
 
 
 class SettingsIn(Body):
