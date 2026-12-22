@@ -5,6 +5,29 @@ export function money(value: number): string {
   return `US$ ${integer.format(Math.round(value))}`
 }
 
+const withCents = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, useGrouping: 'always' })
+
+/** 4950 -> US$ 49,50 */
+export function moneyCents(cents: number): string {
+  return `US$ ${withCents.format(cents / 100)}`
+}
+
+/** 125050 -> "1250,50", to fill a form field that parseCents reads back. */
+export function centsText(cents: number): string {
+  return (cents / 100).toFixed(2).replace('.', ',')
+}
+
+/**
+ * "1.250,50", "1250,5" or "49.50" -> cents; anything else -> null. A dot before groups of
+ * three digits separates thousands. "1,250.50" is refused, not guessed at.
+ */
+export function parseCents(text: string): number | null {
+  const compact = text.replace(/\s/g, '')
+  const match = /^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/.exec(compact) ?? /^(\d+)\.(\d{1,2})$/.exec(compact)
+  if (!match) return null
+  return Number(match[1].replace(/\./g, '') + (match[2] ?? '').padEnd(2, '0'))
+}
+
 /** US$ 1,64 M, US$ 85 k; small amounts in full. */
 export function moneyShort(value: number): string {
   const abs = Math.abs(value)

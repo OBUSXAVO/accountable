@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dm, dmy, initials, money, moneyShort, percent, relativeDay } from './format'
+import { centsText, dm, dmy, initials, money, moneyCents, moneyShort, parseCents, percent, relativeDay } from './format'
 
 describe('money', () => {
   it('groups thousands with a dot, even with four digits', () => {
@@ -51,4 +51,39 @@ describe('initials', () => {
     ['ana.ruiz@acme.com', 'AR'],
     ['ana@acme.com', 'A'],
   ])('%s -> %s', (name, expected) => expect(initials(name)).toBe(expected))
+})
+
+describe('amounts with cents', () => {
+  it.each([
+    [4950, 'US$ 49,50'],
+    [125000, 'US$ 1.250,00'],
+    [5, 'US$ 0,05'],
+    [0, 'US$ 0,00'],
+    [1_000_000_000, 'US$ 10.000.000,00'],
+  ])('shows %i as %s', (cents, text) => expect(moneyCents(cents)).toBe(text))
+
+  it.each([
+    ['49,50', 4950],
+    ['49.50', 4950],
+    ['49,5', 4950],
+    ['1250', 125000],
+    ['1.250', 125000],
+    ['1 250', 125000],
+    ['1.250,50', 125050],
+    [' 1.250.000,05 ', 125000005],
+    ['1,250', null],
+    ['1,250.50', null],
+    ['49,505', null],
+    ['12.50,00', null],
+    ['-5', null],
+    ['abc', null],
+    [',50', null],
+    ['', null],
+  ])('reads "%s" as %s', (text, cents) => expect(parseCents(text)).toBe(cents))
+
+  it.each([0, 5, 4950, 125050, 1_000_000_000])('reads back what it puts in a field: %i', (cents) =>
+    expect(parseCents(centsText(cents))).toBe(cents),
+  )
+
+  it('fills a field without thousands separators', () => expect(centsText(125050)).toBe('1250,50'))
 })
